@@ -90,7 +90,7 @@ public class ReportService : IReportService
                 x.EmployeeCode,
                 FullName = x.FirstName + " " + x.LastName,
                 x.Experience,
-                x.SchoolId
+                x.SchoolBranchId
             }).ToListAsync(cancellationToken);
     }
 

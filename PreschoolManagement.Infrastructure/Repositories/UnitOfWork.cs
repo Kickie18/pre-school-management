@@ -14,6 +14,7 @@ public class UnitOfWork : IUnitOfWork
         Roles = new GenericRepository<Role>(_dbContext);
         Users = new GenericRepository<User>(_dbContext);
         Schools = new GenericRepository<School>(_dbContext);
+        SchoolBranches = new GenericRepository<SchoolBranch>(_dbContext);
         Teachers = new GenericRepository<Teacher>(_dbContext);
         Parents = new GenericRepository<Parent>(_dbContext);
         Students = new GenericRepository<Student>(_dbContext);
@@ -33,6 +34,7 @@ public class UnitOfWork : IUnitOfWork
     public IGenericRepository<Role> Roles { get; }
     public IGenericRepository<User> Users { get; }
     public IGenericRepository<School> Schools { get; }
+    public IGenericRepository<SchoolBranch> SchoolBranches { get; }
     public IGenericRepository<Teacher> Teachers { get; }
     public IGenericRepository<Parent> Parents { get; }
     public IGenericRepository<Student> Students { get; }

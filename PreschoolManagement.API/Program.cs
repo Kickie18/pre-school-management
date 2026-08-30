@@ -114,4 +114,6 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+await PreschoolManagement.Infrastructure.Persistence.DbSeeder.SeedAsync(app.Services);
+
 app.Run();

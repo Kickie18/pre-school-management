@@ -59,6 +59,7 @@ public class UserDto : BaseDto
     public string Email { get; set; } = string.Empty;
     public string PhoneNumber { get; set; } = string.Empty;
     public Guid RoleId { get; set; }
+    public Guid? SchoolBranchId { get; set; }
     public string? ProfilePicture { get; set; }
     public bool IsActive { get; set; }
     public DateTime? LastLoginDate { get; set; }
@@ -72,6 +73,7 @@ public class UserCreateDto
     public string PhoneNumber { get; set; } = string.Empty;
     public string Password { get; set; } = string.Empty;
     public Guid RoleId { get; set; }
+    public Guid? SchoolBranchId { get; set; }
     public string? ProfilePicture { get; set; }
 }
 
@@ -80,6 +82,7 @@ public class UserUpdateDto
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
     public string PhoneNumber { get; set; } = string.Empty;
+    public Guid? SchoolBranchId { get; set; }
     public string? ProfilePicture { get; set; }
     public bool IsActive { get; set; }
 }
@@ -108,6 +111,42 @@ public class SchoolUpdateDto : SchoolCreateDto
 {
 }
 
+public class SchoolBranchDto : BaseDto
+{
+    public Guid SchoolId { get; set; }
+    public string BranchCode { get; set; } = string.Empty;
+    public string BranchName { get; set; } = string.Empty;
+    public string Address { get; set; } = string.Empty;
+    public string PhoneNumber { get; set; } = string.Empty;
+    public string Email { get; set; } = string.Empty;
+    public bool IsActive { get; set; }
+}
+
+public class SchoolBranchCreateDto
+{
+    [Required]
+    public Guid SchoolId { get; set; }
+    [Required]
+    public string BranchCode { get; set; } = string.Empty;
+    [Required]
+    public string BranchName { get; set; } = string.Empty;
+    [Required]
+    public string Address { get; set; } = string.Empty;
+    [Required]
+    public string PhoneNumber { get; set; } = string.Empty;
+    [Required]
+    public string Email { get; set; } = string.Empty;
+}
+
+public class SchoolBranchUpdateDto
+{
+    public string BranchName { get; set; } = string.Empty;
+    public string Address { get; set; } = string.Empty;
+    public string PhoneNumber { get; set; } = string.Empty;
+    public string Email { get; set; } = string.Empty;
+    public bool IsActive { get; set; }
+}
+
 public class TeacherDto : BaseDto
 {
     public string EmployeeCode { get; set; } = string.Empty;
@@ -121,7 +160,7 @@ public class TeacherDto : BaseDto
     public string Email { get; set; } = string.Empty;
     public DateTime JoiningDate { get; set; }
     public string? ProfileImage { get; set; }
-    public Guid SchoolId { get; set; }
+    public Guid SchoolBranchId { get; set; }
     public Guid AddressId { get; set; }
     public Guid UserId { get; set; }
     public AddressDto? Address { get; set; }
@@ -140,7 +179,7 @@ public class TeacherCreateDto
     public string Email { get; set; } = string.Empty;
     public DateTime JoiningDate { get; set; }
     public string? ProfileImage { get; set; }
-    public Guid SchoolId { get; set; }
+    public Guid SchoolBranchId { get; set; }
     [Required]
     public Guid UserId { get; set; }
     [Required]
@@ -160,7 +199,7 @@ public class ParentDto : BaseDto
     public string Address { get; set; } = string.Empty;
     public string Occupation { get; set; } = string.Empty;
     public Guid UserId { get; set; }
-    public Guid SchoolId { get; set; }
+    public Guid SchoolBranchId { get; set; }
 }
 
 public class ParentCreateDto
@@ -174,7 +213,7 @@ public class ParentCreateDto
     [Required]
     public Guid UserId { get; set; }
     [Required]
-    public Guid SchoolId { get; set; }
+    public Guid SchoolBranchId { get; set; }
 }
 
 public class ParentUpdateDto : ParentCreateDto
@@ -195,7 +234,7 @@ public class StudentDto : BaseDto
     public DateTime JoiningDate { get; set; }
     public Guid ClassId { get; set; }
     public Guid ParentId { get; set; }
-    public Guid SchoolId { get; set; }
+    public Guid SchoolBranchId { get; set; }
     public string? ProfilePicture { get; set; }
     public StudentStatus Status { get; set; }
 }
@@ -215,7 +254,7 @@ public class StudentCreateDto
     public Guid ClassId { get; set; }
     public Guid ParentId { get; set; }
     [Required]
-    public Guid SchoolId { get; set; }
+    public Guid SchoolBranchId { get; set; }
     public string? ProfilePicture { get; set; }
     public StudentStatus Status { get; set; }
 }
@@ -229,7 +268,7 @@ public class ClassRoomDto : BaseDto
     public string ClassName { get; set; } = string.Empty;
     public string AgeGroup { get; set; } = string.Empty;
     public int Capacity { get; set; }
-    public Guid SchoolId { get; set; }
+    public Guid SchoolBranchId { get; set; }
     public Guid? TeacherId { get; set; }
 }
 
@@ -239,7 +278,7 @@ public class ClassRoomCreateDto
     public string AgeGroup { get; set; } = string.Empty;
     public int Capacity { get; set; }
     [Required]
-    public Guid SchoolId { get; set; }
+    public Guid SchoolBranchId { get; set; }
     public Guid? TeacherId { get; set; }
 }
 

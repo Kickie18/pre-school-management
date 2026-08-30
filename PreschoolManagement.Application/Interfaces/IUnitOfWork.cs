@@ -7,6 +7,7 @@ public interface IUnitOfWork
     IGenericRepository<Role> Roles { get; }
     IGenericRepository<User> Users { get; }
     IGenericRepository<School> Schools { get; }
+    IGenericRepository<SchoolBranch> SchoolBranches { get; }
     IGenericRepository<Teacher> Teachers { get; }
     IGenericRepository<Parent> Parents { get; }
     IGenericRepository<Student> Students { get; }

@@ -42,6 +42,10 @@ public static class ServiceCollectionExtensions
             new CrudService<School, SchoolDto, SchoolCreateDto, SchoolUpdateDto>(
                 sp.GetRequiredService<IUnitOfWork>(), sp.GetRequiredService<IMapper>(), u => u.Schools));
 
+        services.AddScoped<ICrudService<SchoolBranchDto, SchoolBranchCreateDto, SchoolBranchUpdateDto>>(sp =>
+            new CrudService<SchoolBranch, SchoolBranchDto, SchoolBranchCreateDto, SchoolBranchUpdateDto>(
+                sp.GetRequiredService<IUnitOfWork>(), sp.GetRequiredService<IMapper>(), u => u.SchoolBranches));
+
         services.AddScoped<ICrudService<TeacherDto, TeacherCreateDto, TeacherUpdateDto>>(sp =>
             new CrudService<Teacher, TeacherDto, TeacherCreateDto, TeacherUpdateDto>(
                 sp.GetRequiredService<IUnitOfWork>(), sp.GetRequiredService<IMapper>(), u => u.Teachers));

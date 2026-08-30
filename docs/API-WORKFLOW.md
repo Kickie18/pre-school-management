@@ -91,20 +91,30 @@ Content-Type: application/json
 
 ```json
 {
-  "schoolName": "Little Stars Preschool",
+  "schoolName": "Kridashala",
   "address": {
-    "addressLine1": "123 Main Street",
-    "addressLine2": null,
-    "city": "Springfield",
-    "state": "Demo State",
-    "postalCode": "00000",
-    "country": "Demo Country"
+    "addressLine1": "Villa 25",
+    "addressLine2": "Bollieni iris",
+    "city": "chennai",
+    "state": "tamil nadu",
+    "postalCode": "600100",
+    "country": "india"
   },
-  "contactNumber": "+1-555-0100",
-  "email": "admin@littlestars.local",
-  "logo": "https://example.com/logos/little-stars.png"
+  "contactNumber": "7358804709",
+  "email": "krish@school.com",
+  "logo": "string"
 }
 ```
+### school branch
+school branch
+{
+  "schoolId": "7f1a839e-d17c-4eee-9bde-fdaf55a15e2a",
+  "branchCode": "001",
+  "branchName": "kridashala iris",
+  "address": "villa 25, bollieni iris, perumbakam",
+  "phoneNumber": "7358804709",
+  "email": "krisiris@gmail.com"
+}
 
 ### Required school fields
 
@@ -120,6 +130,34 @@ Save the returned `data.id` as `SCHOOL_ID`.
 
 ## 5. Create a Teacher
 
+Retrieve the available roles:
+
+```http
+GET /api/Roles
+Authorization: Bearer YOUR_ACCESS_TOKEN
+```
+
+
+Create the user:
+
+```http
+POST /api/Users
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Content-Type: application/json
+```
+
+```json
+{
+  "firstName": "Sangeetha",
+  "lastName": "krish",
+  "email": "Sangeetha@gmail.com",
+  "phoneNumber": "121331213",
+  "password": "krishsang",
+  "roleId": "6FD868E3-3922-4FD0-B64C-18944D1DE243",
+  "schoolBranchId": "275C9BD4-D464-47DE-AB36-F7D48C2D6EF9",
+  "profilePicture": "string"
+}
+
 Only `SuperAdmin` and `PreschoolAdmin` can create teachers.
 
 ```http
@@ -130,26 +168,26 @@ Content-Type: application/json
 
 ```json
 {
-  "employeeCode": "TCH-001",
-  "firstName": "Sarah",
-  "lastName": "Johnson",
-  "gender": 2,
-  "dob": "1990-05-15T00:00:00Z",
-  "qualification": "Bachelor of Education",
-  "experience": 8,
-  "phoneNumber": "+1-555-0101",
-  "email": "sarah.johnson@littlestars.local",
-  "joiningDate": "2026-08-15T00:00:00Z",
-  "profileImage": null,
-  "schoolId": "SCHOOL_ID",
-  "userId": "TEACHER_USER_ID",
+  "employeeCode": "krish001",
+  "firstName": "visu",
+  "lastName": "krish",
+  "gender": 1,
+  "dob": "2000-09-09",
+  "qualification": "mba",
+  "experience": 2,
+  "phoneNumber": "8939363637",
+  "email": "visu@gmail.com",
+  "joiningDate": "2025-09-09",
+  "profileImage": "string",
+  "schoolBranchId": "275c9bd4-d464-47de-ab36-f7d48c2d6ef9",
+  "userId": "ff40d5d7-bd68-42aa-892e-df2676994811",
   "address": {
-    "addressLine1": "21 Teacher Lane",
-    "addressLine2": null,
-    "city": "Springfield",
-    "state": "Demo State",
-    "postalCode": "00000",
-    "country": "Demo Country"
+    "addressLine1": "perumbakam",
+    "addressLine2": "villa 45",
+    "city": "chennai",
+    "state": "tamilnadu",
+    "postalCode": "600100",
+    "country": "india"
   }
 }
 ```
@@ -168,7 +206,7 @@ Content-Type: application/json
 | `phoneNumber` | Yes | Contact number |
 | `email` | Yes | Teacher email |
 | `joiningDate` | Yes | Joining date |
-| `schoolId` | Yes | ID returned from school creation |
+| `schoolBranchId` | Yes | ID returned from school branch creation |
 | `userId` | Yes | ID of a User created with the `Teacher` role |
 | `profileImage` | No | Image URL or file reference |
 
@@ -188,11 +226,11 @@ Content-Type: application/json
 
 ```json
 {
-  "className": "Sunshine Group",
-  "ageGroup": "3-4 years",
-  "capacity": 20,
-  "schoolId": "SCHOOL_ID",
-  "teacherId": "TEACHER_ID"
+  "className": "pp1",
+  "ageGroup": "4-3",
+  "capacity": 15,
+  "schoolBranchId": "275c9bd4-d464-47de-ab36-f7d48c2d6ef9",
+  "teacherId": "44A4EBA7-4760-4C5A-91C5-44CA817AE81D"
 }
 ```
 
@@ -203,18 +241,18 @@ Content-Type: application/json
 | `className` | Yes | Unique classroom name |
 | `ageGroup` | Yes | Age range or group description |
 | `capacity` | Yes | Maximum number of students |
-| `schoolId` | Yes | ID of the school that owns the classroom |
+| `schoolBranchId` | Yes | ID of the school branch that owns the classroom |
 | `teacherId` | No | Assigned teacher ID |
 
 `teacherId` can be `null` when the classroom is not assigned yet:
 
 ```json
 {
-  "className": "Rainbow Group",
-  "ageGroup": "4-5 years",
-  "capacity": 20,
-  "schoolId": "SCHOOL_ID",
-  "teacherId": null
+  "className": "pp1",
+  "ageGroup": "4-3",
+  "capacity": 15,
+  "schoolBranchId": "275c9bd4-d464-47de-ab36-f7d48c2d6ef9",
+  "teacherId": "44A4EBA7-4760-4C5A-91C5-44CA817AE81D"
 }
 ```
 
@@ -245,13 +283,14 @@ Content-Type: application/json
 
 ```json
 {
-  "firstName": "Michael",
-  "lastName": "Brown",
-  "email": "michael.brown@example.com",
-  "phoneNumber": "+1-555-0102",
-  "password": "Parent@123",
-  "roleId": "PARENT_ROLE_ID",
-  "profilePicture": null
+  "firstName": "lalitha",
+  "lastName": "hemanth",
+  "email": "lalitha@gmail.com",
+  "phoneNumber": "121331213",
+  "password": "admin123",
+  "roleId": "14D31548-F0B5-423A-A748-AF4551C6AD79",
+  "schoolBranchId": "275C9BD4-D464-47DE-AB36-F7D48C2D6EF9",
+  "profilePicture": "string"
 }
 ```
 
@@ -281,14 +320,14 @@ Content-Type: application/json
 
 ```json
 {
-  "fatherName": "Michael Brown",
-  "motherName": "Emily Brown",
-  "email": "michael.brown@example.com",
-  "phoneNumber": "+1-555-0102",
-  "address": "45 Oak Avenue, Springfield",
-  "occupation": "Software Engineer",
-  "userId": "PARENT_USER_ID",
-  "schoolId": "SCHOOL_ID"
+  "fatherName": "hemanth",
+  "motherName": "lalitha",
+  "email": "lalitha@gmail.com",
+  "phoneNumber": "121212121",
+  "address": "villa 5, bollieni iris",
+  "occupation": "software engineers",
+  "userId": "6e5b94e1-b4e5-4d05-b8b0-5eca61f60fda",
+  "schoolBranchId": "275c9bd4-d464-47de-ab36-f7d48c2d6ef9"
 }
 ```
 
@@ -303,7 +342,7 @@ Content-Type: application/json
 | `address` | Yes | Parent residential address as plain text |
 | `occupation` | Yes | Parent occupation |
 | `userId` | Yes | ID of the parent login user |
-| `schoolId` | Yes | ID of the school that owns the parent record |
+| `schoolBranchId` | Yes | ID of the school branch that owns the parent record |
 
 Save the returned `data.id` as `PARENT_ID`.
 
@@ -321,26 +360,26 @@ Content-Type: application/json
 
 ```json
 {
-  "admissionNumber": "STU-2026-001",
-  "rollNumber": "ROLL-001",
-  "firstName": "Emma",
-  "lastName": "Brown",
-  "gender": 2,
-  "dob": "2022-03-10T00:00:00Z",
-  "bloodGroup": "O+",
+  "admissionNumber": "0001",
+  "rollNumber": "12345",
+  "firstName": "rithu",
+  "lastName": "hemanth",
+  "gender": 1,
+  "dob": "2023-08-21",
+  "bloodGroup": "o+",
   "address": {
-    "addressLine1": "45 Oak Avenue",
-    "addressLine2": null,
-    "city": "Springfield",
-    "state": "Demo State",
-    "postalCode": "00000",
-    "country": "Demo Country"
+    "addressLine1": "string",
+    "addressLine2": "string",
+    "city": "string",
+    "state": "string",
+    "postalCode": "string",
+    "country": "string"
   },
-  "joiningDate": "2026-08-15T00:00:00Z",
-  "classId": "CLASSROOM_ID",
-  "parentId": "PARENT_ID",
-  "schoolId": "SCHOOL_ID",
-  "profilePicture": null,
+  "joiningDate": "2026-09-09",
+  "classId": "A73309BE-CDD3-4608-9949-CC3559F2D548",
+  "parentId": "43FF2FEF-CF8A-4F31-A090-F9406B343F0C",
+  "schoolBranchId": "275c9bd4-d464-47de-ab36-f7d48c2d6ef9",
+  "profilePicture": "string",
   "status": 1
 }
 ```
@@ -360,7 +399,7 @@ Content-Type: application/json
 | `joiningDate` | Yes | Joining date |
 | `classId` | Yes | Classroom ID |
 | `parentId` | Yes | Parent profile ID |
-| `schoolId` | Yes | ID of the school that owns the student record |
+| `schoolBranchId` | Yes | ID of the school branch that owns the student record |
 | `profilePicture` | No | Image URL or file reference |
 | `status` | Yes | `1` Active, `2` Transferred, `3` Inactive |
 
@@ -463,7 +502,7 @@ Content-Type: application/json
   "joiningDate": "2026-08-15T00:00:00Z",
   "classId": "CLASSROOM_ID",
   "parentId": "PARENT_ID",
-  "schoolId": "SCHOOL_ID",
+  "schoolBranchId": "SCHOOL_BRANCH_ID",
   "profilePicture": null,
   "status": 1
 }
@@ -506,13 +545,13 @@ Typical response:
 - `RollNumber` is optional; when supplied, it is stored in `Students.RollNumber`.
 - `ClassName` must be unique.
 - User email must be unique.
-- A teacher must reference an existing `schoolId`.
+- A teacher must reference an existing `schoolBranchId`.
 - A teacher must reference an existing `userId` whose role is `Teacher`.
-- A classroom must reference an existing `schoolId`; `teacherId` remains optional.
+- A classroom must reference an existing `schoolBranchId`; `teacherId` remains optional.
 - A student must reference an existing `classId` and `parentId`.
 - A parent must reference an existing `userId`.
-- A parent must reference an existing `schoolId`.
-- A student must reference an existing `schoolId` consistent with its classroom.
+- A parent must reference an existing `schoolBranchId`.
+- A student must reference an existing `schoolBranchId` consistent with its classroom.
 - Use numeric enum values in JSON: `Gender` is `1` Male, `2` Female, `3` Other; `StudentStatus` is `1` Active, `2` Transferred, `3` Inactive.
 - API responses use the structure `{ success, message, data, errors }`.
 
@@ -523,3 +562,7 @@ Then run [database/teacher-classroom-migration.sql](../database/teacher-classroo
 Then run [database/parent-student-school-migration.sql](../database/parent-student-school-migration.sql). It backfills student schools from classrooms and parent schools from their students, then makes `Parents.SchoolId` and `Students.SchoolId` mandatory.
 
 Run [database/student-roll-number-migration.sql](../database/student-roll-number-migration.sql) to add the nullable `Students.RollNumber` column to an existing database.
+
+Run [database/schoolbranch-migration.sql](../database/schoolbranch-migration.sql) to create the `SchoolBranches` table.
+
+Run [database/schoolid-to-schoolbranchid-migration.sql](../database/schoolid-to-schoolbranchid-migration.sql) to rename `SchoolId` to `SchoolBranchId` on `Users`, `Teachers`, `Parents`, `Students`, and `ClassRooms`, repointing those foreign keys from `Schools` to `SchoolBranches`. Existing rows must already reference a valid `SchoolBranches.Id` before running this script.

@@ -14,6 +14,7 @@ public class PreschoolDbContext : DbContext
     public DbSet<Role> Roles => Set<Role>();
     public DbSet<User> Users => Set<User>();
     public DbSet<School> Schools => Set<School>();
+    public DbSet<SchoolBranch> SchoolBranches => Set<SchoolBranch>();
     public DbSet<Teacher> Teachers => Set<Teacher>();
     public DbSet<Parent> Parents => Set<Parent>();
     public DbSet<Student> Students => Set<Student>();
@@ -49,6 +50,7 @@ public class PreschoolDbContext : DbContext
             entity.Property(x => x.PasswordHash).IsRequired();
             entity.HasIndex(x => x.Email).IsUnique();
             entity.HasOne(x => x.Role).WithMany(x => x.Users).HasForeignKey(x => x.RoleId).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(x => x.SchoolBranch).WithMany(x => x.Users).HasForeignKey(x => x.SchoolBranchId).OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<School>(entity =>
@@ -59,6 +61,17 @@ public class PreschoolDbContext : DbContext
             entity.Property(x => x.Email).HasMaxLength(256);
         });
 
+        modelBuilder.Entity<SchoolBranch>(entity =>
+        {
+            entity.Property(x => x.BranchCode).IsRequired().HasMaxLength(50);
+            entity.Property(x => x.BranchName).IsRequired().HasMaxLength(200);
+            entity.Property(x => x.Address).IsRequired().HasMaxLength(500);
+            entity.Property(x => x.PhoneNumber).HasMaxLength(20);
+            entity.Property(x => x.Email).HasMaxLength(256);
+            entity.HasIndex(x => new { x.SchoolId, x.BranchCode }).IsUnique();
+            entity.HasOne(x => x.School).WithMany(x => x.Branches).HasForeignKey(x => x.SchoolId).OnDelete(DeleteBehavior.Cascade);
+        });
+
         modelBuilder.Entity<Teacher>(entity =>
         {
             entity.Property(x => x.EmployeeCode).IsRequired().HasMaxLength(30);
@@ -67,7 +80,7 @@ public class PreschoolDbContext : DbContext
             entity.Property(x => x.Email).IsRequired().HasMaxLength(256);
             entity.HasIndex(x => x.EmployeeCode).IsUnique();
             entity.HasOne(x => x.Address).WithMany().HasForeignKey(x => x.AddressId).OnDelete(DeleteBehavior.Restrict);
-            entity.HasOne(x => x.School).WithMany(x => x.Teachers).HasForeignKey(x => x.SchoolId).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(x => x.SchoolBranch).WithMany(x => x.Teachers).HasForeignKey(x => x.SchoolBranchId).OnDelete(DeleteBehavior.Restrict);
             entity.HasOne(x => x.User).WithOne().HasForeignKey<Teacher>(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
         });
 
@@ -80,7 +93,7 @@ public class PreschoolDbContext : DbContext
             entity.Property(x => x.Address).IsRequired().HasMaxLength(300);
             entity.HasIndex(x => x.Email).IsUnique();
             entity.HasOne(x => x.User).WithOne(x => x.Parent).HasForeignKey<Parent>(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
-            entity.HasOne(x => x.School).WithMany().HasForeignKey(x => x.SchoolId).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(x => x.SchoolBranch).WithMany(x => x.Parents).HasForeignKey(x => x.SchoolBranchId).OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<ClassRoom>(entity =>
@@ -88,7 +101,7 @@ public class PreschoolDbContext : DbContext
             entity.Property(x => x.ClassName).IsRequired().HasMaxLength(100);
             entity.Property(x => x.AgeGroup).IsRequired().HasMaxLength(50);
             entity.HasIndex(x => x.ClassName).IsUnique();
-            entity.HasOne(x => x.School).WithMany().HasForeignKey(x => x.SchoolId).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(x => x.SchoolBranch).WithMany(x => x.ClassRooms).HasForeignKey(x => x.SchoolBranchId).OnDelete(DeleteBehavior.Restrict);
             entity.HasOne(x => x.Teacher).WithMany(x => x.Classes).HasForeignKey(x => x.TeacherId).OnDelete(DeleteBehavior.SetNull);
         });
 
@@ -103,7 +116,7 @@ public class PreschoolDbContext : DbContext
             entity.HasIndex(x => x.AdmissionNumber).IsUnique();
             entity.HasOne(x => x.Parent).WithMany(x => x.Students).HasForeignKey(x => x.ParentId).OnDelete(DeleteBehavior.Restrict);
             entity.HasOne(x => x.ClassRoom).WithMany(x => x.Students).HasForeignKey(x => x.ClassId).OnDelete(DeleteBehavior.Restrict);
-            entity.HasOne(x => x.School).WithMany().HasForeignKey(x => x.SchoolId).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(x => x.SchoolBranch).WithMany(x => x.Students).HasForeignKey(x => x.SchoolBranchId).OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<Address>(entity =>
@@ -125,6 +138,7 @@ public class PreschoolDbContext : DbContext
 
         modelBuilder.Entity<StudentCheckInOut>(entity =>
         {
+            entity.ToTable("StudentCheckInOuts");
             entity.Property(x => x.PickupPerson).IsRequired().HasMaxLength(100);
             entity.Property(x => x.PickupRelationship).IsRequired().HasMaxLength(100);
             entity.HasOne(x => x.Student).WithMany(x => x.CheckInsOuts).HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Restrict);

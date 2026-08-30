@@ -27,11 +27,13 @@ public class User : BaseEntity
     public string PhoneNumber { get; set; } = string.Empty;
     public string PasswordHash { get; set; } = string.Empty;
     public Guid RoleId { get; set; }
+    public Guid? SchoolBranchId { get; set; }
     public string? ProfilePicture { get; set; }
     public bool IsActive { get; set; } = true;
     public DateTime? LastLoginDate { get; set; }
 
     public Role? Role { get; set; }
+    public SchoolBranch? SchoolBranch { get; set; }
     public Parent? Parent { get; set; }
     public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
     public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
@@ -45,8 +47,26 @@ public class School : BaseEntity, IAddressOwner
     public string Email { get; set; } = string.Empty;
     public string? Logo { get; set; }
 
-    public ICollection<Teacher> Teachers { get; set; } = new List<Teacher>();
+    public ICollection<SchoolBranch> Branches { get; set; } = new List<SchoolBranch>();
     public Address? Address { get; set; }
+}
+
+public class SchoolBranch : BaseEntity
+{
+    public Guid SchoolId { get; set; }
+    public string BranchCode { get; set; } = string.Empty;
+    public string BranchName { get; set; } = string.Empty;
+    public string Address { get; set; } = string.Empty;
+    public string PhoneNumber { get; set; } = string.Empty;
+    public string Email { get; set; } = string.Empty;
+    public bool IsActive { get; set; } = true;
+
+    public School? School { get; set; }
+    public ICollection<User> Users { get; set; } = new List<User>();
+    public ICollection<Teacher> Teachers { get; set; } = new List<Teacher>();
+    public ICollection<Parent> Parents { get; set; } = new List<Parent>();
+    public ICollection<Student> Students { get; set; } = new List<Student>();
+    public ICollection<ClassRoom> ClassRooms { get; set; } = new List<ClassRoom>();
 }
 
 public class Teacher : BaseEntity, IAddressOwner
@@ -62,11 +82,11 @@ public class Teacher : BaseEntity, IAddressOwner
     public string Email { get; set; } = string.Empty;
     public DateTime JoiningDate { get; set; }
     public string? ProfileImage { get; set; }
-    public Guid SchoolId { get; set; }
+    public Guid SchoolBranchId { get; set; }
     public Guid AddressId { get; set; }
     public Guid UserId { get; set; }
 
-    public School? School { get; set; }
+    public SchoolBranch? SchoolBranch { get; set; }
     public User? User { get; set; }
     public ICollection<ClassRoom> Classes { get; set; } = new List<ClassRoom>();
     public ICollection<Timetable> Timetables { get; set; } = new List<Timetable>();
@@ -82,10 +102,10 @@ public class Parent : BaseEntity
     public string Address { get; set; } = string.Empty;
     public string Occupation { get; set; } = string.Empty;
     public Guid UserId { get; set; }
-    public Guid SchoolId { get; set; }
+    public Guid SchoolBranchId { get; set; }
 
     public User? User { get; set; }
-    public School? School { get; set; }
+    public SchoolBranch? SchoolBranch { get; set; }
     public ICollection<Student> Students { get; set; } = new List<Student>();
 }
 
@@ -102,13 +122,13 @@ public class Student : BaseEntity, IAddressOwner
     public DateTime JoiningDate { get; set; }
     public Guid ClassId { get; set; }
     public Guid ParentId { get; set; }
-    public Guid SchoolId { get; set; }
+    public Guid SchoolBranchId { get; set; }
     public string? ProfilePicture { get; set; }
     public StudentStatus Status { get; set; } = StudentStatus.Active;
 
     public ClassRoom? ClassRoom { get; set; }
     public Parent? Parent { get; set; }
-    public School? School { get; set; }
+    public SchoolBranch? SchoolBranch { get; set; }
     public ICollection<Attendance> Attendances { get; set; } = new List<Attendance>();
     public ICollection<StudentCheckInOut> CheckInsOuts { get; set; } = new List<StudentCheckInOut>();
     public ICollection<Payment> Payments { get; set; } = new List<Payment>();
@@ -120,10 +140,10 @@ public class ClassRoom : BaseEntity
     public string ClassName { get; set; } = string.Empty;
     public string AgeGroup { get; set; } = string.Empty;
     public int Capacity { get; set; }
-    public Guid SchoolId { get; set; }
+    public Guid SchoolBranchId { get; set; }
     public Guid? TeacherId { get; set; }
 
-    public School? School { get; set; }
+    public SchoolBranch? SchoolBranch { get; set; }
     public Teacher? Teacher { get; set; }
     public ICollection<Student> Students { get; set; } = new List<Student>();
     public ICollection<Attendance> Attendances { get; set; } = new List<Attendance>();

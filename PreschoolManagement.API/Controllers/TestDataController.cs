@@ -29,6 +29,7 @@ public class TestDataController : ControllerBase
             Roles = await _dbContext.Roles.CountAsync(cancellationToken),
             Users = await _dbContext.Users.CountAsync(cancellationToken),
             Schools = await _dbContext.Schools.CountAsync(cancellationToken),
+            SchoolBranches = await _dbContext.SchoolBranches.CountAsync(cancellationToken),
             Teachers = await _dbContext.Teachers.CountAsync(cancellationToken),
             Parents = await _dbContext.Parents.CountAsync(cancellationToken),
             Students = await _dbContext.Students.CountAsync(cancellationToken),
@@ -68,6 +69,24 @@ public class TestDataController : ControllerBase
             await _dbContext.SaveChangesAsync(cancellationToken);
         }
 
+        if (!await _dbContext.SchoolBranches.AnyAsync(x => x.SchoolId == school.Id && x.BranchCode == "MAIN", cancellationToken))
+        {
+            _dbContext.SchoolBranches.Add(new SchoolBranch
+            {
+                SchoolId = school.Id,
+                BranchCode = "MAIN",
+                BranchName = "Main Branch",
+                Address = "21 Sunshine Street, Springfield",
+                PhoneNumber = "1112223333",
+                Email = "mainbranch@happykids.local",
+                IsActive = true,
+                CreatedBy = "qa-seed"
+            });
+            await _dbContext.SaveChangesAsync(cancellationToken);
+        }
+
+        var branch = await _dbContext.SchoolBranches.FirstAsync(x => x.SchoolId == school.Id && x.BranchCode == "MAIN", cancellationToken);
+
         var teacherUser = await EnsureUserAsync("teacher.qa@preschool.local", "Teacher", "Demo", roleLookup[UserRole.Teacher], cancellationToken);
         var parentUser = await EnsureUserAsync("parent.qa@preschool.local", "Parent", "Demo", roleLookup[UserRole.Parent], cancellationToken);
         var adminUser = await EnsureUserAsync("admin.qa@preschool.local", "Admin", "Demo", roleLookup[UserRole.PreschoolAdmin], cancellationToken);
@@ -87,7 +106,7 @@ public class TestDataController : ControllerBase
                 PhoneNumber = "9990001111",
                 Email = teacherUser.Email,
                 JoiningDate = DateTime.UtcNow.AddYears(-2),
-                SchoolId = school.Id,
+                SchoolBranchId = branch.Id,
                 UserId = teacherUser.Id,
                 Address = new Address
                 {
@@ -111,7 +130,7 @@ public class TestDataController : ControllerBase
                 ClassName = "Nursery A",
                 AgeGroup = "3-4",
                 Capacity = 25,
-                SchoolId = school.Id,
+                SchoolBranchId = branch.Id,
                 TeacherId = teacher.Id,
                 CreatedBy = "qa-seed"
             };
@@ -131,7 +150,7 @@ public class TestDataController : ControllerBase
                 Address = "34 Blossom Avenue",
                 Occupation = "Engineer",
                 UserId = parentUser.Id,
-                SchoolId = school.Id,
+                SchoolBranchId = branch.Id,
                 CreatedBy = "qa-seed"
             };
             _dbContext.Parents.Add(parent);
@@ -160,7 +179,7 @@ public class TestDataController : ControllerBase
                 JoiningDate = DateTime.UtcNow.AddMonths(-6),
                 ClassId = classRoom.Id,
                 ParentId = parent.Id,
-                SchoolId = school.Id,
+                SchoolBranchId = branch.Id,
                 Status = StudentStatus.Active,
                 CreatedBy = "qa-seed"
             };

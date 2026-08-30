@@ -22,6 +22,10 @@ public class MappingProfile : Profile
         CreateMap<SchoolCreateDto, School>().ForMember(x => x.Address, options => options.Ignore());
         CreateMap<SchoolUpdateDto, School>().ForMember(x => x.Address, options => options.Ignore());
 
+        CreateMap<SchoolBranch, SchoolBranchDto>().ReverseMap();
+        CreateMap<SchoolBranchCreateDto, SchoolBranch>();
+        CreateMap<SchoolBranchUpdateDto, SchoolBranch>();
+
         CreateMap<Teacher, TeacherDto>().ReverseMap();
         CreateMap<TeacherCreateDto, Teacher>().ForMember(x => x.Address, options => options.Ignore());
         CreateMap<TeacherUpdateDto, Teacher>().ForMember(x => x.Address, options => options.Ignore());
