@@ -55,12 +55,15 @@ public class AuthService : IAuthService
         }, cancellationToken);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
+        var registeredUserDto = _mapper.Map<UserDto>(user);
+        registeredUserDto.RoleName = roleName;
+
         return new AuthResponse
         {
             AccessToken = accessToken,
             RefreshToken = refreshToken,
             ExpiresAt = DateTime.UtcNow.AddHours(1),
-            User = _mapper.Map<UserDto>(user)
+            User = registeredUserDto
         };
     }
 
@@ -96,12 +99,15 @@ public class AuthService : IAuthService
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
+        var loggedInUserDto = _mapper.Map<UserDto>(user);
+        loggedInUserDto.RoleName = roleName;
+
         return new AuthResponse
         {
             AccessToken = accessToken,
             RefreshToken = refreshToken,
             ExpiresAt = DateTime.UtcNow.AddHours(1),
-            User = _mapper.Map<UserDto>(user)
+            User = loggedInUserDto
         };
     }
 
@@ -136,12 +142,15 @@ public class AuthService : IAuthService
         }, cancellationToken);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
+        var refreshedUserDto = _mapper.Map<UserDto>(user);
+        refreshedUserDto.RoleName = roleName;
+
         return new AuthResponse
         {
             AccessToken = accessToken,
             RefreshToken = newRefreshToken,
             ExpiresAt = DateTime.UtcNow.AddHours(1),
-            User = _mapper.Map<UserDto>(user)
+            User = refreshedUserDto
         };
     }
 

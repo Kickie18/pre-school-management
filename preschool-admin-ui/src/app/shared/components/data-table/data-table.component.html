@@ -1,0 +1,47 @@
+<div class="table-wrapper">
+  @if (loading()) {
+    <div class="table-loading">
+      <mat-spinner diameter="32" />
+    </div>
+  }
+
+  <table mat-table [dataSource]="rows()" [trackBy]="trackRow" matSort (matSortChange)="onSortChange($event)" class="data-table">
+    @for (column of columns(); track column.key) {
+      <ng-container [matColumnDef]="column.key">
+        <th mat-header-cell *matHeaderCellDef [mat-sort-header]="column.sortable ? column.key : ''">
+          {{ column.label }}
+        </th>
+        <td mat-cell *matCellDef="let row">
+          {{ row[column.key] }}
+        </td>
+      </ng-container>
+    }
+
+    @if (actions().length) {
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let row">
+          @for (action of actions(); track action.label) {
+            @if (!action.visible || action.visible(row)) {
+              <button
+                mat-icon-button
+                [color]="action.color || 'primary'"
+                [attr.aria-label]="action.label"
+                (click)="action.handler(row)"
+              >
+                <mat-icon>{{ action.icon }}</mat-icon>
+              </button>
+            }
+          }
+        </td>
+      </ng-container>
+    }
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns" (click)="rowClick.emit(row)"></tr>
+  </table>
+
+  @if (!loading() && rows().length === 0) {
+    <p class="empty-state">No records found.</p>
+  }
+</div>

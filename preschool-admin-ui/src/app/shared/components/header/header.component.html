@@ -1,0 +1,30 @@
+<mat-toolbar class="app-header">
+  <button mat-icon-button aria-label="Toggle navigation" (click)="menuToggle.emit()">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <span class="app-title">Preschool Admin Portal</span>
+  <span class="spacer"></span>
+
+  <button mat-icon-button [attr.aria-label]="'Toggle theme'" (click)="toggleTheme()">
+    <mat-icon>{{ theme.mode() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+
+  <button mat-icon-button [matMenuTriggerFor]="userMenu" aria-label="Account menu">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+  <mat-menu #userMenu="matMenu">
+    <div class="menu-user-info" *ngIf="auth.currentUser() as user">
+      <strong>{{ user.firstName }} {{ user.lastName }}</strong>
+      <span>{{ user.roleName }}</span>
+    </div>
+    <button mat-menu-item routerLink="/settings">
+      <mat-icon>settings</mat-icon>
+      <span>Settings</span>
+    </button>
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Logout</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>

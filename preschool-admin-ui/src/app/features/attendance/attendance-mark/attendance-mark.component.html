@@ -1,0 +1,84 @@
+<h1>Take Attendance</h1>
+
+<mat-card class="filter-card">
+  <div class="filter-row">
+    <mat-form-field appearance="outline">
+      <mat-label>Classroom</mat-label>
+      <mat-select [formControl]="classControl">
+        @for (c of classrooms(); track c.id) {
+          <mat-option [value]="c.id">{{ c.className }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Date</mat-label>
+      <input matInput [matDatepicker]="datePicker" [formControl]="dateControl" />
+      <mat-datepicker-toggle matSuffix [for]="datePicker" />
+      <mat-datepicker #datePicker />
+    </mat-form-field>
+  </div>
+</mat-card>
+
+@if (!classControl.value) {
+  <p class="empty-hint">Select a classroom to load its student roster.</p>
+} @else if (loading()) {
+  <div class="loading-row"><mat-spinner diameter="32" /></div>
+} @else if (rows().length === 0) {
+  <p class="empty-hint">No students in this classroom.</p>
+} @else {
+  <div class="roster-grid">
+    <div class="roster-header">
+      <span class="col-name">Student</span>
+      <span class="col-status">Status</span>
+      <span class="col-remarks">Remarks</span>
+      <span class="col-actions"></span>
+    </div>
+
+    @for (row of rows(); track row.student.id) {
+      <div class="roster-row">
+        <span class="col-name">{{ row.student.firstName }} {{ row.student.lastName }}</span>
+
+        <span class="col-status">
+          <mat-button-toggle-group [value]="row.status" [disabled]="row.saving" aria-label="Attendance status">
+            @for (s of statuses; track s.value) {
+              <mat-button-toggle
+                [value]="s.value"
+                [class.status-present]="s.value === attendanceStatus.Present"
+                [class.status-absent]="s.value === attendanceStatus.Absent"
+                [class.status-late]="s.value === attendanceStatus.Late"
+                [class.status-halfday]="s.value === attendanceStatus.HalfDay"
+                (click)="markStatus(row, s.value)"
+              >
+                {{ s.label }}
+              </mat-button-toggle>
+            }
+          </mat-button-toggle-group>
+          @if (row.saving) {
+            <mat-spinner diameter="18" class="row-spinner" />
+          }
+        </span>
+
+        <span class="col-remarks">
+          <mat-form-field appearance="outline" class="remarks-field">
+            <input
+              matInput
+              [value]="row.remarks"
+              [disabled]="row.status === null"
+              [placeholder]="row.status === null ? 'Mark status first' : 'Optional remarks'"
+              (change)="saveRemarks(row, $any($event.target).value)"
+            />
+          </mat-form-field>
+        </span>
+
+        <span class="col-actions">
+          @if (row.recordId) {
+            <button mat-icon-button aria-label="Edit attendance details" (click)="goToDetailedEdit(row)">
+              <mat-icon>edit</mat-icon>
+            </button>
+          }
+        </span>
+      </div>
+    }
+  </div>
+}

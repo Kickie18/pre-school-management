@@ -1,0 +1,62 @@
+<h1>{{ attendanceId() ? 'Edit Attendance' : 'Add Attendance' }}</h1>
+
+<mat-card>
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="attendance-form">
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Classroom</mat-label>
+          <mat-select formControlName="classId" required>
+            @for (c of classrooms(); track c.id) {
+              <mat-option [value]="c.id">{{ c.className }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Student</mat-label>
+          <mat-select formControlName="studentId" required>
+            @for (s of filteredStudents(); track s.id) {
+              <mat-option [value]="s.id">{{ s.firstName }} {{ s.lastName }}</mat-option>
+            }
+          </mat-select>
+          @if (form.controls.classId.value && !filteredStudents().length) {
+            <mat-hint>No students in this classroom.</mat-hint>
+          } @else if (!form.controls.classId.value) {
+            <mat-hint>Select a classroom first.</mat-hint>
+          }
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Date</mat-label>
+          <input matInput [matDatepicker]="datePicker" formControlName="date" required />
+          <mat-datepicker-toggle matSuffix [for]="datePicker" />
+          <mat-datepicker #datePicker />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status" required>
+            @for (s of statuses; track s.value) {
+              <mat-option [value]="s.value">{{ s.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Remarks</mat-label>
+          <input matInput formControlName="remarks" />
+        </mat-form-field>
+      </div>
+
+      <div class="form-actions">
+        <button mat-button type="button" (click)="cancel()">Cancel</button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="saving()">Save</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

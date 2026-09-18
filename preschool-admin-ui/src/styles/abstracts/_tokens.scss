@@ -1,0 +1,68 @@
+// Design tokens for the Glass (glassmorphism) theme. Consumed as CSS custom properties so
+// components can theme themselves without importing Sass, and so the theme can be swapped
+// at runtime (dark/light) by toggling a body class.
+:root {
+  // Brand palette
+  --color-primary: #4f46e5;
+  --color-secondary: #7c3aed;
+  --color-accent: #06b6d4;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  // Glass surface — subtle blue liquid-glass tint (Apple Liquid Glass / Windows Mica inspired)
+  --glass-bg: rgba(96, 165, 250, 0.1);
+  --glass-bg-strong: rgba(96, 165, 250, 0.18);
+  --glass-border: rgba(147, 197, 253, 0.22);
+  --glass-shadow: 0 8px 32px rgba(2, 8, 23, 0.4), 0 1px 0 rgba(191, 219, 254, 0.08) inset;
+  --glass-glow: 0 0 24px rgba(59, 130, 246, 0.35);
+  --glass-blur: 20px;
+  --glass-blur-sm: 12px;
+  --glass-radius: 20px;
+  --glass-radius-sm: 12px;
+
+  // Surfaces / text (dark-first defaults) — deep navy base so the blue glass tint reads clearly
+  --background-color: #070b16;
+  --background-gradient: radial-gradient(1200px 800px at 10% -10%, rgba(59, 130, 246, 0.4), transparent 60%),
+    radial-gradient(1000px 700px at 110% 10%, rgba(37, 99, 235, 0.32), transparent 55%),
+    radial-gradient(900px 900px at 50% 120%, rgba(6, 182, 212, 0.28), transparent 55%),
+    #070b16;
+  --surface-color: rgba(96, 165, 250, 0.07);
+  --surface-color-strong: rgba(96, 165, 250, 0.12);
+  --text-color: #f0f6ff;
+  --text-muted: rgba(240, 246, 255, 0.7);
+
+  // Motion
+  --ease-glass: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 200ms;
+  --duration-base: 250ms;
+  --duration-slow: 300ms;
+}
+
+body.theme-light {
+  // Light liquid-glass blue — bright, airy frosted panels over a soft sky-blue backdrop.
+  --glass-bg: rgba(219, 234, 254, 0.55);
+  --glass-bg-strong: rgba(191, 219, 254, 0.7);
+  --glass-border: rgba(59, 130, 246, 0.28);
+  --glass-shadow: 0 8px 32px rgba(30, 64, 175, 0.14), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  --glass-glow: 0 0 24px rgba(37, 99, 235, 0.28);
+
+  --background-color: #e8f1ff;
+  --background-gradient: radial-gradient(1200px 800px at 10% -10%, rgba(59, 130, 246, 0.22), transparent 60%),
+    radial-gradient(1000px 700px at 110% 10%, rgba(37, 99, 235, 0.16), transparent 55%),
+    radial-gradient(900px 900px at 50% 120%, rgba(6, 182, 212, 0.16), transparent 55%),
+    #e8f1ff;
+  --surface-color: rgba(37, 99, 235, 0.05);
+  --surface-color-strong: rgba(37, 99, 235, 0.09);
+  --text-color: #0b1a33;
+  --text-muted: rgba(11, 26, 51, 0.65);
+}
+
+// Respect the OS-level reduced motion preference everywhere.
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

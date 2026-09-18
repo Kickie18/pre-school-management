@@ -1,0 +1,72 @@
+<h1>Dashboard</h1>
+
+@if (facade.loading()) {
+  <div class="dashboard-loading">
+    <mat-spinner diameter="40" />
+  </div>
+} @else {
+  @defer (on viewport; prefetch on idle) {
+    <div class="summary-grid">
+      @for (card of cards; track card.label; let i = $index) {
+        <mat-card class="summary-card anim-slide-up" [style.animation-delay.ms]="i * 60">
+          <mat-icon class="summary-icon">{{ card.icon }}</mat-icon>
+          <div class="summary-value">{{ card.value() }}</div>
+          <div class="summary-label">{{ card.label }}</div>
+        </mat-card>
+      }
+    </div>
+  } @placeholder {
+    <div class="dashboard-loading"><mat-spinner diameter="24" /></div>
+  } @loading (minimum 200ms) {
+    <div class="dashboard-loading"><mat-spinner diameter="24" /></div>
+  }
+}
+
+<div class="report-grid">
+  <mat-card class="report-card">
+    <h2>Today's Attendance</h2>
+    @if (attendanceCards().length === 0) {
+      <p class="empty-hint">No attendance records yet.</p>
+    } @else {
+      <div class="attendance-chips">
+        @for (item of attendanceCards(); track item.status) {
+          <div class="attendance-chip" [class.attendance-chip--present]="item.status === 'Present'"
+            [class.attendance-chip--absent]="item.status === 'Absent'"
+            [class.attendance-chip--late]="item.status === 'Late'"
+            [class.attendance-chip--halfday]="item.status === 'HalfDay'">
+            <span class="attendance-count">{{ item.count }}</span>
+            <span class="attendance-label">{{ item.status }}</span>
+          </div>
+        }
+      </div>
+    }
+  </mat-card>
+
+  <mat-card class="report-card">
+    <h2>Today's Check-In / Check-Out</h2>
+    @if (checkInOutRows().length === 0) {
+      <p class="empty-hint">No check-ins recorded today.</p>
+    } @else {
+      <table class="checkinout-table">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Pickup Person</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of checkInOutRows(); track row.studentId + row.checkInTime) {
+            <tr>
+              <td>{{ row.studentName }}</td>
+              <td>{{ row.checkInTime | date: 'shortTime' }}</td>
+              <td>{{ row.checkOutTime ? (row.checkOutTime | date: 'shortTime') : '—' }}</td>
+              <td>{{ row.pickupPerson }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </mat-card>
+</div>

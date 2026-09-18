@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net8.0": {}
   },
@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "c:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.Domain\\PreschoolManagement.Domain.csproj",
+      "projectUniqueName": "C:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.Domain\\PreschoolManagement.Domain.csproj",
       "projectName": "PreschoolManagement.Domain",
-      "projectPath": "c:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.Domain\\PreschoolManagement.Domain.csproj",
+      "projectPath": "C:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.Domain\\PreschoolManagement.Domain.csproj",
       "packagesPath": "C:\\Users\\WXZ0FRS\\.nuget\\packages\\",
-      "outputPath": "c:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.Domain\\obj\\",
+      "outputPath": "C:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.Domain\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -34,10 +34,13 @@
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "https://api.nuget.org/v3/index.json": {},
-        "https://jfrog.inside.ups.com/artifactory/api/nuget/v3/SGS_SCSDigitalGLD_nuget_virtual": {}
+        "https://jfrog.inside.ups.com/artifactory/api/nuget/v3/SGS_SCSDigitalGLD_nuget_virtual": {},
+        "https://lucius.ups.com/artifactory/api/nuget/v3/sym-nuget-dev-fed": {},
+        "https://lucius.ups.com/artifactory/api/nuget/v3/sym-nuget-prod-fed": {}
       },
       "frameworks": {
         "net8.0": {
+          "framework": "net8.0",
           "targetAlias": "net8.0",
           "projectReferences": {}
         }
@@ -51,10 +54,12 @@
         "enableAudit": "true",
         "auditLevel": "low",
         "auditMode": "direct"
-      }
+      },
+      "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
       "net8.0": {
+        "framework": "net8.0",
         "targetAlias": "net8.0",
         "imports": [
           "net461",
@@ -72,7 +77,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.424/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

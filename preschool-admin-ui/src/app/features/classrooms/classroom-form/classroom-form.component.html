@@ -1,0 +1,52 @@
+<h1>{{ classroomId() ? 'Edit Classroom' : 'Add Classroom' }}</h1>
+
+<mat-card>
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="classroom-form">
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Class Name</mat-label>
+          <input matInput formControlName="className" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Age Group</mat-label>
+          <input matInput formControlName="ageGroup" placeholder="e.g. 3-4" required />
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Capacity</mat-label>
+          <input matInput type="number" formControlName="capacity" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>School Branch</mat-label>
+          <mat-select formControlName="schoolBranchId" required>
+            @for (b of schoolBranches(); track b.id) {
+              <mat-option [value]="b.id">{{ b.branchName }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Teacher (optional)</mat-label>
+          <mat-select formControlName="teacherId">
+            <mat-option value="">Unassigned</mat-option>
+            @for (t of teachers(); track t.id) {
+              <mat-option [value]="t.id">{{ t.firstName }} {{ t.lastName }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="form-actions">
+        <button mat-button type="button" (click)="cancel()">Cancel</button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="saving()">Save</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

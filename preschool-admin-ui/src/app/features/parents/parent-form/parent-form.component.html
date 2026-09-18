@@ -1,0 +1,84 @@
+<h1>{{ parentId() ? 'Edit Parent' : 'Add Parent' }}</h1>
+
+<mat-card>
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="parent-form">
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Father's Name</mat-label>
+          <input matInput formControlName="fatherName" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Mother's Name</mat-label>
+          <input matInput formControlName="motherName" required />
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" required [readonly]="isEditMode()" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Phone Number</mat-label>
+          <input matInput formControlName="phoneNumber" required />
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Occupation</mat-label>
+          <input matInput formControlName="occupation" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>School Branch</mat-label>
+          <mat-select formControlName="schoolBranchId" required>
+            @for (b of schoolBranches(); track b.id) {
+              <mat-option [value]="b.id">{{ b.branchName }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Address</mat-label>
+          <input matInput formControlName="address" required />
+        </mat-form-field>
+      </div>
+
+      @if (!isEditMode()) {
+        <fieldset class="login-fieldset">
+          <legend>Login Account</legend>
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Login First Name</mat-label>
+              <input matInput formControlName="loginFirstName" required />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Login Last Name</mat-label>
+              <input matInput formControlName="loginLastName" required />
+            </mat-form-field>
+          </div>
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Password</mat-label>
+              <input matInput type="password" formControlName="password" required autocomplete="new-password" />
+              @if (form.controls.password.invalid && form.controls.password.touched) {
+                <mat-error>Min 8 chars, with upper, lower and a digit.</mat-error>
+              }
+            </mat-form-field>
+          </div>
+        </fieldset>
+      }
+
+      <div class="form-actions">
+        <button mat-button type="button" (click)="cancel()">Cancel</button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="saving()">Save</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

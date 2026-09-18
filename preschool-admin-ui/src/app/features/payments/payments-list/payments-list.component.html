@@ -1,0 +1,14 @@
+<h1>Payments</h1>
+
+<div class="page-toolbar">
+  <div class="toolbar-actions">
+    <app-search-box (searchChange)="onSearch($event)" />
+    <button mat-raised-button color="primary" (click)="create()">
+      <mat-icon>add</mat-icon>
+      Record Payment
+    </button>
+  </div>
+</div>
+
+<app-data-table [columns]="columns" [rows]="items()" [actions]="actions" [loading]="loading()" />
+<app-pagination [totalCount]="totalCount()" [pageSize]="pageSize()" [pageNumber]="pageNumber()" (pageChange)="onPageChange($event)" />

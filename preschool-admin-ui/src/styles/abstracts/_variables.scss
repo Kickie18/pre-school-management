@@ -1,0 +1,57 @@
+// Indigo — primary brand color (#4F46E5 at the 500 stop).
+$psm-primary: (
+  50: #eef2ff,
+  100: #e0e7ff,
+  200: #c7d2fe,
+  300: #a5b4fc,
+  400: #818cf8,
+  500: #4f46e5,
+  600: #4338ca,
+  700: #3730a3,
+  800: #312e81,
+  900: #1e1b4b,
+  contrast: (
+    50: rgba(black, 0.87),
+    100: rgba(black, 0.87),
+    200: rgba(black, 0.87),
+    300: rgba(black, 0.87),
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  ),
+);
+
+// Violet — secondary/accent brand color (#7C3AED at the 500 stop).
+$psm-accent: (
+  50: #f5f3ff,
+  100: #ede9fe,
+  200: #ddd6fe,
+  300: #c4b5fd,
+  400: #a78bfa,
+  500: #7c3aed,
+  600: #6d28d9,
+  700: #5b21b6,
+  800: #4c1d95,
+  900: #2e1065,
+  contrast: (
+    50: rgba(black, 0.87),
+    100: rgba(black, 0.87),
+    200: rgba(black, 0.87),
+    300: rgba(black, 0.87),
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  ),
+);
+
+// Cyan — accent highlight color used for glows and focus states (#06B6D4).
+$psm-highlight: #06b6d4;
+$psm-success: #10b981;
+$psm-warning: #f59e0b;
+$psm-danger: #ef4444;

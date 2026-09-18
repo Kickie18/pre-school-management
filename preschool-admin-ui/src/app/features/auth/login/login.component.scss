@@ -1,0 +1,19 @@
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 16px;
+  background: transparent;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 8px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 8px;
+}

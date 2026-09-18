@@ -59,6 +59,7 @@ public class UserDto : BaseDto
     public string Email { get; set; } = string.Empty;
     public string PhoneNumber { get; set; } = string.Empty;
     public Guid RoleId { get; set; }
+    public string? RoleName { get; set; }
     public Guid? SchoolBranchId { get; set; }
     public string? ProfilePicture { get; set; }
     public bool IsActive { get; set; }
@@ -523,6 +524,8 @@ public class AuthResponse
 
 public class DashboardSummaryDto
 {
+    public int TotalSchools { get; set; }
+    public int TotalBranches { get; set; }
     public int TotalStudents { get; set; }
     public int TotalTeachers { get; set; }
     public int TotalClasses { get; set; }

@@ -566,3 +566,7 @@ Run [database/student-roll-number-migration.sql](../database/student-roll-number
 Run [database/schoolbranch-migration.sql](../database/schoolbranch-migration.sql) to create the `SchoolBranches` table.
 
 Run [database/schoolid-to-schoolbranchid-migration.sql](../database/schoolid-to-schoolbranchid-migration.sql) to rename `SchoolId` to `SchoolBranchId` on `Users`, `Teachers`, `Parents`, `Students`, and `ClassRooms`, repointing those foreign keys from `Schools` to `SchoolBranches`. Existing rows must already reference a valid `SchoolBranches.Id` before running this script.
+
+npm run e2e          # headless run
+npm run e2e:ui        # interactive UI mode
+npm run e2e:report    # view last HTML report

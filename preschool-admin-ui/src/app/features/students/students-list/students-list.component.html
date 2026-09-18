@@ -1,0 +1,29 @@
+<div class="page-toolbar">
+  <h1>Students</h1>
+  <div class="toolbar-actions">
+    <app-search-box (searchChange)="onSearch($event)" />
+    <button
+      *appHasPermission="[roleName.SuperAdmin, roleName.PreschoolAdmin, roleName.Teacher]"
+      mat-raised-button
+      color="primary"
+      (click)="create()"
+    >
+      <mat-icon>add</mat-icon>
+      Add Student
+    </button>
+  </div>
+</div>
+
+<app-data-table
+  [columns]="columns"
+  [rows]="facade.items()"
+  [actions]="actions"
+  [loading]="facade.loading()"
+/>
+
+<app-pagination
+  [totalCount]="facade.totalCount()"
+  [pageSize]="facade.pageSize()"
+  [pageNumber]="facade.pageNumber()"
+  (pageChange)="onPageChange($event)"
+/>

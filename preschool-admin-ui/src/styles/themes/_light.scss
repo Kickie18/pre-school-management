@@ -1,0 +1,16 @@
+@use '@angular/material' as mat;
+@use '../abstracts/variables' as vars;
+
+$psm-primary-palette: mat.m2-define-palette(vars.$psm-primary);
+$psm-accent-palette: mat.m2-define-palette(vars.$psm-accent);
+$psm-warn-palette: mat.m2-define-palette(mat.$m2-red-palette);
+
+$psm-light-theme: mat.m2-define-light-theme((
+  color: (
+    primary: $psm-primary-palette,
+    accent: $psm-accent-palette,
+    warn: $psm-warn-palette,
+  ),
+  typography: mat.m2-define-typography-config(),
+  density: 0,
+));

@@ -1,0 +1,137 @@
+<h1>{{ teacherId() ? 'Edit Teacher' : 'Add Teacher' }}</h1>
+
+<mat-card>
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="teacher-form">
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Employee Code</mat-label>
+          <input matInput formControlName="employeeCode" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Qualification</mat-label>
+          <input matInput formControlName="qualification" required />
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>First Name</mat-label>
+          <input matInput formControlName="firstName" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Last Name</mat-label>
+          <input matInput formControlName="lastName" required />
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Gender</mat-label>
+          <mat-select formControlName="gender" required>
+            @for (g of genders; track g.value) {
+              <mat-option [value]="g.value">{{ g.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Date of Birth</mat-label>
+          <input matInput [matDatepicker]="dobPicker" formControlName="dob" required />
+          <mat-datepicker-toggle matSuffix [for]="dobPicker" />
+          <mat-datepicker #dobPicker />
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Experience (years)</mat-label>
+          <input matInput type="number" formControlName="experience" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Joining Date</mat-label>
+          <input matInput [matDatepicker]="joinPicker" formControlName="joiningDate" required />
+          <mat-datepicker-toggle matSuffix [for]="joinPicker" />
+          <mat-datepicker #joinPicker />
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Phone Number</mat-label>
+          <input matInput formControlName="phoneNumber" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" required [readonly]="isEditMode()" />
+        </mat-form-field>
+      </div>
+
+      @if (!isEditMode()) {
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Login Password</mat-label>
+            <input matInput type="password" formControlName="password" required autocomplete="new-password" />
+            @if (form.controls.password.invalid && form.controls.password.touched) {
+              <mat-error>Min 8 chars, with upper, lower and a digit.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+      }
+
+      <fieldset formGroupName="address" class="address-fieldset">
+        <legend>Address</legend>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Address Line 1</mat-label>
+            <input matInput formControlName="addressLine1" required />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Address Line 2</mat-label>
+            <input matInput formControlName="addressLine2" />
+          </mat-form-field>
+        </div>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>City</mat-label>
+            <input matInput formControlName="city" required />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>State</mat-label>
+            <input matInput formControlName="state" required />
+          </mat-form-field>
+        </div>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Postal Code</mat-label>
+            <input matInput formControlName="postalCode" required />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Country</mat-label>
+            <input matInput formControlName="country" required />
+          </mat-form-field>
+        </div>
+      </fieldset>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>School Branch</mat-label>
+          <mat-select formControlName="schoolBranchId" required>
+            @for (b of schoolBranches(); track b.id) {
+              <mat-option [value]="b.id">{{ b.branchName }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="form-actions">
+        <button mat-button type="button" (click)="cancel()">Cancel</button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="saving()">Save</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

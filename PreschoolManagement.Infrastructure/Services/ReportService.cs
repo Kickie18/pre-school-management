@@ -130,6 +130,8 @@ public class ReportService : IReportService
 
         return new DashboardSummaryDto
         {
+            TotalSchools = await _dbContext.Schools.CountAsync(cancellationToken),
+            TotalBranches = await _dbContext.SchoolBranches.CountAsync(cancellationToken),
             TotalStudents = await _dbContext.Students.CountAsync(cancellationToken),
             TotalTeachers = await _dbContext.Teachers.CountAsync(cancellationToken),
             TotalClasses = await _dbContext.ClassRooms.CountAsync(cancellationToken),

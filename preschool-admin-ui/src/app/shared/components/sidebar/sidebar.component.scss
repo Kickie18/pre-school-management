@@ -1,0 +1,21 @@
+.sidebar-list {
+  width: 100%;
+  padding-top: 8px;
+
+  a[mat-list-item] {
+    border-radius: var(--glass-radius-sm);
+    margin: 2px 8px;
+    width: calc(100% - 16px);
+    transition: background var(--duration-fast) var(--ease-glass), box-shadow var(--duration-fast) var(--ease-glass);
+
+    &:hover {
+      background: var(--surface-color-strong);
+    }
+  }
+}
+
+.active-link {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.28), rgba(6, 182, 212, 0.18)) !important;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.4), 0 0 18px rgba(59, 130, 246, 0.4);
+  font-weight: 600;
+}

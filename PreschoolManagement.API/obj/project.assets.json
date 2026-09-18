@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net8.0": {
       "AutoMapper/13.0.1": {
@@ -3718,11 +3718,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "c:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.API\\PreschoolManagement.API.csproj",
+      "projectUniqueName": "C:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.API\\PreschoolManagement.API.csproj",
       "projectName": "PreschoolManagement.API",
-      "projectPath": "c:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.API\\PreschoolManagement.API.csproj",
+      "projectPath": "C:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.API\\PreschoolManagement.API.csproj",
       "packagesPath": "C:\\Users\\WXZ0FRS\\.nuget\\packages\\",
-      "outputPath": "c:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.API\\obj\\",
+      "outputPath": "C:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.API\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -3738,17 +3738,20 @@
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "https://api.nuget.org/v3/index.json": {},
-        "https://jfrog.inside.ups.com/artifactory/api/nuget/v3/SGS_SCSDigitalGLD_nuget_virtual": {}
+        "https://jfrog.inside.ups.com/artifactory/api/nuget/v3/SGS_SCSDigitalGLD_nuget_virtual": {},
+        "https://lucius.ups.com/artifactory/api/nuget/v3/sym-nuget-dev-fed": {},
+        "https://lucius.ups.com/artifactory/api/nuget/v3/sym-nuget-prod-fed": {}
       },
       "frameworks": {
         "net8.0": {
+          "framework": "net8.0",
           "targetAlias": "net8.0",
           "projectReferences": {
-            "c:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.Application\\PreschoolManagement.Application.csproj": {
-              "projectPath": "c:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.Application\\PreschoolManagement.Application.csproj"
+            "C:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.Application\\PreschoolManagement.Application.csproj": {
+              "projectPath": "C:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.Application\\PreschoolManagement.Application.csproj"
             },
-            "c:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.Infrastructure\\PreschoolManagement.Infrastructure.csproj": {
-              "projectPath": "c:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.Infrastructure\\PreschoolManagement.Infrastructure.csproj"
+            "C:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.Infrastructure\\PreschoolManagement.Infrastructure.csproj": {
+              "projectPath": "C:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.Infrastructure\\PreschoolManagement.Infrastructure.csproj"
             }
           }
         }
@@ -3762,10 +3765,12 @@
         "enableAudit": "true",
         "auditLevel": "low",
         "auditMode": "direct"
-      }
+      },
+      "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
       "net8.0": {
+        "framework": "net8.0",
         "targetAlias": "net8.0",
         "dependencies": {
           "Serilog.AspNetCore": {
@@ -3804,7 +3809,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.424/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

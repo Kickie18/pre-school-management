@@ -1,0 +1,22 @@
+<app-loader />
+<app-notification />
+
+<mat-sidenav-container class="shell-container">
+  <mat-sidenav
+    #sidenav
+    class="shell-sidenav"
+    [mode]="isHandset() ? 'over' : 'side'"
+    [opened]="!isHandset() && sidenavOpened()"
+    [fixedInViewport]="isHandset()"
+  >
+    <app-sidebar />
+  </mat-sidenav>
+
+  <mat-sidenav-content class="shell-content">
+    <app-header (menuToggle)="isHandset() ? sidenav.toggle() : toggleSidenav()" />
+    <main class="shell-main" id="main-content">
+      <router-outlet />
+    </main>
+    <app-footer />
+  </mat-sidenav-content>
+</mat-sidenav-container>

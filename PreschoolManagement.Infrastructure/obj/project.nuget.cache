@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "emfwB61mHHg=",
+  "dgSpecHash": "TNOTgLIFu6E=",
   "success": true,
-  "projectFilePath": "c:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.Infrastructure\\PreschoolManagement.Infrastructure.csproj",
+  "projectFilePath": "C:\\Users\\WXZ0FRS\\Desktop\\Git-pre\\pre-school-management\\PreschoolManagement.Infrastructure\\PreschoolManagement.Infrastructure.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\WXZ0FRS\\.nuget\\packages\\automapper\\13.0.1\\automapper.13.0.1.nupkg.sha512",
     "C:\\Users\\WXZ0FRS\\.nuget\\packages\\azure.core\\1.35.0\\azure.core.1.35.0.nupkg.sha512",

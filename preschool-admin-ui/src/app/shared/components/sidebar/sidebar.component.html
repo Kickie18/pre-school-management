@@ -1,0 +1,20 @@
+<mat-nav-list class="sidebar-list" role="navigation" aria-label="Primary">
+  @for (item of navItems; track item.route) {
+    @if (item.roles?.length) {
+      <a
+        *appHasPermission="item.roles!"
+        mat-list-item
+        [routerLink]="item.route"
+        routerLinkActive="active-link"
+      >
+        <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+        <span matListItemTitle>{{ item.label }}</span>
+      </a>
+    } @else {
+      <a mat-list-item [routerLink]="item.route" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+        <span matListItemTitle>{{ item.label }}</span>
+      </a>
+    }
+  }
+</mat-nav-list>

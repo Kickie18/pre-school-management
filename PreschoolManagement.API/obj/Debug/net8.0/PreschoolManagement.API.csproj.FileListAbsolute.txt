@@ -204,8 +204,8 @@ C:\Users\WXZ0FRS\Desktop\Git-pre\pre-school-management\PreschoolManagement.API\o
 C:\Users\WXZ0FRS\Desktop\Git-pre\pre-school-management\PreschoolManagement.API\obj\Debug\net8.0\PreschoolManagement.API.pdb
 C:\Users\WXZ0FRS\Desktop\Git-pre\pre-school-management\PreschoolManagement.API\obj\Debug\net8.0\PreschoolManagement.API.genruntimeconfig.cache
 C:\Users\WXZ0FRS\Desktop\Git-pre\pre-school-management\PreschoolManagement.API\obj\Debug\net8.0\ref\PreschoolManagement.API.dll
-c:\Users\WXZ0FRS\Desktop\Git-pre\pre-school-management\PreschoolManagement.API\obj\Debug\net8.0\staticwebassets\msbuild.PreschoolManagement.API.Microsoft.AspNetCore.StaticWebAssets.props
-c:\Users\WXZ0FRS\Desktop\Git-pre\pre-school-management\PreschoolManagement.API\obj\Debug\net8.0\staticwebassets\msbuild.build.PreschoolManagement.API.props
-c:\Users\WXZ0FRS\Desktop\Git-pre\pre-school-management\PreschoolManagement.API\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.PreschoolManagement.API.props
-c:\Users\WXZ0FRS\Desktop\Git-pre\pre-school-management\PreschoolManagement.API\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.PreschoolManagement.API.props
-c:\Users\WXZ0FRS\Desktop\Git-pre\pre-school-management\PreschoolManagement.API\obj\Debug\net8.0\staticwebassets.pack.json
+C:\Users\WXZ0FRS\Desktop\Git-pre\pre-school-management\PreschoolManagement.API\obj\Debug\net8.0\staticwebassets\msbuild.PreschoolManagement.API.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\WXZ0FRS\Desktop\Git-pre\pre-school-management\PreschoolManagement.API\obj\Debug\net8.0\staticwebassets\msbuild.build.PreschoolManagement.API.props
+C:\Users\WXZ0FRS\Desktop\Git-pre\pre-school-management\PreschoolManagement.API\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.PreschoolManagement.API.props
+C:\Users\WXZ0FRS\Desktop\Git-pre\pre-school-management\PreschoolManagement.API\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.PreschoolManagement.API.props
+C:\Users\WXZ0FRS\Desktop\Git-pre\pre-school-management\PreschoolManagement.API\obj\Debug\net8.0\staticwebassets.pack.json
