@@ -1,0 +1,14 @@
+[
+  {
+    "timestamp": "2026-09-28T17:23:57.233672+00:00",
+    "query": "How do I get VPN access?",
+    "text": "The answer is too technical.",
+    "signal": "simplify"
+  },
+  {
+    "timestamp": "2026-09-28T17:23:57.257420+00:00",
+    "query": "How do I get VPN access?",
+    "text": "That was too long.",
+    "signal": "shorten"
+  }
+]

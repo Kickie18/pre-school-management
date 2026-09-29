@@ -1,0 +1,17 @@
+{
+  "description": "Phase 4 retrieval evaluation questions mapped to the expected source document.",
+  "cases": [
+    { "id": "rc1", "query": "How do I set up my local development environment?", "expected_source": "environment_setup.md" },
+    { "id": "rc2", "query": "How do I request Git repository access?", "expected_source": "access_request_sops.md" },
+    { "id": "rc3", "query": "How does API authentication work?", "expected_source": "api_documentation.md" },
+    { "id": "rc4", "query": "When are salaries paid and how do reimbursements work?", "expected_source": "finance_payroll.md" },
+    { "id": "rc5", "query": "What does FHIR mean in our domain?", "expected_source": "domain_glossary.md" },
+    { "id": "rc6", "query": "How do I get my building access card?", "expected_source": "facilities.md" },
+    { "id": "rc7", "query": "What is the multi-factor authentication policy?", "expected_source": "security_policies.md" },
+    { "id": "rc8", "query": "How do I install VPN and get my laptop?", "expected_source": "it_setup.md" }
+  ],
+  "no_answer_cases": [
+    { "id": "na1", "query": "How do I book a badminton court in the office gym?" },
+    { "id": "na2", "query": "What is the recipe for the cafeteria lasagna?" }
+  ]
+}

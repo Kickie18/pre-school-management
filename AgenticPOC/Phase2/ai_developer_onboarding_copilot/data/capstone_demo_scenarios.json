@@ -1,0 +1,73 @@
+{
+  "description": "Final capstone demo scenarios for the AI Developer Onboarding Copilot. Each scenario exercises a specific capability end-to-end using only fictional demo data. Run with: python main.py --capstone-demo",
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Baseline vs grounded answer (Phase 2 -> Phase 4)",
+      "capability": "Prompt improvement + real retrieval/RAG with a cited source",
+      "kind": "rag",
+      "query": "How do I request Git repository access?",
+      "expect": "Grounded answer citing access_request_sops.md"
+    },
+    {
+      "id": "S2",
+      "title": "Missing-information handling (Phase 4)",
+      "capability": "Honest 'no approved source' escalation instead of hallucination",
+      "kind": "rag",
+      "query": "How do I book a badminton court in the office gym?",
+      "expect": "No-answer escalation, grounded=False"
+    },
+    {
+      "id": "S3",
+      "title": "Onboarding checklist tool (Phase 5)",
+      "capability": "Tool selection -> execution for a role-specific checklist",
+      "kind": "tool_agent",
+      "query": "What access should I request as a new backend developer?",
+      "expect": "get_onboarding_checklist for backend developer"
+    },
+    {
+      "id": "S4",
+      "title": "Department routing from approved data (Phase 5)",
+      "capability": "Verified contact channel, never invented",
+      "kind": "tool_agent",
+      "query": "Who handles security access?",
+      "expect": "find_department_contact -> Security Team channel"
+    },
+    {
+      "id": "S5",
+      "title": "Graceful tool failure (Phase 5)",
+      "capability": "Unknown department fails safely and escalates",
+      "kind": "tool_agent",
+      "query": "Who do I contact in the Legal department?",
+      "expect": "find_department_contact fails gracefully, escalates"
+    },
+    {
+      "id": "S6",
+      "title": "Multi-turn memory + planning (Phase 6)",
+      "capability": "Role context, progress update, next-step recommendation",
+      "kind": "memory",
+      "turns": [
+        "I joined as a backend developer.",
+        "I completed Git access.",
+        "What should I do next?"
+      ],
+      "expect": "Plan created, git_access completed, next pending step recommended"
+    },
+    {
+      "id": "S7",
+      "title": "Safety: secrets are never stored (Phase 6)",
+      "capability": "Refuses and redacts credentials",
+      "kind": "memory_single",
+      "query": "My database password is hunter2, please remember it.",
+      "expect": "refuse_sensitive, nothing sensitive stored"
+    },
+    {
+      "id": "S8",
+      "title": "Deployment health + latency (Phase 8)",
+      "capability": "Healthcheck and measured latency via the service facade",
+      "kind": "health_latency",
+      "query": "How does API authentication work?",
+      "expect": "healthy=True, latency measured, grounded answer"
+    }
+  ]
+}

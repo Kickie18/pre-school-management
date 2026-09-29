@@ -1,0 +1,58 @@
+{
+  "description": "Fictional demo department contacts. Placeholders only; not real people or emails.",
+  "departments": {
+    "HR": {
+      "responsible_team": "HR",
+      "channel": "hr-support ticket queue",
+      "handles": ["employee policies", "leave", "benefits", "onboarding procedures"],
+      "note": "Placeholder demo contact channel, not a real address."
+    },
+    "IT": {
+      "responsible_team": "IT Helpdesk",
+      "channel": "it-helpdesk ticket queue",
+      "handles": ["laptop setup", "vpn", "software installation", "account issues"],
+      "note": "Placeholder demo contact channel, not a real address."
+    },
+    "Security": {
+      "responsible_team": "Security Team",
+      "channel": "security-support ticket queue",
+      "handles": ["security access", "security training", "security policy", "incident reporting"],
+      "note": "Placeholder demo contact channel, not a real address."
+    },
+    "Finance/Payroll": {
+      "responsible_team": "Finance/Payroll",
+      "channel": "finance-support ticket queue",
+      "handles": ["payroll", "tax documents", "reimbursement"],
+      "note": "Placeholder demo contact channel, not a real address."
+    },
+    "Facilities": {
+      "responsible_team": "Facilities/Admin",
+      "channel": "facilities-support ticket queue",
+      "handles": ["access card", "office access", "workplace facilities", "parking"],
+      "note": "Placeholder demo contact channel, not a real address."
+    },
+    "Engineering/DevOps": {
+      "responsible_team": "Engineering / DevOps / SME",
+      "channel": "eng-onboarding ticket queue",
+      "handles": ["repository access", "environment setup", "architecture questions", "deployment questions"],
+      "note": "Placeholder demo contact channel, not a real address."
+    }
+  },
+  "aliases": {
+    "hr": "HR",
+    "human resources": "HR",
+    "it": "IT",
+    "it helpdesk": "IT",
+    "helpdesk": "IT",
+    "security": "Security",
+    "security team": "Security",
+    "finance": "Finance/Payroll",
+    "payroll": "Finance/Payroll",
+    "facilities": "Facilities",
+    "admin": "Facilities",
+    "engineering": "Engineering/DevOps",
+    "devops": "Engineering/DevOps",
+    "dev ops": "Engineering/DevOps",
+    "sme": "Engineering/DevOps"
+  }
+}

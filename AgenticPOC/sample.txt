@@ -1,0 +1,7 @@
+Deterministic now. But bag-of-words gives the "pets/policy/office" query a 0.271 top score — overlapping with legitimate low scorers — so it's a poor no-answer example. I need a no-answer demo query that both passes the baseline guard and scores clearly low. Let me empirically test candidates.
+
+hit@4 is now 1.0 and MRR 0.79, but the no-answer detection still fails: the offline embedder gives weak partial matches (shared words like "office/policy/company") a non-trivial score, so the threshold needs calibration. Let me inspect the actual score distribution to pick a defensible retrieval_min_score.
+
+
+
+

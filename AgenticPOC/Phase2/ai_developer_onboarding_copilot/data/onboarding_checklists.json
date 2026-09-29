@@ -1,0 +1,49 @@
+{
+  "description": "Fictional demo onboarding checklists by role. Task ids link to progress updates.",
+  "roles": {
+    "backend developer": [
+      { "id": "it_setup", "title": "Complete IT setup and VPN access" },
+      { "id": "git_access", "title": "Request Git repository access" },
+      { "id": "db_access", "title": "Request development database access" },
+      { "id": "environment", "title": "Set up your local development environment" },
+      { "id": "architecture", "title": "Read the architecture documentation and domain glossary" }
+    ],
+    "frontend developer": [
+      { "id": "it_setup", "title": "Complete IT setup and VPN access" },
+      { "id": "git_access", "title": "Request Git repository access" },
+      { "id": "environment", "title": "Set up your local development environment" },
+      { "id": "design_system", "title": "Review the demo design system and component library" },
+      { "id": "architecture", "title": "Read the architecture documentation" }
+    ],
+    "ai developer": [
+      { "id": "it_setup", "title": "Complete IT setup and VPN access" },
+      { "id": "git_access", "title": "Request Git repository access" },
+      { "id": "db_access", "title": "Request development database access" },
+      { "id": "environment", "title": "Set up your local development environment" },
+      { "id": "domain", "title": "Read the domain glossary and data documentation" }
+    ],
+    "default": [
+      { "id": "it_setup", "title": "Complete IT setup and VPN access" },
+      { "id": "git_access", "title": "Request Git repository access" },
+      { "id": "environment", "title": "Set up your local development environment" },
+      { "id": "buddy", "title": "Meet your onboarding buddy" },
+      { "id": "domain", "title": "Read the domain glossary" }
+    ]
+  },
+  "task_aliases": {
+    "git access": "git_access",
+    "git repository access": "git_access",
+    "repository access": "git_access",
+    "database access": "db_access",
+    "db access": "db_access",
+    "development database access": "db_access",
+    "vpn": "it_setup",
+    "it setup": "it_setup",
+    "environment": "environment",
+    "local environment": "environment",
+    "environment setup": "environment",
+    "onboarding buddy": "buddy",
+    "domain glossary": "domain",
+    "architecture": "architecture"
+  }
+}

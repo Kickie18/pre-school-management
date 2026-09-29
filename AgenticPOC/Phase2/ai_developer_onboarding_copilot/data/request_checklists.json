@@ -1,0 +1,59 @@
+{
+  "description": "Fictional demo request checklists. SOP references point to knowledge/raw documents.",
+  "requests": {
+    "git repository access": {
+      "owner": "Engineering/DevOps",
+      "required_information": ["team", "repository name", "business justification"],
+      "sop_reference": "access_request_sops.md",
+      "steps": [
+        "Open the access portal and select Git repository access (demo form).",
+        "Provide your team, the repository name, and a business justification.",
+        "Manager approves the request in the demo workflow.",
+        "DevOps grants access, usually within one business day in the demo scenario."
+      ]
+    },
+    "development database access": {
+      "owner": "Engineering/DevOps",
+      "required_information": ["environment (dev or test)", "reason for access", "manager approval", "data owner approval"],
+      "sop_reference": "access_request_sops.md",
+      "steps": [
+        "Open the access portal and select Development database access (demo form).",
+        "Provide the environment (dev or test) and the reason for access.",
+        "Obtain manager and data owner approval in the demo policy.",
+        "Production database access is never granted through this SOP."
+      ]
+    },
+    "vpn access": {
+      "owner": "IT",
+      "required_information": ["team", "justification"],
+      "sop_reference": "it_setup.md",
+      "steps": [
+        "Install the demo VPN client from the IT self-service catalog.",
+        "Enroll in multi-factor authentication.",
+        "Connect using your corporate account."
+      ]
+    },
+    "jira access": {
+      "owner": "Engineering/DevOps",
+      "required_information": ["team", "project key", "justification"],
+      "sop_reference": "access_request_sops.md",
+      "steps": [
+        "Open the access portal and select Jira/Confluence access (demo form).",
+        "Provide your team and the project key.",
+        "Manager approves the request in the demo workflow."
+      ]
+    }
+  },
+  "aliases": {
+    "database access": "development database access",
+    "db access": "development database access",
+    "development database access": "development database access",
+    "git access": "git repository access",
+    "repository access": "git repository access",
+    "git repository access": "git repository access",
+    "vpn": "vpn access",
+    "vpn access": "vpn access",
+    "jira": "jira access",
+    "confluence": "jira access"
+  }
+}

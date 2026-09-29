@@ -1,0 +1,16 @@
+# Keep the image small and reproducible.
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.gitignore
+.env
+logs/
+*.log
+tests/
+docs/
+.vscode/
+.mypy_cache/
+.pytest_cache/
