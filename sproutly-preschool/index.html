@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kridashala | Premium Preschool &amp; Kindergarten</title>
+  <meta name="description" content="Kridashala nurtures creativity, confidence and lifelong learning for children aged 2–6 through play-based programs, expert educators and safe, inspiring classrooms.">
+  <meta name="keywords" content="preschool, kindergarten, early learning, daycare, pre-k, tiny tots, STEM for kids, early childhood education">
+  <meta name="theme-color" content="#FF7B54" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1623" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://www.kridashala.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kridashala — Where Little Minds Grow Into Big Dreams">
+  <meta property="og:description" content="Play-based preschool programs for ages 2–6. Book a tour today.">
+  <meta property="og:url" content="https://www.kridashala.com/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=1200&h=630&q=75">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=900&q=75" fetchpriority="high">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Apply theme before paint to avoid a flash of the wrong theme -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      window.Kridashala = {
+        components: {},
+        reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches
+      };
+      try {
+        var t = localStorage.getItem('kridashala-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.setAttribute('data-theme', t);
+      } catch (e) { d.setAttribute('data-theme', 'light'); }
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Preschool",
+    "name": "Kridashala",
+    "url": "https://www.kridashala.com/",
+    "logo": "https://www.kridashala.com/assets/logo.png",
+    "telephone": "+1-555-012-3456",
+    "email": "hello@kridashala.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "128 Meadow Lane",
+      "addressLocality": "Portland",
+      "addressRegion": "OR",
+      "postalCode": "97205",
+      "addressCountry": "US"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 12.891591, "longitude": 80.203173 },
+    "hasMap": "https://www.google.com/maps?q=12.891591,80.203173",
+    "openingHours": "Mo-Fr 07:30-18:00",
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "312" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ SVG ICON SPRITE ============ -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.8.3 5 2.4 5 5.3"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></symbol>
+      <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 7c-1.5-1-5-1.5-6.5 1.5S5 16 7 19s3.5 2.5 5 1.7c1.5.8 3 1.3 5-1.7s2-7.5.5-10.5S13.5 6 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/></symbol>
+      <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 21v-6"/><path d="M12 3l6 8h-3l4 5H5l4-5H6z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9-9.5C2 7 4.5 4 7.6 4c1.9 0 3.4 1 4.4 2.5C13 5 14.5 4 16.4 4 19.5 4 22 7 21 10.5 19.5 15.4 12 20 12 20z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5L16 14l4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+      <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+      <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+      <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+      <symbol id="i-abc" viewBox="0 0 24 24"><path d="M3 17l3-9 3 9M4 14h4M12 8h3a2 2 0 0 1 0 4h-3zM12 12h3.5a2.5 2.5 0 0 1 0 5H12zM12 8v9M22 9a3.5 3.5 0 1 0 0 7"/></symbol>
+      <symbol id="i-math" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 8.5h4M9 6.5v4M13.5 8.5h4M7 15.5l3 3M10 15.5l-3 3M13.5 15.5h4M13.5 18h4"/></symbol>
+      <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 3.5a2 2 0 0 1 4 0V5h4v4h1.5a2 2 0 0 1 0 4H18v6h-5v-1.5a2 2 0 0 0-4 0V19H4v-6h1.5a2 2 0 0 0 0-4H4V5h6z"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+      <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M15.5 3H13a4 4 0 0 0-4 4v3H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7.5a1 1 0 0 1 1-1h2z"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
+      <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-2 1.2-3 2.6-3S17 11.4 17 13.5V17"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="top" data-component="navbar">
+    <nav class="container navbar__inner" aria-label="Primary">
+      <a href="#top" class="logo" aria-label="Kridashala — home">
+        <img class="logo__img" src="assets/logo.png" alt="Kridashala — Play, Learn, Grow, Fly" width="1134" height="238" fetchpriority="high">
+      </a>
+
+      <ul class="navbar__links" id="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#activities">Daily Life</a></li>
+        <li><a href="#teachers">Teachers</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="navbar__mobile-cta"><a class="btn btn--primary" href="#contact">Enroll Now</a></li>
+      </ul>
+
+      <div class="navbar__actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="icon icon--sun"><use href="#i-sun"/></svg>
+          <svg class="icon icon--moon"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm navbar__cta" href="#contact">Book a Tour</a>
+        <button class="icon-btn navbar__toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Open menu">
+          <svg class="icon icon--open"><use href="#i-menu"/></svg>
+          <svg class="icon icon--close"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ 1. HERO ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title" data-component="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="blob blob--orange" data-depth="0.25"></span>
+        <span class="blob blob--blue" data-depth="0.4"></span>
+        <span class="blob blob--green" data-depth="0.15"></span>
+        <span class="float-shape float-shape--star" data-depth="0.6"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>
+        <span class="float-shape float-shape--abc" data-depth="0.5">ABC</span>
+        <span class="float-shape float-shape--123" data-depth="0.7">123</span>
+        <span class="float-shape float-shape--circle" data-depth="0.35"></span>
+        <span class="float-shape float-shape--triangle" data-depth="0.45"></span>
+        <span class="float-shape float-shape--squiggle" data-depth="0.3">
+          <svg viewBox="0 0 120 30"><path d="M2 15c10-14 20-14 30 0s20 14 30 0 20-14 30 0 20 14 26 0"/></svg>
+        </span>
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow reveal"><svg class="icon"><use href="#i-sparkle"/></svg> Now enrolling for 2027 · Ages 2–6</p>
+          <h1 id="hero-title" class="hero__title reveal" style="--d:80ms">
+            Where Little Minds Grow Into <span class="text-gradient">Big Dreams</span>
+          </h1>
+          <p class="hero__lead reveal" style="--d:160ms">
+            Nurturing creativity, confidence, and lifelong learning through engaging early childhood education.
+          </p>
+          <div class="hero__ctas reveal" style="--d:240ms">
+            <a href="#contact" class="btn btn--primary btn--lg">Book a Tour <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a href="#programs" class="btn btn--ghost btn--lg">Enroll Now</a>
+          </div>
+          <div class="hero__trust reveal" style="--d:320ms">
+            <div class="avatar-stack" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=80&h=80&q=70" alt="" width="40" height="40">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&h=80&q=70" alt="" width="40" height="40">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=80&h=80&q=70" alt="" width="40" height="40">
+            </div>
+            <p><strong>4.9/5</strong> rating from 312 parent reviews</p>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal reveal--scale" style="--d:200ms">
+          <div class="hero__image-wrap" data-parallax="0.08">
+            <img class="hero__image" src="https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=900&q=75"
+                 srcset="https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=600&q=75 600w,
+                         https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=900&q=75 900w,
+                         https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=1300&q=75 1300w"
+                 sizes="(max-width: 900px) 92vw, 46vw"
+                 alt="Three smiling preschool children sitting together in a bright classroom"
+                 width="900" height="1000" fetchpriority="high">
+          </div>
+          <figure class="hero__mini hero__mini--a glass" data-parallax="-0.12">
+            <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=300&h=300&q=70" alt="Toddler with colourful face paint smiling up at the sky" width="150" height="150" loading="lazy">
+          </figure>
+          <div class="hero__badge glass" data-parallax="-0.06">
+            <span class="hero__badge-icon"><svg class="icon"><use href="#i-award"/></svg></span>
+            <span><strong>Top Rated</strong><small>Preschool 2026</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="hero__stats" aria-label="Kridashala at a glance">
+          <li class="stat-card glass reveal" style="--d:0ms"><strong><span data-count="500">0</span>+</strong><span>Happy Families</span></li>
+          <li class="stat-card glass reveal" style="--d:80ms"><strong><span data-count="25">0</span>+</strong><span>Expert Educators</span></li>
+          <li class="stat-card glass reveal" style="--d:160ms"><strong><span data-count="10">0</span></strong><span>Years Experience</span></li>
+          <li class="stat-card glass reveal" style="--d:240ms"><strong><span data-count="98">0</span>%</strong><span>Parent Satisfaction</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 2. ABOUT ============ -->
+    <section class="section about" id="about" aria-labelledby="about-title" data-component="about">
+      <div class="container about__grid">
+        <div class="about__collage reveal reveal--left">
+          <img class="about__img about__img--1" src="https://images.unsplash.com/photo-1544776193-352d25ca82cd?auto=format&fit=crop&w=700&q=75" alt="Teacher helping a young girl with her drawing" width="700" height="840" loading="lazy">
+          <img class="about__img about__img--2" src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=500&q=75" alt="Group of cheerful children smiling at the camera" width="500" height="500" loading="lazy">
+          <img class="about__img about__img--3" src="https://images.unsplash.com/photo-1564429238817-393bd4286b2d?auto=format&fit=crop&w=500&q=75" alt="Wooden alphabet letters and play dough on a classroom table" width="500" height="380" loading="lazy">
+          <div class="float-badge float-badge--top glass">
+            <span class="float-badge__icon bg-green"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <span><strong>Licensed &amp; Accredited</strong><small>NAEYC certified</small></span>
+          </div>
+          <div class="float-badge float-badge--bottom glass">
+            <span class="float-badge__icon bg-yellow"><svg class="icon"><use href="#i-star"/></svg></span>
+            <span><strong>10+ Years</strong><small>of joyful learning</small></span>
+          </div>
+        </div>
+
+        <div class="about__content">
+          <p class="eyebrow reveal">About Kridashala</p>
+          <h2 id="about-title" class="section-title reveal">A child-centred place to <span class="text-gradient">explore, wonder &amp; grow</span></h2>
+          <p class="section-lead reveal">We believe every child is naturally curious and capable. Our play-based, inquiry-led approach blends the best of Reggio Emilia, Montessori and modern early-years research to build strong foundations for life.</p>
+
+          <div class="pillars">
+            <article class="pillar reveal">
+              <span class="pillar__icon bg-orange"><svg class="icon"><use href="#i-heart"/></svg></span>
+              <div><h3>Our Mission</h3><p>To provide a warm, safe and stimulating environment where every child feels seen, valued and inspired.</p></div>
+            </article>
+            <article class="pillar reveal" style="--d:80ms">
+              <span class="pillar__icon bg-blue"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+              <div><h3>Our Vision</h3><p>Raising kind, confident and creative thinkers who love learning and care for the world around them.</p></div>
+            </article>
+            <article class="pillar reveal" style="--d:160ms">
+              <span class="pillar__icon bg-green"><svg class="icon"><use href="#i-puzzle"/></svg></span>
+              <div><h3>Learning Philosophy</h3><p>Children learn best through play, hands-on discovery, rich conversation and meaningful relationships.</p></div>
+            </article>
+          </div>
+
+          <!-- Interactive timeline (tabs) -->
+          <div class="journey reveal" data-component="journey">
+            <h3 class="journey__title">Our journey</h3>
+            <div class="journey__tabs" role="tablist" aria-label="Kridashala milestones">
+              <button role="tab" id="jt-1" aria-controls="jp-1" aria-selected="true">2016</button>
+              <button role="tab" id="jt-2" aria-controls="jp-2" aria-selected="false" tabindex="-1">2018</button>
+              <button role="tab" id="jt-3" aria-controls="jp-3" aria-selected="false" tabindex="-1">2021</button>
+              <button role="tab" id="jt-4" aria-controls="jp-4" aria-selected="false" tabindex="-1">2024</button>
+              <button role="tab" id="jt-5" aria-controls="jp-5" aria-selected="false" tabindex="-1">2026</button>
+              <span class="journey__rail" aria-hidden="true"><span class="journey__fill"></span></span>
+            </div>
+            <div class="journey__panels">
+              <div role="tabpanel" id="jp-1" aria-labelledby="jt-1" tabindex="0"><strong>Doors open.</strong> Kridashala begins with one classroom, two teachers and 14 curious little learners.</div>
+              <div role="tabpanel" id="jp-2" aria-labelledby="jt-2" tabindex="0" hidden><strong>Garden campus.</strong> We add an outdoor learning garden and our first nature-play curriculum.</div>
+              <div role="tabpanel" id="jp-3" aria-labelledby="jt-3" tabindex="0" hidden><strong>NAEYC accreditation.</strong> Recognised for excellence in early childhood education.</div>
+              <div role="tabpanel" id="jp-4" aria-labelledby="jt-4" tabindex="0" hidden><strong>STEM Discovery Lab.</strong> A dedicated maker space for young scientists and engineers opens.</div>
+              <div role="tabpanel" id="jp-5" aria-labelledby="jt-5" tabindex="0" hidden><strong>500+ families.</strong> Voted Top Rated Preschool by our local parent community.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. WHY CHOOSE US ============ -->
+    <section class="section features" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">Why families choose us</p>
+          <h2 id="why-title" class="section-title reveal">Everything your child needs to <span class="text-gradient">thrive</span></h2>
+          <p class="section-lead reveal">Thoughtfully designed spaces, caring experts and a curriculum that celebrates every milestone.</p>
+        </header>
+        <ul class="feature-grid">
+          <li class="feature-card reveal" style="--accent:var(--c-primary)"><span class="feature-card__icon"><svg class="icon"><use href="#i-cap"/></svg></span><h3>Qualified Teachers</h3><p>Degree-qualified educators with early-years certification and ongoing training.</p></li>
+          <li class="feature-card reveal" style="--accent:var(--c-secondary);--d:60ms"><span class="feature-card__icon"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Safe Environment</h3><p>Secure entry, CCTV, first-aid certified staff and child-safe materials throughout.</p></li>
+          <li class="feature-card reveal" style="--accent:var(--c-green);--d:120ms"><span class="feature-card__icon"><svg class="icon"><use href="#i-users"/></svg></span><h3>Small Class Sizes</h3><p>Low 1:6 ratios so every child gets individual attention and care.</p></li>
+          <li class="feature-card reveal" style="--accent:var(--c-yellow);--d:180ms"><span class="feature-card__icon"><svg class="icon"><use href="#i-flask"/></svg></span><h3>STEM Activities</h3><p>Hands-on experiments, building, coding toys and nature science every week.</p></li>
+          <li class="feature-card reveal" style="--accent:var(--c-secondary)"><span class="feature-card__icon"><svg class="icon"><use href="#i-palette"/></svg></span><h3>Arts &amp; Creativity</h3><p>Painting, sculpture, drama and music to spark imagination and self-expression.</p></li>
+          <li class="feature-card reveal" style="--accent:var(--c-green);--d:60ms"><span class="feature-card__icon"><svg class="icon"><use href="#i-apple"/></svg></span><h3>Healthy Meals</h3><p>Nutritionist-planned, freshly cooked meals and snacks with allergy-aware options.</p></li>
+          <li class="feature-card reveal" style="--accent:var(--c-yellow);--d:120ms"><span class="feature-card__icon"><svg class="icon"><use href="#i-tree"/></svg></span><h3>Outdoor Play Areas</h3><p>Garden, sandpit, climbing frames and splash zone for active, joyful play.</p></li>
+          <li class="feature-card reveal" style="--accent:var(--c-primary);--d:180ms"><span class="feature-card__icon"><svg class="icon"><use href="#i-heart"/></svg></span><h3>Emotional Development</h3><p>Mindfulness, empathy circles and social-emotional learning built into each day.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 4. PROGRAMS ============ -->
+    <section class="section programs" id="programs" aria-labelledby="programs-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">Learning programs</p>
+          <h2 id="programs-title" class="section-title reveal">A program for every <span class="text-gradient">stage of growth</span></h2>
+          <p class="section-lead reveal">Age-appropriate learning journeys that gently build independence, curiosity and school readiness.</p>
+        </header>
+        <div class="program-grid">
+          <article class="program-card reveal" style="--accent:var(--c-yellow)">
+            <div class="program-card__media"><img src="https://images.unsplash.com/photo-1526634332515-d56c5fd16991?auto=format&fit=crop&w=600&h=400&q=75" alt="Toddler playing with a red balloon" width="600" height="400" loading="lazy"><span class="chip">Age 2–3</span></div>
+            <div class="program-card__body">
+              <h3>Tiny Tots</h3>
+              <p class="program-card__meta"><svg class="icon"><use href="#i-clock"/></svg> Half day · 8:30am–12:30pm</p>
+              <h4>Activities</h4>
+              <ul class="ticks"><li>Sensory &amp; messy play</li><li>Songs &amp; rhymes</li><li>Gross motor play</li></ul>
+              <h4>Learning outcomes</h4>
+              <ul class="ticks"><li>Early language &amp; vocabulary</li><li>Confidence away from home</li></ul>
+              <a class="btn btn--outline btn--block" href="#contact" data-program="Tiny Tots">Enquire for Tiny Tots</a>
+            </div>
+          </article>
+          <article class="program-card reveal" style="--accent:var(--c-primary);--d:80ms">
+            <div class="program-card__media"><img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=600&h=400&q=75" alt="Child creating artwork with markers and paints" width="600" height="400" loading="lazy"><span class="chip">Age 3–4</span></div>
+            <div class="program-card__body">
+              <h3>Preschool</h3>
+              <p class="program-card__meta"><svg class="icon"><use href="#i-clock"/></svg> Full day · 8:30am–3:00pm</p>
+              <h4>Activities</h4>
+              <ul class="ticks"><li>Art studio &amp; storytelling</li><li>Counting &amp; pattern games</li><li>Nature walks</li></ul>
+              <h4>Learning outcomes</h4>
+              <ul class="ticks"><li>Social skills &amp; sharing</li><li>Fine motor development</li></ul>
+              <a class="btn btn--outline btn--block" href="#contact" data-program="Preschool">Enquire for Preschool</a>
+            </div>
+          </article>
+          <article class="program-card program-card--featured reveal" style="--accent:var(--c-secondary);--d:160ms">
+            <span class="ribbon">Most popular</span>
+            <div class="program-card__media"><img src="https://images.unsplash.com/photo-1560785496-3c9d27877182?auto=format&fit=crop&w=600&h=400&q=75" alt="Young boy practising writing at a wooden desk" width="600" height="400" loading="lazy"><span class="chip">Age 4–5</span></div>
+            <div class="program-card__body">
+              <h3>Pre-K</h3>
+              <p class="program-card__meta"><svg class="icon"><use href="#i-clock"/></svg> Full day · 8:30am–3:30pm</p>
+              <h4>Activities</h4>
+              <ul class="ticks"><li>Phonics &amp; early reading</li><li>STEM Discovery Lab</li><li>Music &amp; movement</li></ul>
+              <h4>Learning outcomes</h4>
+              <ul class="ticks"><li>Pre-reading &amp; number sense</li><li>Problem solving</li></ul>
+              <a class="btn btn--primary btn--block" href="#contact" data-program="Pre-K">Enquire for Pre-K</a>
+            </div>
+          </article>
+          <article class="program-card reveal" style="--accent:var(--c-green);--d:240ms">
+            <div class="program-card__media"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=600&h=400&q=75" alt="Kindergarten children writing together at a table" width="600" height="400" loading="lazy"><span class="chip">Age 5–6</span></div>
+            <div class="program-card__body">
+              <h3>Kindergarten</h3>
+              <p class="program-card__meta"><svg class="icon"><use href="#i-clock"/></svg> Full day · 8:30am–3:30pm</p>
+              <h4>Activities</h4>
+              <ul class="ticks"><li>Guided reading &amp; writing</li><li>Maths investigations</li><li>Project-based learning</li></ul>
+              <h4>Learning outcomes</h4>
+              <ul class="ticks"><li>School readiness</li><li>Independent learning</li></ul>
+              <a class="btn btn--outline btn--block" href="#contact" data-program="Kindergarten">Enquire for Kindergarten</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. DAILY ACTIVITIES ============ -->
+    <section class="section activities" id="activities" aria-labelledby="activities-title" data-component="activities">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">A day at Kridashala</p>
+          <h2 id="activities-title" class="section-title reveal">Joyful routines, <span class="text-gradient">meaningful moments</span></h2>
+          <p class="section-lead reveal">A balanced rhythm of guided learning, free play, rest and discovery.</p>
+        </header>
+        <ol class="timeline">
+          <li class="timeline__item reveal" style="--accent:var(--c-primary)">
+            <span class="timeline__dot"><svg class="icon"><use href="#i-palette"/></svg></span>
+            <div class="timeline__card"><time>8:30 AM</time><h3>Creative Arts</h3><p>Painting, collage and clay to warm up little hands and big imaginations.</p></div>
+          </li>
+          <li class="timeline__item reveal" style="--accent:var(--c-secondary)">
+            <span class="timeline__dot"><svg class="icon"><use href="#i-book"/></svg></span>
+            <div class="timeline__card"><time>9:15 AM</time><h3>Story Time</h3><p>Interactive read-alouds and puppet shows that build listening and vocabulary.</p></div>
+          </li>
+          <li class="timeline__item reveal" style="--accent:var(--c-green)">
+            <span class="timeline__dot"><svg class="icon"><use href="#i-math"/></svg></span>
+            <div class="timeline__card"><time>10:00 AM</time><h3>Mathematics</h3><p>Counting, sorting, shapes and patterns through playful, hands-on games.</p></div>
+          </li>
+          <li class="timeline__item reveal" style="--accent:var(--c-yellow)">
+            <span class="timeline__dot"><svg class="icon"><use href="#i-abc"/></svg></span>
+            <div class="timeline__card"><time>10:45 AM</time><h3>Language Learning</h3><p>Phonics, songs and a gentle introduction to Spanish and sign language.</p></div>
+          </li>
+          <li class="timeline__item reveal" style="--accent:var(--c-primary)">
+            <span class="timeline__dot"><svg class="icon"><use href="#i-music"/></svg></span>
+            <div class="timeline__card"><time>11:30 AM</time><h3>Music</h3><p>Rhythm, instruments and movement that grow coordination and joy.</p></div>
+          </li>
+          <li class="timeline__item reveal" style="--accent:var(--c-green)">
+            <span class="timeline__dot"><svg class="icon"><use href="#i-tree"/></svg></span>
+            <div class="timeline__card"><time>1:30 PM</time><h3>Outdoor Play</h3><p>Climbing, gardening and splash play in our sunny, secure garden.</p></div>
+          </li>
+          <li class="timeline__item reveal" style="--accent:var(--c-secondary)">
+            <span class="timeline__dot"><svg class="icon"><use href="#i-flask"/></svg></span>
+            <div class="timeline__card"><time>2:15 PM</time><h3>STEM Discovery</h3><p>Simple experiments, building challenges and bug-hunting adventures.</p></div>
+          </li>
+          <li class="timeline__item reveal" style="--accent:var(--c-yellow)">
+            <span class="timeline__dot"><svg class="icon"><use href="#i-users"/></svg></span>
+            <div class="timeline__card"><time>3:00 PM</time><h3>Social Skills Development</h3><p>Circle time, cooperative games and reflection on our day together.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 6. FACILITIES ============ -->
+    <section class="section facilities" id="facilities" aria-labelledby="facilities-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">Our campus</p>
+          <h2 id="facilities-title" class="section-title reveal">Spaces designed for <span class="text-gradient">wonder</span></h2>
+        </header>
+        <ul class="masonry">
+          <li class="masonry__item reveal"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=75" alt="Smart classroom with interactive learning" width="700" height="900" loading="lazy"><span class="masonry__label">Smart Classrooms</span></li>
+          <li class="masonry__item reveal" style="--d:60ms"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=700&q=75" alt="Library shelves full of books" width="700" height="460" loading="lazy"><span class="masonry__label">Library</span></li>
+          <li class="masonry__item reveal" style="--d:120ms"><img src="https://images.unsplash.com/photo-1575783970733-1aaedde1db74?auto=format&fit=crop&w=900&q=75" alt="Colourful outdoor playground with slides" width="900" height="460" loading="lazy"><span class="masonry__label">Play Area</span></li>
+          <li class="masonry__item reveal"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=700&q=75" alt="Science beakers in the STEM lab" width="700" height="460" loading="lazy"><span class="masonry__label">STEM Lab</span></li>
+          <li class="masonry__item reveal" style="--d:60ms"><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=75" alt="Curved bookshelves in a cosy reading zone" width="700" height="900" loading="lazy"><span class="masonry__label">Reading Zone</span></li>
+          <li class="masonry__item reveal" style="--d:120ms"><img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=700&q=75" alt="Soft blankets in the calm nap room" width="700" height="460" loading="lazy"><span class="masonry__label">Nap Room</span></li>
+          <li class="masonry__item reveal"><img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=700&q=75" alt="Paint brushes in the art studio" width="700" height="460" loading="lazy"><span class="masonry__label">Art Studio</span></li>
+          <li class="masonry__item reveal" style="--d:60ms"><img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?auto=format&fit=crop&w=900&q=75" alt="Bright, airy cafeteria with tables" width="900" height="460" loading="lazy"><span class="masonry__label">Cafeteria</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 7. TEACHERS ============ -->
+    <section class="section teachers" id="teachers" aria-labelledby="teachers-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">Meet our teachers</p>
+          <h2 id="teachers-title" class="section-title reveal">Caring experts who <span class="text-gradient">love what they do</span></h2>
+        </header>
+        <ul class="team-grid">
+          <li class="team-card reveal">
+            <div class="team-card__photo"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&h=560&q=75" alt="Portrait of Emma Collins" width="500" height="560" loading="lazy"></div>
+            <div class="team-card__body">
+              <h3>Emma Collins</h3><p class="team-card__role">Head of Early Years</p>
+              <ul class="team-card__meta"><li><svg class="icon"><use href="#i-clock"/></svg> 14 years experience</li><li><svg class="icon"><use href="#i-award"/></svg> M.Ed, Montessori Diploma</li></ul>
+              <ul class="socials socials--sm" aria-label="Emma Collins on social media"><li><a href="#" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a></li><li><a href="#" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a></li></ul>
+            </div>
+          </li>
+          <li class="team-card reveal" style="--d:80ms">
+            <div class="team-card__photo"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&h=560&q=75" alt="Portrait of Daniel Reyes" width="500" height="560" loading="lazy"></div>
+            <div class="team-card__body">
+              <h3>Daniel Reyes</h3><p class="team-card__role">STEM Lead Teacher</p>
+              <ul class="team-card__meta"><li><svg class="icon"><use href="#i-clock"/></svg> 9 years experience</li><li><svg class="icon"><use href="#i-award"/></svg> B.Sc, Early STEM Certified</li></ul>
+              <ul class="socials socials--sm" aria-label="Daniel Reyes on social media"><li><a href="#" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a></li><li><a href="#" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a></li></ul>
+            </div>
+          </li>
+          <li class="team-card reveal" style="--d:160ms">
+            <div class="team-card__photo"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&h=560&q=75" alt="Portrait of Sofia Martins" width="500" height="560" loading="lazy"></div>
+            <div class="team-card__body">
+              <h3>Sofia Martins</h3><p class="team-card__role">Art &amp; Creativity Teacher</p>
+              <ul class="team-card__meta"><li><svg class="icon"><use href="#i-clock"/></svg> 7 years experience</li><li><svg class="icon"><use href="#i-award"/></svg> BFA, Reggio Emilia Trained</li></ul>
+              <ul class="socials socials--sm" aria-label="Sofia Martins on social media"><li><a href="#" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a></li><li><a href="#" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a></li></ul>
+            </div>
+          </li>
+          <li class="team-card reveal" style="--d:240ms">
+            <div class="team-card__photo"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=500&h=560&q=75" alt="Portrait of Amara Okafor" width="500" height="560" loading="lazy"></div>
+            <div class="team-card__body">
+              <h3>Amara Okafor</h3><p class="team-card__role">Music &amp; Language Teacher</p>
+              <ul class="team-card__meta"><li><svg class="icon"><use href="#i-clock"/></svg> 11 years experience</li><li><svg class="icon"><use href="#i-award"/></svg> B.Mus, ECE Certificate</li></ul>
+              <ul class="socials socials--sm" aria-label="Amara Okafor on social media"><li><a href="#" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a></li><li><a href="#" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a></li></ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 8. TESTIMONIALS ============ -->
+    <section class="section testimonials" id="testimonials" aria-labelledby="testimonials-title" data-component="testimonials">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">Parent stories</p>
+          <h2 id="testimonials-title" class="section-title reveal">Loved by families <span class="text-gradient">across the city</span></h2>
+        </header>
+        <div class="carousel reveal" role="region" aria-roledescription="carousel" aria-label="Parent testimonials">
+          <div class="carousel__viewport">
+            <ul class="carousel__track" aria-live="polite">
+              <li class="testimonial" role="group" aria-roledescription="slide" aria-label="1 of 4">
+                <div class="stars" role="img" aria-label="Rated 5 out of 5"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></div>
+                <blockquote><p>“Our daughter runs through the door every morning. In just a few months her confidence, vocabulary and kindness have blossomed. The teachers truly know her.”</p></blockquote>
+                <div class="testimonial__author"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&h=120&q=70" alt="" width="56" height="56" loading="lazy"><div><strong>Hannah Brooks</strong><span>Mum of Lily, Preschool</span></div></div>
+              </li>
+              <li class="testimonial" role="group" aria-roledescription="slide" aria-label="2 of 4">
+                <div class="stars" role="img" aria-label="Rated 5 out of 5"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></div>
+                <blockquote><p>“The STEM lab is incredible — Noah comes home explaining volcanoes and magnets! The daily photo updates give us so much peace of mind.”</p></blockquote>
+                <div class="testimonial__author"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=70" alt="" width="56" height="56" loading="lazy"><div><strong>Marcus Lee</strong><span>Dad of Noah, Pre-K</span></div></div>
+              </li>
+              <li class="testimonial" role="group" aria-roledescription="slide" aria-label="3 of 4">
+                <div class="stars" role="img" aria-label="Rated 5 out of 5"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></div>
+                <blockquote><p>“Settling-in was so gentle. The Tiny Tots team made both of us feel welcome, and the healthy meals mean one less thing to worry about.”</p></blockquote>
+                <div class="testimonial__author"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&h=120&q=70" alt="" width="56" height="56" loading="lazy"><div><strong>Priya Sharma</strong><span>Mum of Arjun, Tiny Tots</span></div></div>
+              </li>
+              <li class="testimonial" role="group" aria-roledescription="slide" aria-label="4 of 4">
+                <div class="stars" role="img" aria-label="Rated 4 out of 5"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon icon--muted"><use href="#i-star"/></svg></div>
+                <blockquote><p>“Kindergarten here prepared Mia beautifully for first grade. She reads independently and loves solving problems with her friends.”</p></blockquote>
+                <div class="testimonial__author"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&h=120&q=70" alt="" width="56" height="56" loading="lazy"><div><strong>James Carter</strong><span>Dad of Mia, Kindergarten</span></div></div>
+              </li>
+            </ul>
+          </div>
+          <div class="carousel__controls">
+            <button class="icon-btn carousel__prev" type="button" aria-label="Previous testimonial"><svg class="icon"><use href="#i-chev-left"/></svg></button>
+            <div class="carousel__dots" role="group" aria-label="Choose testimonial"></div>
+            <button class="icon-btn carousel__next" type="button" aria-label="Next testimonial"><svg class="icon"><use href="#i-chev-right"/></svg></button>
+            <button class="icon-btn carousel__pause" type="button" aria-label="Pause automatic rotation" aria-pressed="false"><svg class="icon icon--pause"><use href="#i-pause"/></svg><svg class="icon icon--play"><use href="#i-play"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. STATISTICS ============ -->
+    <section class="stats-band" aria-labelledby="stats-title">
+      <div class="container">
+        <h2 id="stats-title" class="visually-hidden">School statistics</h2>
+        <ul class="stats-band__grid">
+          <li class="reveal"><strong><span data-count="500">0</span>+</strong><span>Active Students</span></li>
+          <li class="reveal" style="--d:60ms"><strong><span data-count="30">0</span></strong><span>Teachers</span></li>
+          <li class="reveal" style="--d:120ms"><strong><span data-count="15">0</span></strong><span>Classrooms</span></li>
+          <li class="reveal" style="--d:180ms"><strong><span data-count="100">0</span>+</strong><span>Activities</span></li>
+          <li class="reveal" style="--d:240ms"><strong><span data-count="98">0</span>%</strong><span>Parent Satisfaction</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 10. ADMISSIONS ============ -->
+    <section class="section admissions" id="admissions" aria-labelledby="admissions-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">Admissions</p>
+          <h2 id="admissions-title" class="section-title reveal">Joining Kridashala is <span class="text-gradient">simple</span></h2>
+          <p class="section-lead reveal">Five friendly steps from first hello to first day.</p>
+        </header>
+        <ol class="steps">
+          <li class="step reveal" style="--accent:var(--c-primary)"><span class="step__num">1</span><h3>Schedule a Visit</h3><p>Book a personal tour of our campus at a time that suits you.</p></li>
+          <li class="step reveal" style="--accent:var(--c-secondary);--d:80ms"><span class="step__num">2</span><h3>Meet Our Team</h3><p>Chat with our teachers and ask anything about our approach.</p></li>
+          <li class="step reveal" style="--accent:var(--c-green);--d:160ms"><span class="step__num">3</span><h3>Complete Application</h3><p>Submit a short online form with your child's details.</p></li>
+          <li class="step reveal" style="--accent:var(--c-yellow);--d:240ms"><span class="step__num">4</span><h3>Child Assessment</h3><p>A relaxed, play-based session so we can get to know your child.</p></li>
+          <li class="step reveal" style="--accent:var(--c-primary);--d:320ms"><span class="step__num">5</span><h3>Enrollment Confirmation</h3><p>Receive your welcome pack and settling-in schedule.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 11. GALLERY ============ -->
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title" data-component="gallery">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">Campus gallery</p>
+          <h2 id="gallery-title" class="section-title reveal">Little moments, <span class="text-gradient">big memories</span></h2>
+        </header>
+        <div class="filters reveal" role="group" aria-label="Filter gallery">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="learning" aria-pressed="false">Learning</button>
+          <button type="button" class="filter" data-filter="events" aria-pressed="false">Events</button>
+          <button type="button" class="filter" data-filter="classrooms" aria-pressed="false">Classrooms</button>
+          <button type="button" class="filter" data-filter="outdoor" aria-pressed="false">Outdoor Activities</button>
+        </div>
+        <p class="visually-hidden" aria-live="polite" id="gallery-status"></p>
+        <ul class="pin-grid">
+          <li class="pin" data-cat="learning"><img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=600&q=75" alt="Girl playing with a toy camera in a classroom" width="600" height="720" loading="lazy"></li>
+          <li class="pin" data-cat="outdoor"><img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=600&q=75" alt="Children playing ball in a sunny forest" width="600" height="400" loading="lazy"></li>
+          <li class="pin" data-cat="events"><img src="https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?auto=format&fit=crop&w=600&q=75" alt="Kids in superhero masks at a dress-up day" width="600" height="400" loading="lazy"></li>
+          <li class="pin" data-cat="classrooms"><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=600&q=75" alt="Bright, tidy classroom ready for the day" width="600" height="400" loading="lazy"></li>
+          <li class="pin" data-cat="learning"><img src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=600&q=75" alt="Laughing boy reading a book outdoors" width="600" height="760" loading="lazy"></li>
+          <li class="pin" data-cat="events"><img src="https://images.unsplash.com/photo-1594608661623-aa0bd3a69d98?auto=format&fit=crop&w=600&q=75" alt="Children with backpacks heading out on a field trip" width="600" height="420" loading="lazy"></li>
+          <li class="pin" data-cat="outdoor"><img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=600&q=75" alt="Toddler in a yellow raincoat exploring outside" width="600" height="760" loading="lazy"></li>
+          <li class="pin" data-cat="classrooms"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=75" alt="Apple, books and alphabet blocks on a teacher's desk" width="600" height="420" loading="lazy"></li>
+          <li class="pin" data-cat="learning"><img src="https://images.unsplash.com/photo-1535572290543-960a8046f5af?auto=format&fit=crop&w=600&q=75" alt="Wooden alphabet blocks" width="600" height="420" loading="lazy"></li>
+          <li class="pin" data-cat="events"><img src="https://images.unsplash.com/photo-1566140967404-b8b3932483f5?auto=format&fit=crop&w=600&q=75" alt="Many hands building a toy figure together" width="600" height="400" loading="lazy"></li>
+          <li class="pin" data-cat="outdoor"><img src="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?auto=format&fit=crop&w=600&q=75" alt="Happy boy flexing his arms by the lake" width="600" height="420" loading="lazy"></li>
+          <li class="pin" data-cat="classrooms"><img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=600&q=75" alt="Children working at their desks in class" width="600" height="720" loading="lazy"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 12. EVENTS ============ -->
+    <section class="section events" id="events" aria-labelledby="events-title" data-component="events">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">Upcoming events</p>
+          <h2 id="events-title" class="section-title reveal">What's happening <span class="text-gradient">at Kridashala</span></h2>
+        </header>
+        <ul class="event-grid">
+          <li class="event-card reveal" style="--accent:var(--c-secondary)" data-date="2026-12-12T09:30:00">
+            <div class="event-card__media"><img src="https://images.unsplash.com/photo-1530210124550-912dc1381cb8?auto=format&fit=crop&w=600&h=380&q=75" alt="Model skeleton for science day" width="600" height="380" loading="lazy"><time class="event-card__date" datetime="2026-12-12"><strong>12</strong>Dec</time></div>
+            <div class="event-card__body"><h3>Science Day</h3><p class="event-card__meta"><svg class="icon"><use href="#i-clock"/></svg> 9:30 AM – 12:00 PM · STEM Lab</p><p>Bubbles, volcanoes and magnets — a morning of hands-on experiments for the whole family.</p><div class="countdown" aria-label="Time until Science Day"></div></div>
+          </li>
+          <li class="event-card reveal" style="--accent:var(--c-green);--d:80ms" data-date="2027-01-16T10:00:00">
+            <div class="event-card__media"><img src="https://images.unsplash.com/photo-1597524678053-5e6fef52d8a3?auto=format&fit=crop&w=600&h=380&q=75" alt="Parents playing with their toddler" width="600" height="380" loading="lazy"><time class="event-card__date" datetime="2027-01-16"><strong>16</strong>Jan</time></div>
+            <div class="event-card__body"><h3>Parent Workshop</h3><p class="event-card__meta"><svg class="icon"><use href="#i-clock"/></svg> 10:00 AM – 11:30 AM · Main Hall</p><p>Practical tips on early literacy, screen time and emotional coaching from our experts.</p><div class="countdown" aria-label="Time until Parent Workshop"></div></div>
+          </li>
+          <li class="event-card reveal" style="--accent:var(--c-primary);--d:160ms" data-date="2027-02-20T14:00:00">
+            <div class="event-card__media"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&h=380&q=75" alt="Colourful paints and a brush" width="600" height="380" loading="lazy"><time class="event-card__date" datetime="2027-02-20"><strong>20</strong>Feb</time></div>
+            <div class="event-card__body"><h3>Art Exhibition</h3><p class="event-card__meta"><svg class="icon"><use href="#i-clock"/></svg> 2:00 PM – 5:00 PM · Art Studio</p><p>Our little artists showcase a term of paintings, sculptures and collaborative murals.</p><div class="countdown" aria-label="Time until Art Exhibition"></div></div>
+          </li>
+          <li class="event-card reveal" style="--accent:var(--c-yellow);--d:240ms" data-date="2027-03-13T09:00:00">
+            <div class="event-card__media"><img src="https://images.unsplash.com/photo-1517164850305-99a3e65bb47e?auto=format&fit=crop&w=600&h=380&q=75" alt="Children in a tug of war on the grass" width="600" height="380" loading="lazy"><time class="event-card__date" datetime="2027-03-13"><strong>13</strong>Mar</time></div>
+            <div class="event-card__body"><h3>Sports Day</h3><p class="event-card__meta"><svg class="icon"><use href="#i-clock"/></svg> 9:00 AM – 1:00 PM · Garden Field</p><p>Sack races, relays and parent fun-runs followed by a picnic lunch.</p><div class="countdown" aria-label="Time until Sports Day"></div></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 13. FAQ ============ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title" data-component="faq">
+      <div class="container faq__grid">
+        <header class="section-head section-head--left">
+          <p class="eyebrow reveal">FAQ</p>
+          <h2 id="faq-title" class="section-title reveal">Questions parents <span class="text-gradient">often ask</span></h2>
+          <p class="section-lead reveal">Can't find what you're looking for? <a href="#contact">Get in touch</a> — we're happy to help.</p>
+        </header>
+        <div class="accordion reveal">
+          <div class="accordion__item">
+            <h3><button type="button" class="accordion__btn" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">What ages do you accept?<svg class="icon"><use href="#i-plus"/></svg></button></h3>
+            <div class="accordion__panel" id="faq-1" role="region" aria-labelledby="faq-btn-1"><div><p>We welcome children from 2 to 6 years old across four programs: Tiny Tots, Preschool, Pre-K and Kindergarten.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3><button type="button" class="accordion__btn" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">What are your opening hours?<svg class="icon"><use href="#i-plus"/></svg></button></h3>
+            <div class="accordion__panel" id="faq-2" role="region" aria-labelledby="faq-btn-2"><div><p>We're open Monday to Friday, 7:30 AM – 6:00 PM, with optional early drop-off and after-school clubs.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3><button type="button" class="accordion__btn" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">What is your teacher-to-child ratio?<svg class="icon"><use href="#i-plus"/></svg></button></h3>
+            <div class="accordion__panel" id="faq-3" role="region" aria-labelledby="faq-btn-3"><div><p>Our ratios are 1:4 for Tiny Tots and 1:6 for older groups — well below state requirements.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3><button type="button" class="accordion__btn" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">Are meals included?<svg class="icon"><use href="#i-plus"/></svg></button></h3>
+            <div class="accordion__panel" id="faq-4" role="region" aria-labelledby="faq-btn-4"><div><p>Yes. Breakfast, lunch and two snacks are freshly prepared on-site. We cater for allergies and dietary needs.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3><button type="button" class="accordion__btn" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">How do you keep parents updated?<svg class="icon"><use href="#i-plus"/></svg></button></h3>
+            <div class="accordion__panel" id="faq-5" role="region" aria-labelledby="faq-btn-5"><div><p>Through our secure parent app you'll receive daily photos, meal and nap updates, plus termly progress reports.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3><button type="button" class="accordion__btn" aria-expanded="false" aria-controls="faq-6" id="faq-btn-6">When should I apply?<svg class="icon"><use href="#i-plus"/></svg></button></h3>
+            <div class="accordion__panel" id="faq-6" role="region" aria-labelledby="faq-btn-6"><div><p>We recommend applying 6–9 months before your preferred start date. Rolling admissions are available when spaces allow.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 14. CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title" data-component="contact">
+      <div class="container contact__grid">
+        <div class="contact__info">
+          <p class="eyebrow reveal">Contact &amp; admissions</p>
+          <h2 id="contact-title" class="section-title reveal">Come say <span class="text-gradient">hello!</span></h2>
+          <p class="section-lead reveal">Book a tour or ask us anything. Our admissions team replies within one working day.</p>
+          <ul class="contact__list reveal">
+            <li><span class="contact__icon bg-orange"><svg class="icon"><use href="#i-pin"/></svg></span><div><strong>Address</strong><address>128 Meadow Lane, Portland, OR 97205</address></div></li>
+            <li><span class="contact__icon bg-blue"><svg class="icon"><use href="#i-mail"/></svg></span><div><strong>Email</strong><a href="mailto:hello@kridashala.com">hello@kridashala.com</a></div></li>
+            <li><span class="contact__icon bg-green"><svg class="icon"><use href="#i-phone"/></svg></span><div><strong>Phone</strong><a href="tel:+15550123456">+1 (555) 012-3456</a></div></li>
+          </ul>
+          <div class="map reveal">
+            <iframe title="Google Map showing Kridashala location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+              src="https://maps.google.com/maps?q=12.891591,80.203173&amp;z=16&amp;output=embed"></iframe>
+          </div>
+        </div>
+
+        <form class="form glass-card reveal reveal--right" novalidate aria-labelledby="form-title"
+              action="https://formsubmit.co/shanhemanth@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New admission inquiry — Kridashala website">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <!-- Honeypot: real users never see or fill this; bots that do are dropped by FormSubmit -->
+          <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <h3 id="form-title">Admission inquiry</h3>
+          <div class="form__row">
+            <div class="field"><label for="f-parent">Parent name</label><input id="f-parent" name="parent" type="text" autocomplete="name" required aria-describedby="f-parent-err"><span class="field__error" id="f-parent-err"></span></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err"><span class="field__error" id="f-email-err"></span></div>
+          </div>
+          <div class="form__row">
+            <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" pattern="[0-9+()\-\s]{7,}" aria-describedby="f-phone-err"><span class="field__error" id="f-phone-err"></span></div>
+            <div class="field"><label for="f-age">Child's age</label>
+              <select id="f-age" name="age" required aria-describedby="f-age-err">
+                <option value="">Select age</option><option>2 years</option><option>3 years</option><option>4 years</option><option>5 years</option><option>6 years</option>
+              </select><span class="field__error" id="f-age-err"></span></div>
+          </div>
+          <div class="field"><label for="f-program">Program of interest</label>
+            <select id="f-program" name="program">
+              <option value="">Not sure yet</option><option>Tiny Tots</option><option>Preschool</option><option>Pre-K</option><option>Kindergarten</option>
+            </select></div>
+          <div class="field"><label for="f-msg">Message <span class="optional">(optional)</span></label><textarea id="f-msg" name="message" rows="4"></textarea></div>
+          <label class="check"><input type="checkbox" name="tour" checked> <span>I'd like to book a campus tour</span></label>
+          <button class="btn btn--primary btn--lg btn--block" type="submit">Send inquiry <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 15. FOOTER ============ -->
+  <footer class="footer" data-component="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#top" class="logo logo--light" aria-label="Kridashala — back to top">
+          <img class="logo__img" src="assets/logo.png" alt="Kridashala — Play, Learn, Grow, Fly" width="1134" height="238" loading="lazy">
+        </a>
+        <p>Nurturing curious, confident and kind little humans since 2016.</p>
+        <ul class="socials" aria-label="Kridashala on social media">
+          <li><a href="#" aria-label="Facebook"><svg class="icon"><use href="#i-facebook"/></svg></a></li>
+          <li><a href="#" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a></li>
+          <li><a href="#" aria-label="YouTube"><svg class="icon"><use href="#i-youtube"/></svg></a></li>
+          <li><a href="#" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a></li>
+        </ul>
+      </div>
+      <nav aria-label="Quick links">
+        <h2 class="footer__title">Quick Links</h2>
+        <ul class="footer__links"><li><a href="#about">About Us</a></li><li><a href="#why">Why Kridashala</a></li><li><a href="#admissions">Admissions</a></li><li><a href="#events">Events</a></li><li><a href="#faq">FAQ</a></li></ul>
+      </nav>
+      <nav aria-label="Programs">
+        <h2 class="footer__title">Programs</h2>
+        <ul class="footer__links"><li><a href="#programs">Tiny Tots (2–3)</a></li><li><a href="#programs">Preschool (3–4)</a></li><li><a href="#programs">Pre-K (4–5)</a></li><li><a href="#programs">Kindergarten (5–6)</a></li></ul>
+      </nav>
+      <div>
+        <h2 class="footer__title">Newsletter</h2>
+        <p>Monthly activity ideas and school news. No spam, ever.</p>
+        <form class="newsletter" novalidate>
+          <label for="nl-email" class="visually-hidden">Email address</label>
+          <input id="nl-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="btn btn--primary" type="submit">Subscribe</button>
+          <p class="newsletter__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span data-year>2026</span> Kridashala. All rights reserved.</p>
+      <p><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Accessibility</a></p>
+    </div>
+  </footer>
+
+  <a href="#top" class="back-to-top" aria-label="Back to top"><svg class="icon" style="transform:rotate(-90deg)"><use href="#i-arrow"/></svg></a>
+
+  <script src="js/components/theme.js" defer></script>
+  <script src="js/components/navbar.js" defer></script>
+  <script src="js/components/reveal.js" defer></script>
+  <script src="js/components/counters.js" defer></script>
+  <script src="js/components/parallax.js" defer></script>
+  <script src="js/components/journey.js" defer></script>
+  <script src="js/components/timeline.js" defer></script>
+  <script src="js/components/carousel.js" defer></script>
+  <script src="js/components/gallery.js" defer></script>
+  <script src="js/components/countdown.js" defer></script>
+  <script src="js/components/accordion.js" defer></script>
+  <script src="js/components/forms.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

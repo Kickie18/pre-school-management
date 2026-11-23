@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PreschoolManagement.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+83212569a2540e4372e338e27d53b6c4fa8ec2b0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0d1fb6098069bb7a38c4a9e791608cf660b9a038")]
 [assembly: System.Reflection.AssemblyProductAttribute("PreschoolManagement.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PreschoolManagement.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
