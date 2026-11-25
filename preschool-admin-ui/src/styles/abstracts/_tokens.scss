@@ -1,61 +1,110 @@
-// Design tokens for the Glass (glassmorphism) theme. Consumed as CSS custom properties so
-// components can theme themselves without importing Sass, and so the theme can be swapped
-// at runtime (dark/light) by toggling a body class.
+// Kridashala-inspired preschool palette, exposed to components as runtime-switchable tokens.
 :root {
-  // Brand palette
-  --color-primary: #4f46e5;
-  --color-secondary: #7c3aed;
-  --color-accent: #06b6d4;
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
+  --color-primary: #ff7b54;
+  --color-primary-ink: #b8401c;
+  --color-on-primary: #1d2939;
+  --color-secondary: #5b8def;
+  --color-secondary-ink: #2f5fc4;
+  --color-accent: #ffd166;
+  --color-success: #7ed957;
+  --color-warning: #f4b740;
   --color-danger: #ef4444;
 
-  // Glass surface — subtle blue liquid-glass tint (Apple Liquid Glass / Windows Mica inspired)
-  --glass-bg: rgba(96, 165, 250, 0.1);
-  --glass-bg-strong: rgba(96, 165, 250, 0.18);
-  --glass-border: rgba(147, 197, 253, 0.22);
-  --glass-shadow: 0 8px 32px rgba(2, 8, 23, 0.4), 0 1px 0 rgba(191, 219, 254, 0.08) inset;
-  --glass-glow: 0 0 24px rgba(59, 130, 246, 0.35);
-  --glass-blur: 20px;
-  --glass-blur-sm: 12px;
-  --glass-radius: 20px;
-  --glass-radius-sm: 12px;
+  --notification-success-bg: #2e7d32;
+  --notification-success-text: #fff;
+  --notification-error-bg: #c62828;
+  --notification-error-text: #fff;
+  --notification-warning-bg: #b45309;
+  --notification-warning-text: #fff;
+  --notification-info-bg: #1565c0;
+  --notification-info-text: #fff;
 
-  // Surfaces / text (dark-first defaults) — deep navy base so the blue glass tint reads clearly
-  --background-color: #070b16;
-  --background-gradient: radial-gradient(1200px 800px at 10% -10%, rgba(59, 130, 246, 0.4), transparent 60%),
-    radial-gradient(1000px 700px at 110% 10%, rgba(37, 99, 235, 0.32), transparent 55%),
-    radial-gradient(900px 900px at 50% 120%, rgba(6, 182, 212, 0.28), transparent 55%),
-    #070b16;
-  --surface-color: rgba(96, 165, 250, 0.07);
-  --surface-color-strong: rgba(96, 165, 250, 0.12);
-  --text-color: #f0f6ff;
-  --text-muted: rgba(240, 246, 255, 0.7);
+  --attendance-present-bg: #e6f4df;
+  --attendance-present-text: #245b20;
+  --attendance-absent-bg: #fde8e8;
+  --attendance-absent-text: #9b1c1c;
+  --attendance-late-bg: #fff0d6;
+  --attendance-late-text: #824000;
+  --attendance-halfday-bg: #e5efff;
+  --attendance-halfday-text: #2f5fc4;
+  --fieldset-border: #7f8a99;
 
-  // Motion
-  --ease-glass: cubic-bezier(0.16, 1, 0.3, 1);
+  --glass-bg: rgba(255, 255, 255, 0.92);
+  --glass-bg-strong: #fff;
+  --glass-border: rgba(29, 41, 57, 0.08);
+  --glass-shadow: 0 12px 32px -8px rgba(29, 41, 57, 0.12);
+  --glass-glow: 0 12px 30px -12px rgba(255, 123, 84, 0.45);
+  --glass-blur: 16px;
+  --glass-blur-sm: 10px;
+  --glass-radius: 22px;
+  --glass-radius-sm: 16px;
+
+  --background-color: #fafafa;
+  --background-gradient: radial-gradient(900px 520px at 0% 0%, rgba(255, 123, 84, 0.08), transparent 65%),
+    radial-gradient(860px 580px at 100% 0%, rgba(91, 141, 239, 0.07), transparent 62%),
+    #fafafa;
+  --surface-color: rgba(255, 255, 255, 0.72);
+  --surface-color-strong: #fff;
+  --text-color: #1d2939;
+  --text-muted: #475467;
+  --border-color: #eaeaea;
+
+  --font-heading: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease-glass: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 200ms;
   --duration-base: 250ms;
   --duration-slow: 300ms;
 }
 
 body.theme-light {
-  // Light liquid-glass blue — bright, airy frosted panels over a soft sky-blue backdrop.
-  --glass-bg: rgba(219, 234, 254, 0.55);
-  --glass-bg-strong: rgba(191, 219, 254, 0.7);
-  --glass-border: rgba(59, 130, 246, 0.28);
-  --glass-shadow: 0 8px 32px rgba(30, 64, 175, 0.14), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
-  --glass-glow: 0 0 24px rgba(37, 99, 235, 0.28);
+  --glass-bg: rgba(255, 255, 255, 0.92);
+  --glass-bg-strong: #fff;
+  --glass-border: rgba(29, 41, 57, 0.08);
+  --glass-shadow: 0 12px 32px -8px rgba(29, 41, 57, 0.12);
+  --glass-glow: 0 12px 30px -12px rgba(255, 123, 84, 0.45);
 
-  --background-color: #e8f1ff;
-  --background-gradient: radial-gradient(1200px 800px at 10% -10%, rgba(59, 130, 246, 0.22), transparent 60%),
-    radial-gradient(1000px 700px at 110% 10%, rgba(37, 99, 235, 0.16), transparent 55%),
-    radial-gradient(900px 900px at 50% 120%, rgba(6, 182, 212, 0.16), transparent 55%),
-    #e8f1ff;
-  --surface-color: rgba(37, 99, 235, 0.05);
-  --surface-color-strong: rgba(37, 99, 235, 0.09);
-  --text-color: #0b1a33;
-  --text-muted: rgba(11, 26, 51, 0.65);
+  --background-color: #fafafa;
+  --background-gradient: radial-gradient(900px 520px at 0% 0%, rgba(255, 123, 84, 0.08), transparent 65%),
+    radial-gradient(860px 580px at 100% 0%, rgba(91, 141, 239, 0.07), transparent 62%),
+    #fafafa;
+  --surface-color: rgba(255, 255, 255, 0.72);
+  --surface-color-strong: #fff;
+  --text-color: #1d2939;
+  --text-muted: #475467;
+  --border-color: #eaeaea;
+}
+
+body.theme-dark {
+  --color-primary-ink: #ff9c7d;
+  --color-secondary-ink: #8db2ff;
+  --color-on-primary: #1d2939;
+
+  --attendance-present-bg: #253f2b;
+  --attendance-present-text: #b9efaa;
+  --attendance-absent-bg: #48292d;
+  --attendance-absent-text: #ffc0bc;
+  --attendance-late-bg: #4a351e;
+  --attendance-late-text: #ffd99c;
+  --attendance-halfday-bg: #253753;
+  --attendance-halfday-text: #b6ccff;
+  --fieldset-border: #7f8a99;
+
+  --glass-bg: rgba(24, 33, 49, 0.94);
+  --glass-bg-strong: #1c2638;
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+  --glass-glow: 0 12px 30px -12px rgba(255, 123, 84, 0.45);
+
+  --background-color: #0f1623;
+  --background-gradient: radial-gradient(900px 520px at 0% 0%, rgba(255, 123, 84, 0.08), transparent 65%),
+    radial-gradient(860px 580px at 100% 0%, rgba(91, 141, 239, 0.08), transparent 62%),
+    #0f1623;
+  --surface-color: rgba(255, 255, 255, 0.04);
+  --surface-color-strong: #1c2638;
+  --text-color: #f2f4f7;
+  --text-muted: #a6b0c0;
+  --border-color: #283246;
 }
 
 // Respect the OS-level reduced motion preference everywhere.

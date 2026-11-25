@@ -1,10 +1,35 @@
 .table-wrapper {
   position: relative;
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: var(--color-secondary-ink) var(--border-color);
+  scrollbar-width: thin;
+}
+
+.table-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+  background: var(--border-color);
+  border-radius: 999px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--color-secondary-ink);
+  border-radius: 999px;
+}
+
+.table-scroll-hint {
+  display: none;
 }
 
 .data-table {
   width: 100%;
+}
+
+.mat-mdc-icon-button.mat-primary {
+  color: var(--color-primary-ink);
 }
 
 .table-loading {
@@ -19,6 +44,64 @@
   opacity: 0.7;
 }
 
-tr[mat-row] {
-  cursor: pointer;
+@media (max-width: 767px) {
+  .table-wrapper {
+    margin-inline: -12px;
+    padding-inline: 12px;
+    scroll-padding-inline: 12px;
+  }
+
+  .data-table {
+    width: max-content;
+    min-width: 100%;
+    overflow: visible;
+  }
+
+  .mat-mdc-header-cell,
+  .mat-mdc-cell {
+    padding-inline: 12px;
+  }
+
+  .mat-mdc-header-row > .mat-mdc-header-cell:first-child,
+  .mat-mdc-row > .mat-mdc-cell:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--glass-bg-strong);
+    border-inline-end: 1px solid var(--glass-border);
+  }
+
+  .mat-mdc-header-row > .mat-mdc-header-cell:first-child,
+  .mat-mdc-header-row > .mat-column-actions {
+    z-index: 3;
+  }
+
+  .mat-mdc-row > .mat-mdc-cell:first-child,
+  .mat-mdc-row > .mat-column-actions {
+    z-index: 2;
+  }
+
+  .mat-column-actions {
+    position: sticky;
+    right: 0;
+    background: var(--glass-bg-strong);
+    border-inline-start: 1px solid var(--glass-border);
+  }
+
+  .mat-mdc-row:hover > .mat-mdc-cell:first-child,
+  .mat-mdc-row:hover > .mat-column-actions {
+    background: color-mix(in srgb, var(--color-secondary) 5%, var(--glass-bg-strong));
+  }
+
+  .table-scroll-hint {
+    display: block;
+    margin: 0;
+    padding: 0 0 8px;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+
+  button[mat-icon-button] {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }

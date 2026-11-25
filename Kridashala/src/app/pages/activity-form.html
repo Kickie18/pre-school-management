@@ -1,0 +1,250 @@
+<div class="page form-page">
+  <app-child-picker [(selected)]="children" />
+
+  @switch (type()) {
+    @case ('diary') {
+      <section class="card">
+        <h3 class="section-title"><app-icon name="message" /> Type of Communication <span class="req">*</span></h3>
+        <div class="chips">
+          @for (o of opts.diary; track o) { <button class="chip" [class.active]="choice()[0] === o" (click)="pickOne(o)">{{ o }}</button> }
+        </div>
+      </section>
+      <div class="two">
+        <section class="card">
+          <h3 class="section-title"><app-icon name="heart" /> Likes &amp; Comments from Parents</h3>
+          <div class="opt-group">
+            <p class="opt-title">Likes</p>
+            <label class="check"><input type="radio" name="likes" value="like" [(ngModel)]="likes" />Allow parents to like</label>
+            <label class="check"><input type="radio" name="likes" value="likeView" [(ngModel)]="likes" />Allow parents to like &amp; view all likes</label>
+            <p class="opt-title">Comments</p>
+            <label class="check"><input type="radio" name="comments" value="comment" [(ngModel)]="comments" />Allow parents to comment</label>
+            <label class="check"><input type="radio" name="comments" value="commentView" [(ngModel)]="comments" />Allow parents to comment &amp; view all comments</label>
+          </div>
+        </section>
+        <section class="card">
+          <h3 class="section-title"><app-icon name="bell" /> Notifications for staff</h3>
+          <div class="opt-group">
+            <p class="opt-title">Notifications</p>
+            <label class="check"><input type="radio" name="sn" value="me" [(ngModel)]="staffNotify" />Only me</label>
+            <label class="check"><input type="radio" name="sn" value="program" [(ngModel)]="staffNotify" />Staff in the program</label>
+            <label class="check"><input type="radio" name="sn" value="admin" [(ngModel)]="staffNotify" />Staff in the program + Admin</label>
+          </div>
+        </section>
+      </div>
+      <section class="card">
+        <div class="row between wrap">
+          <h3 class="section-title"><app-icon name="edit" /> Message <span class="req">*</span></h3>
+          <div class="row wrap">
+            <button class="btn btn-outline-primary btn-sm" (click)="writeWithAi()"><app-icon name="wand" />Write with AI</button>
+            <button class="btn btn-outline btn-sm" (click)="tplOpen.set(true)"><app-icon name="file" />Pick a Template</button>
+            <button class="btn btn-outline btn-sm" (click)="addTplOpen.set(true)"><app-icon name="plus" />Add Template</button>
+          </div>
+        </div>
+        <div class="editor">
+          <div class="editor-bar">
+            <select class="select sm" [(ngModel)]="font" aria-label="Font">
+              @for (f of ['Poppins','Arial','Calibri','Times New Roman','Helvetica','Georgia','Verdana','Tahoma','Courier New']; track f) { <option>{{ f }}</option> }
+            </select>
+            <select class="select sm" [(ngModel)]="size" aria-label="Font size">
+              @for (s of ['10px','12px','14px','16px','18px','20px','24px','28px']; track s) { <option>{{ s }}</option> }
+            </select>
+            <button class="fmt" [class.on]="bold" (click)="bold = !bold"><b>B</b></button>
+            <button class="fmt" [class.on]="italic" (click)="italic = !italic"><i>I</i></button>
+          </div>
+          <textarea class="textarea" maxlength="2000" placeholder="Type your message here…" [(ngModel)]="details"
+            [style.font-family]="font" [style.font-size]="size" [style.font-weight]="bold ? 700 : 400" [style.font-style]="italic ? 'italic' : 'normal'"></textarea>
+          <div class="editor-foot muted small"><span>{{ wordCount() }} words</span><span>{{ details.length }}/2000</span></div>
+        </div>
+      </section>
+    }
+
+    @case ('photos') { <ng-container [ngTemplateOutlet]="dropzone" /> }
+    @case ('videos') { <ng-container [ngTemplateOutlet]="dropzone" /> }
+
+    @case ('play') {
+      <div class="two">
+        <section class="card">
+          <h3 class="section-title"><app-icon name="puzzle" /> Select Activity Type <span class="req">*</span></h3>
+          <div class="chips">@for (o of opts.playType; track o) { <button class="chip" [class.active]="sub() === o" (click)="sub.set(o)">{{ o }}</button> }</div>
+        </section>
+        <section class="card">
+          <h3 class="section-title"><app-icon name="clock" /> Select Activity Timings</h3>
+          <div class="row"><div class="field grow"><label>From</label><input class="input" type="time" [(ngModel)]="from" /></div>
+            <div class="field grow"><label>To</label><input class="input" type="time" [(ngModel)]="to" /></div></div>
+        </section>
+      </div>
+      <section class="card">
+        <h3 class="section-title"><app-icon name="sparkles" /> Activity Name <span class="req">*</span></h3>
+        <div class="chips">@for (o of opts.play; track o) { <button class="chip" [class.active]="choice().includes(o)" (click)="pickMany(o)">{{ o }}</button> }</div>
+      </section>
+    }
+
+    @case ('observation') {
+      <section class="card note-card">
+        <div class="note">
+          <h3>Note:</h3>
+          <ul><li>Observations are for internal records only and are not shared with parents.</li><li>Observations can be viewed under Child Activity Log.</li></ul>
+        </div>
+        <div class="row">
+          <label class="check"><input type="checkbox" [(ngModel)]="notifyStaff" />Notify Staff</label>
+          <span class="i-tip" title="Staff in the child's program will be notified">i</span>
+          <input class="input time-in" type="time" [(ngModel)]="time" aria-label="Time" />
+        </div>
+      </section>
+      <section class="card">
+        <div class="row between wrap">
+          <h3 class="section-title"><app-icon name="eyeScan" /> Observation Type <span class="req">*</span></h3>
+          <div class="search" style="width:260px"><app-icon name="search" /><input class="input" placeholder="Search observation type" [(ngModel)]="search" /></div>
+        </div>
+        <div class="chips">@for (o of filtered(opts.observation); track o) { <button class="chip" [class.active]="choice().includes(o)" (click)="pickMany(o)">{{ o }}</button> }</div>
+      </section>
+    }
+
+    @case ('star') {
+      <section class="card">
+        <h3 class="section-title"><app-icon name="star" /> Star Type <span class="req">*</span></h3>
+        <div class="stars">
+          @for (o of opts.star; track o) {
+            <button class="star" [class.active]="choice()[0] === o" (click)="pickOne(o)"><span class="emo">{{ starEmoji[o] }}</span>{{ o }}</button>
+          }
+        </div>
+      </section>
+    }
+
+    @case ('food') {
+      <div class="seg" style="align-self:flex-start">
+        @for (s of ['Home Food', 'School Food']; track s) { <button [class.active]="foodSource === s" (click)="foodSource = s">{{ s }}</button> }
+      </div>
+      <div class="two">
+        <section class="card">
+          <h3 class="section-title"><app-icon name="food" /> Select meal type <span class="req">*</span></h3>
+          <div class="chips">@for (o of opts.meal; track o) { <button class="chip" [class.active]="choice()[0] === o" (click)="pickOne(o)">{{ o }}</button> }</div>
+        </section>
+        <section class="card">
+          <h3 class="section-title"><app-icon name="clock" /> Meal time</h3>
+          <input class="input" type="time" [(ngModel)]="time" style="margin-top:12px" />
+        </section>
+      </div>
+      <div class="two">
+        <section class="card">
+          <h3 class="section-title"><app-icon name="grid" /> Select meal items</h3>
+          <div class="search" style="margin:12px 0"><app-icon name="search" /><input class="input" placeholder="Search meal items" [(ngModel)]="search" /></div>
+          <div class="chips">@for (o of filtered(opts.mealItems); track o) { <button class="chip" [class.active]="!!meals()[o]" (click)="toggleMeal(o)">{{ o }}</button> }</div>
+        </section>
+        <section class="card">
+          <h3 class="section-title"><app-icon name="checkCircle" /> Selected meal items <span class="muted">({{ mealKeys().length }})</span></h3>
+          @for (k of mealKeys(); track k) {
+            <div class="meal-row"><b>{{ k }}</b>
+              <div class="seg">@for (q of opts.qty; track q) { <button [class.active]="meals()[k] === q" (click)="setQty(k, q)">{{ q }}</button> }</div>
+            </div>
+          } @empty {
+            <div class="empty" style="padding:24px"><h2>No meal items selected</h2><p>Select items from the list to set their quantity</p></div>
+          }
+        </section>
+      </div>
+    }
+
+    @case ('sleep') {
+      <section class="card sleep">
+        <div class="zzz">z<span>z</span><span>z</span></div>
+        <h3 class="section-title"><app-icon name="moon" /> Select Sleep Timings <span class="req">*</span></h3>
+        <div class="row" style="max-width:520px;margin-top:12px">
+          <div class="field grow"><label>From <span class="req">*</span></label><input class="input" type="time" [(ngModel)]="from" /></div>
+          <div class="field grow"><label>To <span class="req">*</span></label><input class="input" type="time" [(ngModel)]="to" /></div>
+        </div>
+      </section>
+    }
+
+    @case ('potty') {
+      <section class="card">
+        <div class="row between"><h3 class="section-title"><app-icon name="baby" /> Activity Type <span class="req">*</span></h3>
+          <input class="input time-in" type="time" [(ngModel)]="time" aria-label="Time" /></div>
+        @for (g of ['Diaper', 'Potty']; track g) {
+          <p class="opt-title">{{ g }}</p>
+          <div class="chips">@for (o of opts.potty[g]; track o) {
+            <button class="chip" [class.active]="sub() === g && choice()[0] === o" (click)="sub.set(g); choice.set([o])">{{ o }}</button> }</div>
+        }
+      </section>
+    }
+
+    @case ('health') {
+      <section class="card">
+        <div class="row between"><h3 class="section-title"><app-icon name="heart" /> Select Health Update Type <span class="req">*</span></h3>
+          <input class="input time-in" type="time" [(ngModel)]="time" aria-label="Time" /></div>
+        <div class="chips">@for (o of opts.health; track o) { <button class="chip" [class.active]="choice()[0] === o" (click)="pickOne(o)">{{ o }}</button> }</div>
+        @if (choice()[0] === 'Growth') {
+          <div class="row" style="max-width:420px;margin-top:14px">
+            <div class="field grow"><label>Height (cm)</label><input class="input" type="number" min="0" [(ngModel)]="growth.height" /></div>
+            <div class="field grow"><label>Weight (kg)</label><input class="input" type="number" min="0" [(ngModel)]="growth.weight" /></div>
+          </div>
+        }
+      </section>
+    }
+  }
+
+  @if (type() !== 'diary') {
+    <section class="card">
+      <h3 class="section-title"><app-icon name="edit" /> {{ isMedia() ? 'Add a caption' : 'Add details' }} @if (type() === 'observation') { <span class="req">*</span> }</h3>
+      <textarea class="textarea" style="margin-top:12px" maxlength="2000" [placeholder]="isMedia() ? 'Add a caption' : 'Enter details here'" [(ngModel)]="details"></textarea>
+      <div class="foot">
+        <span class="muted small">{{ details.length }}/2000</span>
+        @if (!isMedia()) {
+          <label class="btn btn-outline btn-sm attach"><app-icon name="paperclip" />Attach Files
+            <input type="file" multiple hidden (change)="onFiles($any($event.target).files)" /></label>
+        }
+        <span class="grow"></span>
+        <button class="btn btn-outline" (click)="reset()">Cancel</button>
+        <button class="btn btn-primary" (click)="submit()">{{ type() === 'observation' ? 'Save' : 'Send' }}</button>
+      </div>
+      @if (!isMedia() && fileNames().length) {
+        <div class="files">@for (n of fileNames(); track $index) { <span class="file-pill"><app-icon name="file" />{{ n }}<button (click)="removeFile($index)"><app-icon name="close" /></button></span> }</div>
+      }
+    </section>
+  } @else {
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn btn-outline" (click)="reset()">Cancel</button>
+      <button class="btn btn-primary" (click)="submit()"><app-icon name="send" />Send</button>
+    </div>
+  }
+</div>
+
+<ng-template #dropzone>
+  <section class="card">
+    <label class="drop" [class.drag]="dragging" (dragover)="$event.preventDefault(); dragging = true" (dragleave)="dragging = false" (drop)="drop($event)">
+      <span class="drop-ico"><app-icon [name]="type() === 'photos' ? 'image' : 'video'" /></span>
+      <h3>Drop your {{ type() === 'photos' ? 'photos' : 'Video' }} here</h3>
+      <p class="muted">Drag &amp; drop {{ type() === 'photos' ? 'photos' : 'Video' }} or browse to upload</p>
+      <span class="btn btn-primary">Choose {{ type() === 'photos' ? 'Images' : 'Video' }}</span>
+      <span class="row" style="gap:6px">
+        @for (x of (type() === 'photos' ? ['JPG', 'JPEG', 'PNG'] : ['MP4']); track x) { <span class="badge">{{ x }}</span> }
+      </span>
+      <input type="file" hidden [attr.accept]="type() === 'photos' ? 'image/png,image/jpeg' : 'video/mp4'" [multiple]="type() === 'photos'"
+        (change)="onFiles($any($event.target).files)" />
+    </label>
+    @if (fileNames().length) {
+      <div class="thumbs">
+        @for (n of fileNames(); track $index) {
+          <div class="thumb">
+            @if (files()[$index]) { <img [src]="files()[$index]" [alt]="n" /> } @else { <app-icon name="video" /><small>{{ n }}</small> }
+            <button (click)="removeFile($index)" aria-label="Remove"><app-icon name="close" /></button>
+          </div>
+        }
+      </div>
+    }
+  </section>
+</ng-template>
+
+@if (tplOpen()) {
+  <app-modal title="Pick a Template" (closed)="tplOpen.set(false)">
+    @for (t of templates(); track t.id) {
+      <button class="tpl" (click)="useTemplate(t.body)"><b>{{ t.name }}</b><span class="muted small">{{ t.body.slice(0, 90) }}</span></button>
+    } @empty { <p class="muted">No templates yet.</p> }
+  </app-modal>
+}
+@if (addTplOpen()) {
+  <app-modal title="Add Template" (closed)="addTplOpen.set(false)">
+    <div class="field"><label>Template name</label><input class="input" [(ngModel)]="tplName" placeholder="e.g. Weekly update" /></div>
+    <p class="muted small">The current message text will be saved as the template body.</p>
+    <ng-container footer><button class="btn btn-outline" (click)="addTplOpen.set(false)">Cancel</button><button class="btn btn-primary" (click)="saveTemplate()">Save</button></ng-container>
+  </app-modal>
+}

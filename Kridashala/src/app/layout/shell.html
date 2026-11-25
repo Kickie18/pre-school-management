@@ -1,0 +1,128 @@
+<div class="layout" [class.collapsed]="collapsed()" [class.nav-open]="mobileNav()">
+  @if (mobileNav()) { <div class="nav-scrim" (click)="mobileNav.set(false)"></div> }
+  <aside class="sidebar" (click)="onSidebarClick($event)">
+    <div class="brand">
+      <a routerLink="/home" class="brand-link" aria-label="Kriyo home">
+        <span class="brand-logo"><app-logo [size]="30" /></span>
+        @if (!collapsed()) {
+          <span class="brand-text"><b>Kriyo</b><small>School Management</small></span>
+        }
+      </a>
+      <button class="icon-btn collapse-btn" (click)="collapsed.set(!collapsed())" [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'">
+        <app-icon [name]="collapsed() ? 'chevronRight' : 'chevronLeft'" />
+      </button>
+    </div>
+    <nav class="nav">
+      @for (g of nav; track g.label) {
+        <div class="group" [class.open]="isOpen(g)">
+          <button class="nav-item" [class.active]="activeGroup() === g.label" (click)="clickGroup(g)" [title]="g.label">
+            <span class="nav-main"><app-icon [name]="g.icon" /> @if (!collapsed()) { <span>{{ g.label }}</span> }</span>
+            @if (g.children && !collapsed()) { <app-icon class="chev" name="chevronDown" /> }
+          </button>
+          @if (g.children && isOpen(g) && !collapsed()) {
+            <div class="sub">
+              @for (c of g.children; track c.path) {
+                <a class="sub-item" [routerLink]="c.path" routerLinkActive="active">
+                  <span>{{ c.label }}</span><app-icon name="chevronRight" />
+                </a>
+              }
+            </div>
+          }
+        </div>
+      }
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn hamburger" (click)="mobileNav.set(true)" aria-label="Open menu"><app-icon name="menu" /></button>
+      <div class="school-wrap">
+        <button class="school-btn" (click)="toggleMenu('school')">
+          <span class="school-logo">{{ data.school().name[0] }}</span>
+          <p>{{ data.school().name }}</p>
+          <app-icon name="chevronDown" />
+        </button>
+        @if (menu() === 'school') {
+          <div class="dropdown" style="left:0;width:300px">
+            <div class="dd-title">Your schools</div>
+            <button class="dd-item active"><span class="school-logo sm">{{ data.school().name[0] }}</span>{{ data.school().name }}<app-icon name="check" /></button>
+            <a class="dd-item" routerLink="/school-profile" (click)="menu.set(null)"><app-icon name="building" />School profile</a>
+          </div>
+        }
+      </div>
+
+      <div class="actions">
+        <button class="ask-btn" (click)="askOpen.set(true)"><span class="shine"></span><app-icon name="chat" /> <span class="lbl">Ask Kriyo</span> <span class="beta">BETA</span></button>
+        <button class="btn btn-primary btn-sm tut-btn" (click)="tutorialsOpen.set(true)"><app-icon name="play" /> <span class="lbl">Tutorials</span></button>
+        <button class="icon-btn opt" title="AI Dashboard" (click)="askOpen.set(true)"><app-icon name="bot" /></button>
+        <button class="icon-btn opt" title="What's new" (click)="toast.info('You are on the latest version of Kriyo ✨')"><app-icon name="sparkles" /><span class="dot purple"></span></button>
+        <div class="rel">
+          <button class="icon-btn" title="Notifications" (click)="toggleMenu('notif')"><app-icon name="bell" />@if (unread()) { <span class="dot red"></span> }</button>
+          @if (menu() === 'notif') {
+            <div class="dropdown" style="right:0;width:340px">
+              <div class="dd-title">Notifications</div>
+              @for (n of notifications(); track n.id) {
+                <div class="notif"><span class="avatar avatar-sm">{{ n.by[0] }}</span>
+                  <div><b>{{ n.type }}</b> · {{ n.title }}<div class="muted small">{{ n.by }} · {{ n.at | date: 'd MMM, h:mm a' }}</div></div></div>
+              }
+              <a class="dd-item center" routerLink="/school-activity-log" (click)="menu.set(null)">View all activity</a>
+            </div>
+          }
+        </div>
+        <a class="icon-btn opt" title="Settings" routerLink="/school-profile"><app-icon name="settings" /></a>
+        <span class="vsep opt"></span>
+        <div class="rel">
+          <button class="user-avatar" (click)="toggleMenu('user')">{{ auth.user()?.name?.[0] ?? 'U' }}</button>
+          @if (menu() === 'user') {
+            <div class="dropdown" style="right:0;width:240px">
+              <div class="dd-user"><b>{{ auth.user()?.name }}</b><span class="muted small">+91 {{ auth.user()?.mobile }}</span></div>
+              <a class="dd-item" routerLink="/staff-profiles" (click)="menu.set(null)"><app-icon name="user" />My profile</a>
+              <button class="dd-item" (click)="data.resetDemo()"><app-icon name="refresh" />Reset demo data</button>
+              <button class="dd-item danger" (click)="logout()"><app-icon name="logout" />Logout</button>
+            </div>
+          }
+        </div>
+      </div>
+    </header>
+    @if (menu()) { <div class="click-catcher" (click)="menu.set(null)"></div> }
+
+    <main class="content"><router-outlet /></main>
+  </div>
+</div>
+
+<button class="support-fab" (click)="supportOpen.set(!supportOpen())" aria-label="Open chat"><app-icon name="message" /></button>
+@if (supportOpen()) {
+  <div class="support-card">
+    <div class="support-head"><b>Kriyo Support</b><button class="icon-btn" (click)="supportOpen.set(false)"><app-icon name="close" /></button></div>
+    <p>👋 Hi there! Need help? Our team typically replies within a few minutes.</p>
+    <a class="btn btn-primary" href="mailto:support@example.com">Email support</a>
+  </div>
+}
+
+@if (askOpen()) {
+  <div class="drawer-backdrop" (click)="askOpen.set(false)"></div>
+  <aside class="drawer">
+    <div class="drawer-head"><span class="row"><app-icon name="sparkles" /><b>Ask Kriyo</b><span class="beta">BETA</span></span>
+      <button class="icon-btn" (click)="askOpen.set(false)"><app-icon name="close" /></button></div>
+    <div class="drawer-body">
+      @for (m of chat(); track $index) { <div class="bubble" [class.me]="m.from === 'me'">{{ m.text }}</div> }
+    </div>
+    <form class="drawer-foot" (submit)="$event.preventDefault(); sendChat()">
+      <input class="input" name="q" placeholder="Ask anything about your school…" [(ngModel)]="chatInput" />
+      <button class="btn btn-primary" type="submit"><app-icon name="send" /></button>
+    </form>
+  </aside>
+}
+
+@if (tutorialsOpen()) {
+  <app-modal title="Tutorials" wide (closed)="tutorialsOpen.set(false)">
+    <div class="tuts">
+      @for (t of tutorials; track t.title) {
+        <button class="tut" (click)="toast.info('Playing: ' + t.title)">
+          <span class="tut-thumb"><app-icon [name]="t.icon" /><span class="len">{{ t.len }}</span></span>
+          <b>{{ t.title }}</b>
+        </button>
+      }
+    </div>
+  </app-modal>
+}

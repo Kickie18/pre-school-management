@@ -9,20 +9,20 @@ export const FEE_STRUCTURES_ROUTES: Routes = [
     path: '',
     loadComponent: () =>
       import('./fee-structures-list/fee-structures-list.component').then((m) => m.FeeStructuresListComponent),
-    title: 'Fee Structures | Preschool Admin Portal',
+    title: 'Fee Structures | Kridashala Pre school app',
   },
   {
     path: 'new',
     canActivate: [roleGuard(CAN_EDIT)],
     loadComponent: () =>
       import('./fee-structure-form/fee-structure-form.component').then((m) => m.FeeStructureFormComponent),
-    title: 'Add Fee Structure | Preschool Admin Portal',
+    title: 'Add Fee Structure | Kridashala Pre school app',
   },
   {
     path: ':id/edit',
     canActivate: [roleGuard(CAN_EDIT)],
     loadComponent: () =>
       import('./fee-structure-form/fee-structure-form.component').then((m) => m.FeeStructureFormComponent),
-    title: 'Edit Fee Structure | Preschool Admin Portal',
+    title: 'Edit Fee Structure | Kridashala Pre school app',
   },
 ];

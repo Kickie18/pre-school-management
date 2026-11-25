@@ -4,6 +4,6 @@ export const SETTINGS_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () => import('./settings.component').then((m) => m.SettingsComponent),
-    title: 'Settings | Preschool Admin Portal',
+    title: 'Settings | Kridashala Pre school app',
   },
 ];

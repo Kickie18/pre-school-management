@@ -20,7 +20,8 @@
 html, body {
   height: 100%;
   margin: 0;
-  font-family: 'Inter', Roboto, 'Helvetica Neue', sans-serif;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
@@ -32,8 +33,7 @@ body {
   overflow-x: hidden;
 }
 
-// Animated gradient backdrop — a fixed, blurred, slowly-drifting glow layer behind all content.
-// Kept on a single pseudo-element (not nested glass containers) so it costs one composited layer.
+// Soft brand-color washes keep the dashboard bright without competing with its data.
 body::before {
   content: '';
   position: fixed;
@@ -65,16 +65,33 @@ body.theme-dark {
 }
 
 h1 {
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
   margin: 0 0 16px;
+}
+
+h2, h3, h4,
+.mat-mdc-card-title,
+.mat-mdc-dialog-title {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+button, input, select, textarea,
+.mat-mdc-button-base,
+.mat-mdc-list-item,
+.mat-mdc-card,
+.mat-mdc-form-field {
+  font-family: var(--font-body);
 }
 
 // Focus ring: consistent, WCAG-visible focus indicator across native + Material controls.
 :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+  border-radius: 8px;
 }
 
 // Visually hidden but accessible to screen readers (skip links, aria descriptions).
@@ -150,8 +167,7 @@ body.theme-light {
   .mat-mdc-menu-panel,
   .mat-mdc-dialog-container .mdc-dialog__surface,
   .mat-drawer,
-  .mat-mdc-paginator,
-  .notification-toast {
+  .mat-mdc-paginator {
     @include mix.glass-surface;
   }
 
@@ -169,6 +185,7 @@ body.theme-light {
     @include mix.glass-surface;
     background: transparent;
     overflow: hidden;
+    border-radius: var(--glass-radius-sm);
 
     .mat-mdc-header-row {
       background: var(--surface-color-strong);
@@ -181,8 +198,17 @@ body.theme-light {
       transition: background var(--duration-fast) var(--ease-glass);
 
       &:hover {
-        background: var(--surface-color);
+        background: color-mix(in srgb, var(--color-secondary) 5%, transparent);
       }
+    }
+
+    .mat-mdc-header-cell {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mat-mdc-cell {
+      border-bottom-color: var(--border-color);
     }
   }
 
@@ -191,8 +217,20 @@ body.theme-light {
   }
 
   .mat-mdc-raised-button.mat-primary {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)) !important;
-    box-shadow: var(--glass-glow) !important;
+    background: var(--color-primary) !important;
+    color: var(--color-on-primary) !important;
+    box-shadow: 0 8px 18px -8px rgba(255, 123, 84, 0.6) !important;
+    font-weight: 600;
+  }
+
+  .mat-mdc-card {
+    border-color: var(--glass-border);
+    color: var(--text-color);
+  }
+
+  .mat-mdc-raised-button.mat-primary:hover:not(:disabled) {
+    background: #ff8a68 !important;
+    box-shadow: 0 12px 24px -8px rgba(255, 123, 84, 0.65) !important;
   }
 }
 
@@ -206,6 +244,18 @@ body.theme-light {
 
 .mat-mdc-dialog-container .mdc-dialog__surface {
   transition: transform var(--duration-slow) var(--ease-glass), opacity var(--duration-slow) var(--ease-glass);
+}
+
+body.theme-light {
+  --mdc-outlined-text-field-outline-color: var(--border-color);
+  --mdc-outlined-text-field-hover-outline-color: var(--color-secondary);
+  --mdc-outlined-text-field-focus-outline-color: var(--color-secondary);
+}
+
+body.theme-dark {
+  --mdc-outlined-text-field-outline-color: var(--border-color);
+  --mdc-outlined-text-field-hover-outline-color: var(--color-secondary);
+  --mdc-outlined-text-field-focus-outline-color: var(--color-secondary);
 }
 
 

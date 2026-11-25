@@ -9,20 +9,20 @@ export const PAYMENTS_ROUTES: Routes = [
     path: '',
     loadComponent: () =>
       import('./payments-list/payments-list.component').then((m) => m.PaymentsListComponent),
-    title: 'Payments | Preschool Admin Portal',
+    title: 'Payments | Kridashala Pre school app',
   },
   {
     path: 'new',
     canActivate: [roleGuard(CAN_EDIT)],
     loadComponent: () =>
       import('./payment-form/payment-form.component').then((m) => m.PaymentFormComponent),
-    title: 'Record Payment | Preschool Admin Portal',
+    title: 'Record Payment | Kridashala Pre school app',
   },
   {
     path: ':id/edit',
     canActivate: [roleGuard(CAN_EDIT)],
     loadComponent: () =>
       import('./payment-form/payment-form.component').then((m) => m.PaymentFormComponent),
-    title: 'Edit Payment | Preschool Admin Portal',
+    title: 'Edit Payment | Kridashala Pre school app',
   },
 ];

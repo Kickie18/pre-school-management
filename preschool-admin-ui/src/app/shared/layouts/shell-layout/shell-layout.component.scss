@@ -4,10 +4,12 @@
 }
 
 .shell-sidenav {
-  width: 260px;
-  margin: 12px;
+  width: 264px;
+  margin: 14px;
   border-radius: var(--glass-radius);
   background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
 }
 
 .shell-content {
@@ -19,9 +21,19 @@
 
 .shell-main {
   flex: 1 1 auto;
-  padding: 24px;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 28px 32px;
 
   @media (max-width: 599px) {
-    padding: 12px;
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 599px) {
+  .shell-sidenav {
+    width: min(292px, calc(100vw - 32px));
+    margin: 8px;
   }
 }

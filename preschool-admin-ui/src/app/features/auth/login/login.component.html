@@ -1,7 +1,15 @@
-<section class="login-page">
+<main class="login-page">
   <mat-card class="login-card anim-slide-up">
     <mat-card-header>
-      <mat-card-title>Preschool Admin Portal</mat-card-title>
+      <mat-card-title class="login-brand">
+        <img
+          class="login-logo"
+          src="/assets/kridashala-logo.png"
+          alt="Kridashala logo"
+          width="1134"
+          height="238"
+        />
+      </mat-card-title>
       <mat-card-subtitle>Sign in to continue</mat-card-subtitle>
     </mat-card-header>
 
@@ -40,12 +48,16 @@
 
         <button mat-raised-button color="primary" type="submit" class="full-width" [disabled]="submitting()">
           @if (submitting()) {
-            <mat-spinner diameter="20" />
+            <mat-spinner diameter="20" aria-hidden="true" />
+            <span>Signing in...</span>
           } @else {
             <span>Sign In</span>
           }
         </button>
+        @if (submitting()) {
+          <span class="sr-only" role="status">Signing in...</span>
+        }
       </form>
     </mat-card-content>
   </mat-card>
-</section>
+</main>

@@ -32,7 +32,7 @@ export class ThemeService {
   private readInitialMode(): ThemeMode {
     if (!this.isBrowser) return 'dark';
     const stored = localStorage.getItem(STORAGE_KEYS.themeMode) as ThemeMode | null;
-    // Dark-first: only switch to light if the user explicitly chose it before.
-    return stored === 'light' ? 'light' : 'dark';
+    // Keep the bright preschool palette as the default while honoring saved preferences.
+    return stored === 'dark' ? 'dark' : 'light';
   }
 }

@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
   apiBaseUrl: '/api',
-  appName: 'Preschool Admin Portal',
+  appName: 'Kridashala Pre school app',
   tokenRefreshSkewSeconds: 60,
   enableServiceWorker: true,
 };

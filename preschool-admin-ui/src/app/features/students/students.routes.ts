@@ -6,18 +6,18 @@ export const STUDENTS_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () => import('./students-list/students-list.component').then((m) => m.StudentsListComponent),
-    title: 'Students | Preschool Admin Portal',
+    title: 'Students | Kridashala Pre school app',
   },
   {
     path: 'new',
     canActivate: [roleGuard([RoleName.SuperAdmin, RoleName.PreschoolAdmin, RoleName.Teacher])],
     loadComponent: () => import('./student-form/student-form.component').then((m) => m.StudentFormComponent),
-    title: 'Add Student | Preschool Admin Portal',
+    title: 'Add Student | Kridashala Pre school app',
   },
   {
     path: ':id/edit',
     canActivate: [roleGuard([RoleName.SuperAdmin, RoleName.PreschoolAdmin, RoleName.Teacher])],
     loadComponent: () => import('./student-form/student-form.component').then((m) => m.StudentFormComponent),
-    title: 'Edit Student | Preschool Admin Portal',
+    title: 'Edit Student | Kridashala Pre school app',
   },
 ];

@@ -76,19 +76,23 @@ mat-button-toggle-group {
 }
 
 ::ng-deep .status-present.mat-button-toggle-checked {
-  background: rgba(16, 185, 129, 0.35) !important;
+  background: var(--attendance-present-bg) !important;
+  color: var(--attendance-present-text) !important;
 }
 
 ::ng-deep .status-absent.mat-button-toggle-checked {
-  background: rgba(239, 68, 68, 0.35) !important;
+  background: var(--attendance-absent-bg) !important;
+  color: var(--attendance-absent-text) !important;
 }
 
 ::ng-deep .status-late.mat-button-toggle-checked {
-  background: rgba(245, 158, 11, 0.35) !important;
+  background: var(--attendance-late-bg) !important;
+  color: var(--attendance-late-text) !important;
 }
 
 ::ng-deep .status-halfday.mat-button-toggle-checked {
-  background: rgba(6, 182, 212, 0.35) !important;
+  background: var(--attendance-halfday-bg) !important;
+  color: var(--attendance-halfday-text) !important;
 }
 
 @media (max-width: 700px) {

@@ -8,35 +8,35 @@ export const SCHOOLS_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () => import('./schools-list/schools-list.component').then((m) => m.SchoolsListComponent),
-    title: 'Schools | Preschool Admin Portal',
+    title: 'Schools | Kridashala Pre school app',
   },
   {
     path: 'new',
     canActivate: [roleGuard(ADMIN_ONLY)],
     loadComponent: () => import('./school-form/school-form.component').then((m) => m.SchoolFormComponent),
-    title: 'Add School | Preschool Admin Portal',
+    title: 'Add School | Kridashala Pre school app',
   },
   {
     path: 'branches',
     loadComponent: () => import('./branches-list/branches-list.component').then((m) => m.BranchesListComponent),
-    title: 'Branches | Preschool Admin Portal',
+    title: 'Branches | Kridashala Pre school app',
   },
   {
     path: 'branches/new',
     canActivate: [roleGuard(ADMIN_ONLY)],
     loadComponent: () => import('./branch-form/branch-form.component').then((m) => m.BranchFormComponent),
-    title: 'Add Branch | Preschool Admin Portal',
+    title: 'Add Branch | Kridashala Pre school app',
   },
   {
     path: 'branches/:id/edit',
     canActivate: [roleGuard(ADMIN_ONLY)],
     loadComponent: () => import('./branch-form/branch-form.component').then((m) => m.BranchFormComponent),
-    title: 'Edit Branch | Preschool Admin Portal',
+    title: 'Edit Branch | Kridashala Pre school app',
   },
   {
     path: ':id/edit',
     canActivate: [roleGuard(ADMIN_ONLY)],
     loadComponent: () => import('./school-form/school-form.component').then((m) => m.SchoolFormComponent),
-    title: 'Edit School | Preschool Admin Portal',
+    title: 'Edit School | Kridashala Pre school app',
   },
 ];

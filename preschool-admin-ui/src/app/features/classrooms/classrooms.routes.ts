@@ -8,18 +8,18 @@ export const CLASSROOMS_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () => import('./classrooms-list/classrooms-list.component').then((m) => m.ClassroomsListComponent),
-    title: 'Classrooms | Preschool Admin Portal',
+    title: 'Classrooms | Kridashala Pre school app',
   },
   {
     path: 'new',
     canActivate: [roleGuard(CAN_EDIT)],
     loadComponent: () => import('./classroom-form/classroom-form.component').then((m) => m.ClassroomFormComponent),
-    title: 'Add Classroom | Preschool Admin Portal',
+    title: 'Add Classroom | Kridashala Pre school app',
   },
   {
     path: ':id/edit',
     canActivate: [roleGuard(CAN_EDIT)],
     loadComponent: () => import('./classroom-form/classroom-form.component').then((m) => m.ClassroomFormComponent),
-    title: 'Edit Classroom | Preschool Admin Portal',
+    title: 'Edit Classroom | Kridashala Pre school app',
   },
 ];

@@ -1,8 +1,9 @@
 <h1>Dashboard</h1>
 
 @if (facade.loading()) {
-  <div class="dashboard-loading">
-    <mat-spinner diameter="40" />
+  <div class="dashboard-loading" role="status">
+    <mat-spinner diameter="40" aria-hidden="true" />
+    <span class="sr-only">Loading dashboard data...</span>
   </div>
 } @else {
   @defer (on viewport; prefetch on idle) {
@@ -16,9 +17,15 @@
       }
     </div>
   } @placeholder {
-    <div class="dashboard-loading"><mat-spinner diameter="24" /></div>
+    <div class="dashboard-loading" role="status">
+      <mat-spinner diameter="24" aria-hidden="true" />
+      <span class="sr-only">Loading dashboard summary...</span>
+    </div>
   } @loading (minimum 200ms) {
-    <div class="dashboard-loading"><mat-spinner diameter="24" /></div>
+    <div class="dashboard-loading" role="status">
+      <mat-spinner diameter="24" aria-hidden="true" />
+      <span class="sr-only">Loading dashboard summary...</span>
+    </div>
   }
 }
 

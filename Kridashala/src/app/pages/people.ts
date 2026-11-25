@@ -1,0 +1,191 @@
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { DatePipe } from '@angular/common';
+import { Icon } from '../shared/icon';
+import { Empty, ProgramTabs } from '../shared/ui';
+import { DataService } from '../core/data.service';
+import { ToastService } from '../core/toast.service';
+
+interface InviteRow { id: string; name: string; sub: string; phone: string; extra: string; loggedIn: boolean; lastActive?: string; }
+
+/* ===================== Invites ===================== */
+@Component({
+  selector: 'app-invites',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Icon, FormsModule, DatePipe, Empty, ProgramTabs],
+  styles: `
+    .note { background: var(--amber-50); border: 1px solid #fde68a; border-radius: 12px; padding: 10px 14px; color: #92400e; font-size: 13px; line-height: 1.6; }
+    .inv { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--border-2); border-radius: 14px; background: #fff; }
+    .inv .grow small { display: block; }
+  `,
+  template: `
+    <div class="page">
+      @if (kind() === 'parent') { <div class="card"><app-program-tabs includeAll [(value)]="program" /></div> }
+      <div class="stats">
+        @if (kind() === 'parent') { <div class="stat purple"><div class="stat-label">Total Students</div><div class="stat-value">{{ students() }}</div><span class="stat-icon"><app-icon name="baby" /></span></div> }
+        <div class="stat blue"><div class="stat-label">Total {{ noun() }}s</div><div class="stat-value">{{ rows().length }}</div><span class="stat-icon"><app-icon name="users" /></span></div>
+        <div class="stat green"><div class="stat-label">Logged In</div><div class="stat-value">{{ loggedIn() }}</div><span class="stat-icon"><app-icon name="checkCircle" /></span></div>
+        <div class="stat red"><div class="stat-label">{{ kind() === 'parent' ? 'Not Logged In' : 'Never Logged In' }}</div><div class="stat-value">{{ rows().length - loggedIn() }}</div><span class="stat-icon"><app-icon name="userX" /></span></div>
+      </div>
+      <div class="card">
+        <div class="row between wrap" style="margin-bottom:14px">
+          <div class="note"><b>NOTE</b><br>Invite- For {{ noun().toLowerCase() }}s who haven't logged in yet.<br>Re-Invite- For {{ noun().toLowerCase() }}s who have logged in before.</div>
+          <div class="row"><button class="btn btn-primary" (click)="bulk(false)"><app-icon name="send" />Invite All</button>
+            <button class="btn btn-outline-primary" (click)="bulk(true)"><app-icon name="refresh" />Re-Invite All</button></div>
+        </div>
+        <div class="row" style="margin-bottom:14px"><span class="muted">Filter by :</span>
+          <select class="select" style="width:180px" [ngModel]="filter()" (ngModelChange)="filter.set($event)"><option>All</option><option>Logged In</option><option>Not Logged In</option></select>
+          <div class="search" style="width:260px"><app-icon name="search" /><input class="input" placeholder="Search" [ngModel]="q()" (ngModelChange)="q.set($event)" /></div></div>
+        <div class="grid" style="gap:10px">
+          @for (r of shown(); track r.id) {
+            <div class="inv">
+              <span class="avatar">{{ r.name[0] }}</span>
+              <div class="grow"><b>{{ r.name }}</b><small class="muted">{{ r.sub }}</small></div>
+              <span>+91 {{ r.phone }}</span>
+              <span class="muted small" style="min-width:160px">{{ r.extra }}</span>
+              <span class="muted small" style="min-width:190px">@if (r.lastActive) { Last Active : {{ r.lastActive | date: 'd MMM y, hh:mm a' }} } @else { Never logged in }</span>
+              <button class="btn btn-sm" [class.btn-primary]="!r.loggedIn" [class.btn-outline-primary]="r.loggedIn" (click)="invite(r)">{{ r.loggedIn ? 'Re-Invite' : 'Invite' }}</button>
+            </div>
+          } @empty { <app-empty icon="mail" title="Nobody to show" text="Try another filter." /> }
+        </div>
+      </div>
+    </div>
+  `,
+})
+export class Invites {
+  private readonly data = inject(DataService);
+  private readonly toast = inject(ToastService);
+  readonly kind = input.required<'parent' | 'staff' | 'driver'>();
+  protected readonly program = signal('all');
+  protected readonly filter = signal('All');
+  protected readonly q = signal('');
+  protected readonly noun = computed(() => ({ parent: 'Parent', staff: 'Staff', driver: 'Driver' })[this.kind()]);
+
+  private readonly kids = computed(() => this.program() === 'all' ? this.data.activeChildren() : this.data.childrenIn(this.program()));
+  protected readonly students = computed(() => this.kids().length);
+  protected readonly rows = computed<InviteRow[]>(() => {
+    switch (this.kind()) {
+      case 'parent': return this.kids().map((c) => ({ id: c.id, name: c.name, sub: `${c.parentName} · Primary contact · ${c.parentRelation}`, phone: c.parentPhone, extra: this.data.programName(c.programId), loggedIn: c.parentLoggedIn }));
+      case 'staff': return this.data.staff().map((s) => ({ id: s.id, name: s.name, sub: s.designation, phone: s.phone, extra: s.email || 'No email', loggedIn: s.loggedIn, lastActive: s.lastActive }));
+      default: return this.data.drivers().map((d) => ({ id: d.id, name: d.name, sub: 'Driver', phone: d.phone, extra: d.license, loggedIn: d.loggedIn, lastActive: d.lastActive }));
+    }
+  });
+  protected readonly loggedIn = computed(() => this.rows().filter((r) => r.loggedIn).length);
+  protected readonly shown = computed(() => this.rows().filter((r) =>
+    (this.filter() === 'All' || (this.filter() === 'Logged In') === r.loggedIn) && r.name.toLowerCase().includes(this.q().toLowerCase())));
+
+  invite(r: InviteRow) { this.toast.show(`${r.loggedIn ? 'Re-invite' : 'Invite'} sent to +91 ${r.phone}`); }
+  bulk(re: boolean) {
+    const n = this.rows().filter((r) => r.loggedIn === re).length;
+    this.toast.show(n ? `${re ? 'Re-invites' : 'Invites'} sent to ${n} ${this.noun().toLowerCase()}(s)` : `No ${this.noun().toLowerCase()}s to ${re ? 're-invite' : 'invite'}`);
+  }
+}
+
+/* ===================== ID Cards ===================== */
+@Component({
+  selector: 'app-id-cards',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Icon, FormsModule, DatePipe],
+  styles: `
+    .tpls { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .idc { position: relative; width: 100%; max-width: 300px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); border: 2px solid transparent; cursor: pointer; }
+    .idc.sel { border-color: var(--green); }
+    .idc .check { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 50%; background: #22c55e; color: #fff; display: grid; place-items: center; z-index: 2; }
+    .idc .check app-icon { width: 16px; height: 16px; }
+    .band { padding: 18px 18px 54px; color: #fff; display: flex; gap: 12px; align-items: center; }
+    .band .sl { width: 42px; height: 42px; border-radius: 10px; background: rgba(255,255,255,.2); display: grid; place-items: center; overflow: hidden; }
+    .band .sl img { width: 100%; height: 100%; object-fit: cover; }
+    .band b { font-size: 16px; display: block; } .band small { opacity: .85; font-size: 12px; }
+    .pic { width: 84px; height: 84px; border-radius: 50%; background: #fff; margin: -44px auto 0; display: grid; place-items: center; box-shadow: 0 0 0 4px #fff, var(--shadow-sm); position: relative; }
+    .pic span { width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; font-weight: 900; }
+    .who { text-align: center; padding: 10px 16px 6px; } .who b { display: block; font-size: 16px; } .who small { color: var(--muted); }
+    .rows { padding: 8px 18px 18px; font-size: 12px; } .rows div { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+    .rows span:first-child { color: var(--muted); }
+    .t0 .band { background: linear-gradient(135deg, #7c3aed, #8b5cf6); } .t0 .pic span { background: #ede9fe; color: #7c3aed; }
+    .t1 .band { background: linear-gradient(135deg, #0d9488, #14b8a6); } .t1 .pic span { background: #ccfbf1; color: #0d9488; }
+    .t2 .band { background: linear-gradient(135deg, #ea580c, #f59e0b); } .t2 .pic span { background: #ffedd5; color: #ea580c; }
+    .print-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  `,
+  template: `
+    <div class="page">
+      <div class="card">
+        <div class="row between wrap"><h3 class="section-title"><app-icon name="building" />School Profile</h3>
+          <span class="muted small">Edit details under Profiles → School Profile</span></div>
+        <div class="row wrap" style="margin-top:12px;gap:24px">
+          <span><span class="muted">Name:</span> <b>{{ school().name }}</b></span>
+          <span><span class="muted">Phone:</span> <b>+91 {{ school().phone }}</b></span>
+          <span><span class="muted">Address:</span> <b>{{ school().address }}, {{ school().locality }}, {{ school().city }}</b></span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row between wrap" style="margin-bottom:18px">
+          <h3 class="section-title"><app-icon name="idcard" />ID Card Template</h3>
+          <div class="seg">@for (t of ['Templates', 'Customize']; track t) { <button [class.active]="tab() === t" (click)="tab.set(t)">{{ t }}</button> }</div>
+        </div>
+        @if (tab() === 'Templates') {
+          <div class="tpls">
+            @for (t of [0, 1, 2]; track t) {
+              <div class="idc" [class]="'t' + t" [class.sel]="tpl() === t" (click)="tpl.set(t)">
+                @if (tpl() === t) { <span class="check"><app-icon name="check" /></span> }
+                <div class="band"><span class="sl"><app-icon name="building" /></span><div><b>School Name</b><small>{{ kind() === 'child' ? 'Address' : 'Locality, City' }}</small></div></div>
+                <div class="pic"><span><app-icon name="user" /></span></div>
+                <div class="who"><b>{{ kind() === 'child' ? 'Child Name' : 'Staff Name' }}</b><small>{{ kind() === 'child' ? 'Program' : 'Designation' }}</small></div>
+                <div class="rows"><div><span>Date of Birth</span><span>--</span></div><div><span>Blood Group</span><span>--</span></div>
+                  <div><span>{{ kind() === 'child' ? 'Reg ID' : 'Contact' }}</span><span>--</span></div></div>
+              </div>
+            }
+          </div>
+        } @else {
+          <div class="form-grid" style="max-width:640px">
+            <div class="field"><label>Header text</label><input class="input" [(ngModel)]="header" /></div>
+            <div class="field"><label>Valid till</label><input class="input" type="date" [(ngModel)]="validTill" /></div>
+            <label class="check"><input type="checkbox" [(ngModel)]="showBlood" />Show blood group</label>
+            <label class="check"><input type="checkbox" [(ngModel)]="showDob" />Show date of birth</label>
+          </div>
+        }
+      </div>
+      <div class="card">
+        <div class="row between wrap" style="margin-bottom:16px">
+          <h3 class="section-title"><app-icon name="users" />Generate cards</h3>
+          <div class="row">
+            @if (kind() === 'child') {
+              <select class="select" style="width:200px" [ngModel]="program()" (ngModelChange)="program.set($event)">@for (p of data.programs(); track p.id) { <option [value]="p.id">{{ p.name }}</option> }</select>
+            }
+            <button class="btn btn-primary" (click)="print()"><app-icon name="download" />Print / Save PDF</button>
+          </div>
+        </div>
+        <div class="print-grid print-area">
+          @for (p of people(); track p.id) {
+            <div class="idc" [class]="'t' + tpl()">
+              <div class="band"><span class="sl">@if (school().logo) { <img [src]="school().logo" alt="" /> } @else { <app-icon name="building" /> }</span>
+                <div><b>{{ header || school().name }}</b><small>{{ school().locality }}, {{ school().city }}</small></div></div>
+              <div class="pic"><span>{{ p.name[0] }}</span></div>
+              <div class="who"><b>{{ p.name }}</b><small>{{ p.sub }}</small></div>
+              <div class="rows">
+                @if (showDob) { <div><span>Date of Birth</span><span>{{ p.dob ? (p.dob | date: 'd MMM y') : '--' }}</span></div> }
+                @if (showBlood) { <div><span>Blood Group</span><span>{{ p.blood || '--' }}</span></div> }
+                <div><span>{{ kind() === 'child' ? 'Reg ID' : 'Contact' }}</span><span>{{ p.ref }}</span></div>
+                @if (validTill) { <div><span>Valid till</span><span>{{ validTill | date: 'd MMM y' }}</span></div> }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  `,
+})
+export class IdCards {
+  protected readonly data = inject(DataService);
+  readonly kind = input.required<'child' | 'staff'>();
+  protected readonly school = this.data.school;
+  protected readonly tab = signal('Templates');
+  protected readonly tpl = signal(0);
+  protected readonly program = signal(this.data.programs()[0]?.id ?? '');
+  protected header = ''; protected validTill = ''; protected showBlood = true; protected showDob = true;
+
+  protected readonly people = computed(() => this.kind() === 'child'
+    ? this.data.childrenIn(this.program()).map((c) => ({ id: c.id, name: c.name, sub: this.data.programName(c.programId), dob: c.dob, blood: c.bloodGroup, ref: c.regId }))
+    : this.data.staff().map((s) => ({ id: s.id, name: s.name, sub: s.designation, dob: '', blood: '', ref: `+91 ${s.phone}` })));
+
+  print() { window.print(); }
+}

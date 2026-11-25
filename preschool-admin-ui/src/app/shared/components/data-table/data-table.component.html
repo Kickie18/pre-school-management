@@ -1,7 +1,18 @@
-<div class="table-wrapper">
+<div
+  #tableWrapper
+  class="table-wrapper"
+  role="region"
+  [attr.aria-label]="hasHorizontalOverflow() ? 'Records table. Use horizontal scrolling to view all columns.' : 'Records table'"
+  [attr.tabindex]="hasHorizontalOverflow() ? 0 : null"
+>
+  @if (hasHorizontalOverflow()) {
+    <p class="table-scroll-hint" aria-hidden="true">Swipe or scroll to view all columns</p>
+  }
+
   @if (loading()) {
-    <div class="table-loading">
-      <mat-spinner diameter="32" />
+    <div class="table-loading" role="status">
+      <mat-spinner diameter="32" aria-hidden="true" />
+      <span class="sr-only">Loading records...</span>
     </div>
   }
 
@@ -26,7 +37,7 @@
               <button
                 mat-icon-button
                 [color]="action.color || 'primary'"
-                [attr.aria-label]="action.label"
+                [attr.aria-label]="getActionAriaLabel(action, row)"
                 (click)="action.handler(row)"
               >
                 <mat-icon>{{ action.icon }}</mat-icon>
@@ -37,8 +48,8 @@
       </ng-container>
     }
 
-    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns" (click)="rowClick.emit(row)"></tr>
+    <tr mat-header-row *matHeaderRowDef="displayedColumns()"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns()"></tr>
   </table>
 
   @if (!loading() && rows().length === 0) {

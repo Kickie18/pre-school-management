@@ -6,7 +6,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <footer class="app-footer">
-      <span>&copy; {{ year }} Preschool Management. All rights reserved.</span>
+      <span>&copy; {{ year }} All rights reserved.</span>
     </footer>
   `,
   styles: [

@@ -23,7 +23,10 @@
 @if (!classControl.value) {
   <p class="empty-hint">Select a classroom to load its student roster.</p>
 } @else if (loading()) {
-  <div class="loading-row"><mat-spinner diameter="32" /></div>
+  <div class="loading-row" role="status">
+    <mat-spinner diameter="32" aria-hidden="true" />
+    <span class="sr-only">Loading student roster...</span>
+  </div>
 } @else if (rows().length === 0) {
   <p class="empty-hint">No students in this classroom.</p>
 } @else {
@@ -55,7 +58,11 @@
             }
           </mat-button-toggle-group>
           @if (row.saving) {
-            <mat-spinner diameter="18" class="row-spinner" />
+            <mat-spinner
+              diameter="18"
+              class="row-spinner"
+              [attr.aria-label]="'Saving attendance for ' + row.student.firstName + ' ' + row.student.lastName"
+            />
           }
         </span>
 
