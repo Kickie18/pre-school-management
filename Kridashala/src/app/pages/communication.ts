@@ -15,7 +15,7 @@ import { readFiles } from '../core/csv';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon, ProgramTabs, FormsModule, DatePipe, Empty],
   styles: `
-    .note { display: flex; gap: 14px; padding: 16px; border: 1px solid var(--border-2); border-radius: 14px; background: #fff; }
+    .note { display: flex; gap: 14px; padding: 16px; border: 1px solid var(--border-2); border-radius: 14px; background: var(--surface); }
     .note .body { flex: 1; display: flex; flex-direction: column; gap: 6px; }
     .reply { background: var(--primary-50); border-radius: 10px; padding: 10px 12px; color: var(--primary-600); }
     .reply-box { display: flex; gap: 8px; margin-top: 6px; }
@@ -99,7 +99,7 @@ export class ParentNotes {
     .conv:hover { background: var(--surface-2); } .conv.on { background: var(--primary-50); }
     .thread { display: flex; flex-direction: column; }
     .msgs { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 16px 0; overflow-y: auto; max-height: 480px; }
-    .msg { align-self: flex-end; max-width: 70%; background: var(--grad); color: #fff; padding: 10px 14px; border-radius: 14px 14px 4px 14px; }
+    .msg { align-self: flex-end; max-width: 70%; background: var(--primary); color: var(--on-primary); padding: 10px 14px; border-radius: 14px 14px 4px 14px; }
     .msg small { display: block; opacity: .8; font-size: 11px; margin-top: 4px; }
   `,
   template: `
@@ -179,8 +179,8 @@ export class StaffConnect {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon, ProgramTabs, FormsModule, DatePipe, Empty, Modal],
   styles: `
-    .notice { border: 1px solid var(--border-2); border-radius: 16px; padding: 18px; background: #fff; display: flex; gap: 14px; }
-    .notice.sel { border-color: var(--red); background: #fffafa; }
+    .notice { border: 1px solid var(--border-2); border-radius: 16px; padding: 18px; background: var(--surface); display: flex; gap: 14px; }
+    .notice.sel { border-color: var(--red); background: var(--red-50); }
     .notice h3 { font-size: 17px; }
     .notice .body { white-space: pre-line; color: var(--text-2); line-height: 1.6; margin-top: 10px; }
     .notice .body.clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
@@ -213,7 +213,7 @@ export class StaffConnect {
                 <div class="row between">
                   <h3>{{ n.title }}</h3>
                   <div class="acts">
-                    <button class="icon-btn" title="Toggle important" (click)="patch(n.id, { important: !n.important })"><app-icon name="star" [style.color]="n.important ? '#f59e0b' : ''" /></button>
+                    <button class="icon-btn" title="Toggle important" (click)="patch(n.id, { important: !n.important })"><app-icon name="star" [style.color]="n.important ? 'var(--marigold)' : ''" /></button>
                     <button class="icon-btn" title="Edit" (click)="openEditor(n)"><app-icon name="edit" /></button>
                     <button class="icon-btn" [title]="n.archived ? 'Unarchive' : 'Archive'" (click)="patch(n.id, { archived: !n.archived })"><app-icon name="archive" /></button>
                   </div>
@@ -305,9 +305,9 @@ export class NoticeBoard {
     .range { display: flex; align-items: center; gap: 10px; }
     .range .field { width: 170px; }
     .albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-    .album { border-radius: 16px; overflow: hidden; border: 1px solid var(--border-2); background: #fff; cursor: pointer; transition: all .15s; }
+    .album { border-radius: 16px; overflow: hidden; border: 1px solid var(--border-2); background: var(--surface); cursor: pointer; transition: all .15s; }
     .album:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-    .cover { aspect-ratio: 4/3; background: var(--grad); display: grid; place-items: center; color: #fff; }
+    .cover { aspect-ratio: 4/3; background: radial-gradient(circle at 30% 20%, rgba(52, 195, 167, .2), transparent 60%), var(--rail); display: grid; place-items: center; color: #5fd8bf; }
     .cover img { width: 100%; height: 100%; object-fit: cover; }
     .album .info { padding: 12px 14px; }
     .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }

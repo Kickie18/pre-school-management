@@ -14,8 +14,8 @@ interface InviteRow { id: string; name: string; sub: string; phone: string; extr
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon, FormsModule, DatePipe, Empty, ProgramTabs],
   styles: `
-    .note { background: var(--amber-50); border: 1px solid #fde68a; border-radius: 12px; padding: 10px 14px; color: #92400e; font-size: 13px; line-height: 1.6; }
-    .inv { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--border-2); border-radius: 14px; background: #fff; }
+    .note { background: var(--marigold-50); border: 1px solid var(--amber-100); border-radius: var(--radius); padding: 10px 14px; color: var(--text-2); font-size: 13px; line-height: 1.6; }
+    .inv { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--border-2); border-radius: 14px; background: var(--surface); }
     .inv .grow small { display: block; }
   `,
   template: `
@@ -88,22 +88,23 @@ export class Invites {
   imports: [Icon, FormsModule, DatePipe],
   styles: `
     .tpls { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-    .idc { position: relative; width: 100%; max-width: 300px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); border: 2px solid transparent; cursor: pointer; }
+    .idc { position: relative; width: 100%; max-width: 300px; margin: 0 auto; background: #fff; color: #121619; --muted: #5b656b; --border: #dbe0de; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); border: 2px solid transparent; cursor: pointer; transition: transform var(--dur) var(--ease-out), box-shadow var(--dur); }
+    .idc:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
     .idc.sel { border-color: var(--green); }
-    .idc .check { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 50%; background: #22c55e; color: #fff; display: grid; place-items: center; z-index: 2; }
+    .idc .check { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 8px; background: #0b7a68; color: #fff; display: grid; place-items: center; z-index: 2; }
     .idc .check app-icon { width: 16px; height: 16px; }
     .band { padding: 18px 18px 54px; color: #fff; display: flex; gap: 12px; align-items: center; }
     .band .sl { width: 42px; height: 42px; border-radius: 10px; background: rgba(255,255,255,.2); display: grid; place-items: center; overflow: hidden; }
     .band .sl img { width: 100%; height: 100%; object-fit: cover; }
     .band b { font-size: 16px; display: block; } .band small { opacity: .85; font-size: 12px; }
     .pic { width: 84px; height: 84px; border-radius: 50%; background: #fff; margin: -44px auto 0; display: grid; place-items: center; box-shadow: 0 0 0 4px #fff, var(--shadow-sm); position: relative; }
-    .pic span { width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; font-weight: 900; }
+    .pic span { width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; font-weight: 650; }
     .who { text-align: center; padding: 10px 16px 6px; } .who b { display: block; font-size: 16px; } .who small { color: var(--muted); }
     .rows { padding: 8px 18px 18px; font-size: 12px; } .rows div { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border); }
     .rows span:first-child { color: var(--muted); }
-    .t0 .band { background: linear-gradient(135deg, #7c3aed, #8b5cf6); } .t0 .pic span { background: #ede9fe; color: #7c3aed; }
-    .t1 .band { background: linear-gradient(135deg, #0d9488, #14b8a6); } .t1 .pic span { background: #ccfbf1; color: #0d9488; }
-    .t2 .band { background: linear-gradient(135deg, #ea580c, #f59e0b); } .t2 .pic span { background: #ffedd5; color: #ea580c; }
+    .t0 .band { background: #0b7a68; } .t0 .pic span { background: #e6f3f0; color: #0b7a68; }
+    .t1 .band { background: #101418; } .t1 .pic span { background: #eceeed; color: #101418; }
+    .t2 .band { background: #e5a00d; color: #241800; } .t2 .pic span { background: #fdf4df; color: #8a5a00; }
     .print-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
   `,
   template: `

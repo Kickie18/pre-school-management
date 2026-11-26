@@ -10,10 +10,10 @@ import { DataService } from '../core/data.service';
   host: { style: 'display:inline-flex' },
   template: `
     <svg [attr.width]="size()" [attr.height]="size()" viewBox="0 0 48 48" aria-label="Kriyo Logo">
-      <circle cx="18" cy="18" r="11" fill="none" stroke="#8b5cf6" stroke-width="5"/>
-      <circle cx="30" cy="18" r="11" fill="none" stroke="#ec4899" stroke-width="5" opacity=".9"/>
-      <circle cx="18" cy="30" r="11" fill="none" stroke="#06b6d4" stroke-width="5" opacity=".9"/>
-      <circle cx="30" cy="30" r="11" fill="none" stroke="#f59e0b" stroke-width="5" opacity=".9"/>
+      <path d="M24 40V22" fill="none" stroke="#34c3a7" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M23 25C23 16.5 17 11 8 11c0 9 6 14.5 15 14z" fill="#34c3a7"/>
+      <path d="M25 21.5C25 13.5 30.5 8 39.5 8c0 8.5-5.5 14-14.5 13.5z" fill="#8fe3d2"/>
+      <circle cx="24" cy="40" r="4" fill="#f2b632"/>
     </svg>`,
 })
 export class Logo { readonly size = input(36); }
@@ -50,10 +50,11 @@ export interface TabOption { id: string; label: string; count?: number; }
     :host { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .track { display: flex; gap: 10px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; padding: 2px; flex: 1; }
     .track::-webkit-scrollbar { display: none; }
-    .nav { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: #fff; display: grid; place-items: center; flex: none; color: var(--text-2); }
-    .nav:hover { border-color: var(--primary); color: var(--primary); }
-    .chip .count { background: rgba(0,0,0,.06); border-radius: 999px; padding: 0 7px; font-size: 12px; }
-    .chip.active .count { background: rgba(255,255,255,.25); }
+    .nav { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); display: grid; place-items: center; flex: none; color: var(--muted); box-shadow: var(--shadow-xs); transition: border-color var(--dur-fast), color var(--dur-fast); }
+    .nav:hover { border-color: var(--border-strong); color: var(--text); }
+    .nav app-icon { width: 16px; height: 16px; }
+    .chip .count { font-family: var(--font-mono); background: var(--surface-3); color: var(--muted); border-radius: 5px; padding: 0 6px; font-size: 11px; line-height: 18px; }
+    .chip.active .count { background: color-mix(in srgb, var(--surface) 22%, transparent); color: inherit; }
   `,
   template: `
     <button class="nav" (click)="scroll(-1)" aria-label="Scroll left"><app-icon name="chevronLeft" /></button>
@@ -95,12 +96,14 @@ export class ProgramTabs {
   styles: `
     .head { display: flex; align-items: center; justify-content: space-between; }
     .sel { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .pill { display: inline-flex; align-items: center; gap: 6px; background: var(--primary-50); color: var(--primary); border-radius: 999px; padding: 4px 6px 4px 4px; font-weight: 700; font-size: 13px; }
-    .pill button { border: 0; background: transparent; color: inherit; display: grid; place-items: center; padding: 0; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 3px 6px 3px 3px; font-weight: 540; font-size: 13px; }
+    .pill button { border: 0; background: transparent; color: var(--muted); display: grid; place-items: center; padding: 0; border-radius: 50%; }
+    .pill button:hover { color: var(--red); }
     .pill app-icon { width: 14px; height: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
-    .kid { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: #fff; text-align: left; font-weight: 600; color: var(--text-2); }
-    .kid.on { border-color: var(--primary); background: var(--primary-50); color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+    .kid { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); text-align: left; font-weight: 520; color: var(--text-2); transition: border-color var(--dur-fast), background-color var(--dur-fast), box-shadow var(--dur-fast); }
+    .kid:hover { border-color: var(--border-strong); }
+    .kid.on { border-color: var(--primary); background: var(--primary-50); color: var(--text); box-shadow: 0 0 0 1px var(--primary) inset; }
   `,
   template: `
     <div class="card">

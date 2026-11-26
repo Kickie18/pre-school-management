@@ -23,23 +23,25 @@ const BADGE: Record<string, string> = {
   imports: [Icon, FormsModule, DatePipe, Modal],
   styles: `
     .top { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 200px; gap: 14px; }
-    .fc { position: relative; background: #fff; border-radius: 16px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-2); border-left: 5px solid; overflow: hidden; }
+    .fc { --tone: var(--primary); --tone-bg: var(--primary-50); position: relative; background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border-2); overflow: hidden; transition: box-shadow var(--dur) var(--ease-out); }
+    .fc:hover { box-shadow: var(--shadow); }
+    .fc::before { content: ''; position: absolute; left: 18px; top: 0; width: 28px; height: 3px; border-radius: 0 0 3px 3px; background: var(--tone); }
     .fc .h { padding: 16px 18px; }
-    .fc .lbl { font-weight: 900; letter-spacing: .04em; font-size: 14px; }
-    .fc .val { font-size: 26px; font-weight: 900; margin-top: 8px; }
-    .fc .ico { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; }
+    .fc .lbl { font-weight: 600; letter-spacing: .06em; font-size: 11px; color: var(--muted); }
+    .fc .val { font-family: var(--font-mono); font-size: 26px; font-weight: 560; letter-spacing: -.03em; margin-top: 10px; font-variant-numeric: tabular-nums; }
+    .fc .ico { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: var(--radius-sm); display: grid; place-items: center; background: var(--tone-bg); color: var(--tone); }
     .fc .ico app-icon { width: 18px; height: 18px; }
-    .fc .f { padding: 10px 18px; border-top: 1px solid var(--border-2); font-size: 13px; font-weight: 700; display: flex; flex-direction: column; gap: 6px; }
+    .fc .f { padding: 10px 18px; border-top: 1px solid var(--border-2); background: var(--surface-2); color: var(--text-2); font-size: 12.5px; font-weight: 500; display: flex; flex-direction: column; gap: 6px; }
     .fc .f span { display: flex; align-items: center; gap: 8px; } .fc .f app-icon { width: 14px; height: 14px; color: var(--muted-2); }
-    .t { border-color: #a855f7; .lbl, .f span { color: #9333ea; } .ico { background: #f3e8ff; color: #9333ea; } .f { background: #fdfaff; } }
-    .p { border-color: #10b981; .lbl, .f span { color: var(--green); } .ico { background: #d1fae5; color: var(--green); } .f { background: #f5fffb; } }
-    .d { border-color: #f59e0b; .lbl, .f span { color: #c2410c; } .ico { background: #fef3c7; color: var(--amber); } .f { background: #fffdf7; } }
-    .o { border-color: #f43f5e; .lbl, .f span { color: #e11d48; } .ico { background: #ffe4e6; color: #e11d48; } .f { background: #fffafa; } }
+    .t { --tone: var(--primary); --tone-bg: var(--primary-50); }
+    .p { --tone: var(--green); --tone-bg: var(--green-50); }
+    .d { --tone: var(--amber); --tone-bg: var(--amber-50); }
+    .o { --tone: var(--red); --tone-bg: var(--red-50); }
     .side { display: flex; flex-direction: column; gap: 10px; }
-    .side .lbl { font-size: 12px; font-weight: 900; color: var(--muted); letter-spacing: .05em; }
-    .export { flex: 1; border-radius: 14px; border: 1px solid #a7f3d0; background: #ecfdf5; color: var(--green); font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .export:hover { background: #d1fae5; }
-    tr.prog td { cursor: pointer; } tr.prog:hover td { background: #faf7ff; }
+    .side .lbl { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .06em; }
+    .export { flex: 1; min-height: 40px; border-radius: var(--radius); border: 1px solid var(--green-100); background: var(--green-50); color: var(--green); font-weight: 580; font-size: 14px; transition: border-color var(--dur-fast); display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .export:hover { border-color: var(--green); }
+    tr.prog td { cursor: pointer; } tr.prog:hover td { background: var(--primary-50); }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     @media (max-width: 1100px) { .top { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .top { grid-template-columns: 1fr; } }
@@ -81,7 +83,7 @@ const BADGE: Record<string, string> = {
                 <td class="num"><b>{{ r.total ? fmt(r.total) : '—' }}</b></td>
               </tr>
               @if (open() === r.id) {
-                <tr><td [attr.colspan]="cols.length + 2" style="background:#fcfaff;padding:0">
+                <tr><td [attr.colspan]="cols.length + 2" style="background:var(--surface-2);padding:0">
                   <table class="table">
                     <thead><tr><th>Invoice</th><th>Child</th><th>Title</th><th>Due date</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead>
                     <tbody>
@@ -182,7 +184,7 @@ export class FeeInvoices {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon, FormsModule, DatePipe, Modal, Empty],
   styles: `.num { text-align: right; } .filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; } .filters .field { min-width: 150px; }
-    .group-h td { background: #faf7ff; font-weight: 900; color: var(--primary); }`,
+    .group-h td { background: var(--surface-3); font-weight: 620; color: var(--text); }`,
   template: `
     <div class="page">
       <div class="page-head"><h1 class="page-title">Expenses</h1>

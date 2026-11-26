@@ -16,7 +16,7 @@ import { COUNTRY_CODES } from './auth';
   imports: [Icon, FormsModule, Modal],
   styles: `
     .progs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-    .prog { background: #fff; border-radius: 18px; border: 1px solid var(--border-2); box-shadow: var(--shadow-sm); padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .prog { background: var(--surface); border-radius: 18px; border: 1px solid var(--border-2); box-shadow: var(--shadow-sm); padding: 18px; display: flex; flex-direction: column; gap: 14px; }
     .prog h3 { font-size: 17px; }
     .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .nums div { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; }
@@ -85,8 +85,8 @@ export class Programs {
   imports: [Icon, FormsModule, Modal, ProgramTabs, Empty, DatePipe],
   styles: `
     .kids { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
-    .kid { background: #fff; border: 1px solid var(--border-2); border-radius: 16px; padding: 18px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; transition: all .15s; }
-    .kid:hover { border-color: #c4b5fd; box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+    .kid { background: var(--surface); border: 1px solid var(--border-2); border-radius: 16px; padding: 18px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; transition: all .15s; }
+    .kid:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
     .kid .avatar { width: 56px; height: 56px; font-size: 20px; }
     .dl { display: grid; grid-template-columns: 140px 1fr; gap: 8px 12px; } .dl dt { color: var(--muted); } .dl dd { margin: 0; font-weight: 700; }
   `,
@@ -265,7 +265,7 @@ export class StaffProfiles {
   imports: [Icon, FormsModule],
   styles: `
     .hero { display: flex; align-items: center; gap: 18px; }
-    .logo { width: 84px; height: 84px; border-radius: 50%; border: 2px dashed #a78bfa; display: grid; place-items: center; overflow: hidden; background: #fff; font-size: 30px; font-weight: 900; color: var(--primary); }
+    .logo { width: 84px; height: 84px; border-radius: 22px; border: 1.5px dashed var(--border-strong); display: grid; place-items: center; overflow: hidden; background: var(--surface-2); font-size: 30px; font-weight: 650; color: var(--primary); }
     .logo img { width: 100%; height: 100%; object-fit: cover; }
     .cnt { color: var(--muted); font-weight: 600; font-size: 11px; }
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -383,7 +383,7 @@ export class DriverProfiles {
   template: `
     <div class="page">
       @if (status() === 'graduated') {
-        <div class="card" style="background:var(--blue-50);border-color:#dbeafe"><p><b>Note:</b> This feature displays all graduated child profiles. Use Bulk Actions to export selected profiles, or use the action button on each profile to restore it.</p></div>
+        <div class="card" style="background:var(--blue-50);border-color:var(--blue-100)"><p><b>Note:</b> This feature displays all graduated child profiles. Use Bulk Actions to export selected profiles, or use the action button on each profile to restore it.</p></div>
       }
       <div class="page-head"><h1 class="page-title">{{ title() }}</h1>
         @if (list().length) { <button class="btn btn-outline" (click)="export()"><app-icon name="download" />Actions</button> }</div>

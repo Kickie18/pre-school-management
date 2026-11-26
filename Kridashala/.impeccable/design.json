@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T23:05:00+05:30",
+  "title": "Design System: Kridashala (Kriyo console)",
+  "extensions": {
+    "colorMeta": {
+      "evergreen": { "role": "primary", "displayName": "Evergreen", "tonalRamp": ["#e6f3f0", "#c9e6df", "#34c3a7", "#0b7a68", "#08604f"] },
+      "marigold": { "role": "secondary", "displayName": "Marigold", "tonalRamp": ["#fdf4df", "#f2b632", "#e5a00d", "#8a5a00"] },
+      "graphite-rail": { "role": "neutral", "displayName": "Graphite Rail", "tonalRamp": ["#090b0d", "#101418", "#171c21", "#1f262c"] },
+      "stone-canvas": { "role": "neutral", "displayName": "Stone Canvas", "tonalRamp": ["#ffffff", "#f6f7f6", "#f1f3f2", "#eceeed", "#e7eae8"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Home hero greeting only." },
+      "metric": { "displayName": "Metric", "purpose": "Measured or counted values in metric cards and totals." },
+      "inset-label": { "displayName": "Inset label", "purpose": "Floating label inside text controls." }
+    },
+    "shadows": [
+      { "name": "shadow-xs", "value": "0 1px 1px rgba(16,24,22,.04)", "purpose": "Inputs and outline buttons." },
+      { "name": "shadow-sm", "value": "0 1px 2px rgba(16,24,22,.05), 0 2px 6px -2px rgba(16,24,22,.06)", "purpose": "Cards at rest." },
+      { "name": "shadow", "value": "0 2px 4px -1px rgba(16,24,22,.05), 0 10px 24px -8px rgba(16,24,22,.12)", "purpose": "Hover lift." },
+      { "name": "shadow-lg", "value": "0 8px 16px -6px rgba(16,24,22,.10), 0 24px 48px -12px rgba(16,24,22,.20)", "purpose": "Overlays: dropdowns, modals, drawers, toasts." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "All entrances and state changes." },
+      { "name": "dur-fast", "value": "120ms", "purpose": "Hover and color changes." },
+      { "name": "dur", "value": "200ms", "purpose": "Dropdowns and lifts." },
+      { "name": "dur-slow", "value": "340ms", "purpose": "Page entrance, modal pop, rail collapse and active indicator." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "560px" },
+      { "name": "compact", "value": "700px" },
+      { "name": "tablet", "value": "900px" },
+      { "name": "laptop", "value": "1200px" }
+    ]
+  },
+  "components": [
+    { "name": "Primary Button", "kind": "button", "refersTo": "button-primary", "description": "The single primary action per surface.",
+      "html": "<button class=\"ds-btn\">Create Invoice</button>",
+      "css": ".ds-btn{height:36px;padding:0 14px;border:0;border-radius:8px;background:#0b7a68;color:#fff;font:560 14px Geist,system-ui,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(6,60,50,.25);transition:background .12s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:#08604f}.ds-btn:active{transform:translateY(1px)}" },
+    { "name": "Inset Field", "kind": "input", "refersTo": "input-inset-label", "description": "Floating inset label inside a text control.",
+      "html": "<label class=\"ds-f\"><span>Child name</span><input placeholder=\" \"></label>",
+      "css": ".ds-f{position:relative;display:block;width:280px;font-family:Geist,system-ui,sans-serif}.ds-f span{position:absolute;top:7px;left:13px;font-size:11px;font-weight:600;color:#5b656b}.ds-f input{width:100%;height:50px;padding:18px 12px 0;border:1px solid #dbe0de;border-radius:8px;font-size:14px;outline:none}.ds-f input:focus{border-color:#0b7a68;box-shadow:0 0 0 3px rgba(11,122,104,.28)}.ds-f:focus-within span{color:#0b7a68}" },
+    { "name": "Program Chip", "kind": "chip", "refersTo": "chip", "description": "Program filter tabs; active inverts to ink.",
+      "html": "<button class=\"ds-chip on\">Day care</button><button class=\"ds-chip\">Grade 1</button>",
+      "css": ".ds-chip{height:32px;padding:0 12px;margin-right:6px;border-radius:999px;border:1px solid #dbe0de;background:#fff;color:#353d42;font:540 13px Geist,system-ui,sans-serif}.ds-chip.on{background:#121619;border-color:#121619;color:#fff}" },
+    { "name": "Metric Card", "kind": "card", "refersTo": "card", "description": "Dashboard metric with tone tab, icon tile and mono value.",
+      "html": "<div class=\"ds-stat\"><div class=\"l\">Present</div><div class=\"v\">18<small>82%</small></div></div>",
+      "css": ".ds-stat{position:relative;width:200px;padding:16px 18px 18px;background:#fff;border:1px solid #e7eae8;border-radius:18px;box-shadow:0 1px 2px rgba(16,24,22,.05),0 2px 6px -2px rgba(16,24,22,.06);font-family:Geist,system-ui,sans-serif}.ds-stat:before{content:'';position:absolute;left:18px;top:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:#17804c}.ds-stat .l{font-size:13px;color:#5b656b}.ds-stat .v{font:560 30px 'Geist Mono',monospace;letter-spacing:-.03em;margin-top:10px}.ds-stat small{font:500 13px Geist,sans-serif;color:#5b656b;margin-left:8px}" },
+    { "name": "Rail Item", "kind": "nav", "refersTo": "nav-item-active", "description": "Graphite rail entry with evergreen active indicator.",
+      "html": "<nav class=\"ds-rail\"><a class=\"on\">Attendance</a><a>Communication</a></nav>",
+      "css": ".ds-rail{width:220px;padding:8px 12px;background:#101418;border-radius:12px;font:500 13.5px Geist,system-ui,sans-serif}.ds-rail a{position:relative;display:flex;align-items:center;height:36px;padding:0 10px;border-radius:8px;color:#c5cdd1}.ds-rail a.on{background:#1f262c;color:#fff}.ds-rail a.on:before{content:'';position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#34c3a7}" }
+  ],
+  "narrative": {
+    "northStar": "Graphite & Evergreen",
+    "overview": "A calm instrument panel for the preschool day: a constant graphite rail, stone canvas, white hairline surfaces, one evergreen accent, and marigold kept for warm moments. Light and dark themes swap token values only.",
+    "keyCharacteristics": ["Graphite rail in both themes", "Single evergreen action color", "Geist with Geist Mono for metrics", "Inset floating labels via :has()", "Sticky-header zebra tables"],
+    "rules": [
+      { "name": "One Accent Rule", "body": "Evergreen is the only action color; status hues describe state only.", "section": "colors" },
+      { "name": "Rail Is Constant", "body": "The graphite rail does not invert with theme.", "section": "colors" },
+      { "name": "No 900s", "body": "The weight ceiling is 680; hierarchy comes from size and tracking.", "section": "typography" },
+      { "name": "Glass Has a Job", "body": "Blur only where content scrolls beneath chrome.", "section": "elevation" }
+    ],
+    "dos": ["Read all colors from tokens", "Use mono only for measured figures", "One primary action per surface"],
+    "donts": ["No gradients on buttons, text or avatars", "No colored border-left strips", "No accent-colored page titles", "Never re-theme user-picked data colors"]
+  }
+}

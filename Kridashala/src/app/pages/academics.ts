@@ -14,7 +14,7 @@ import { LessonPlan } from '../core/models';
   imports: [Icon, FormsModule, DatePipe, Empty, Modal, ProgramTabs],
   styles: `
     .plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-    .plan { border: 1px solid var(--border-2); border-radius: 16px; padding: 16px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+    .plan { border: 1px solid var(--border-2); border-radius: 16px; padding: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
   `,
   template: `
     <div class="page">

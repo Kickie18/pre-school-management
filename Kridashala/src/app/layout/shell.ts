@@ -32,6 +32,16 @@ export class Shell {
   protected readonly tutorialsOpen = signal(false);
   protected readonly supportOpen = signal(false);
   protected readonly mobileNav = signal(false);
+  protected readonly theme = signal<'light' | 'dark'>(
+    document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+  );
+
+  toggleTheme() {
+    const next = this.theme() === 'dark' ? 'light' : 'dark';
+    this.theme.set(next);
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('kd-theme', next); } catch { /* storage unavailable */ }
+  }
 
   /** Close the off-canvas menu after choosing a page on small screens. */
   onSidebarClick(e: Event) {

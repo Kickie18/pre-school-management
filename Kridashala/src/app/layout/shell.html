@@ -56,6 +56,7 @@
         <button class="btn btn-primary btn-sm tut-btn" (click)="tutorialsOpen.set(true)"><app-icon name="play" /> <span class="lbl">Tutorials</span></button>
         <button class="icon-btn opt" title="AI Dashboard" (click)="askOpen.set(true)"><app-icon name="bot" /></button>
         <button class="icon-btn opt" title="What's new" (click)="toast.info('You are on the latest version of Kriyo ✨')"><app-icon name="sparkles" /><span class="dot purple"></span></button>
+        <button class="icon-btn theme-btn" (click)="toggleTheme()" [attr.aria-label]="theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" [title]="theme() === 'dark' ? 'Light theme' : 'Dark theme'"><app-icon [name]="theme() === 'dark' ? 'sun' : 'moon'" /></button>
         <div class="rel">
           <button class="icon-btn" title="Notifications" (click)="toggleMenu('notif')"><app-icon name="bell" />@if (unread()) { <span class="dot red"></span> }</button>
           @if (menu() === 'notif') {

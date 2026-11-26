@@ -7,19 +7,19 @@ import { DataService, todayIso } from '../core/data.service';
 import { ActivityLog } from '../core/models';
 
 const TYPE_STYLE: Record<string, { icon: string; color: string; bg: string }> = {
-  Attendance: { icon: 'attendance', color: '#2563eb', bg: '#eff6ff' },
-  Food: { icon: 'food', color: '#d97706', bg: '#fffbeb' },
-  Sleep: { icon: 'moon', color: '#6366f1', bg: '#eef2ff' },
-  'Play and Learn': { icon: 'puzzle', color: '#7c3aed', bg: '#f5f3ff' },
-  Star: { icon: 'star', color: '#eab308', bg: '#fefce8' },
-  Diary: { icon: 'book', color: '#059669', bg: '#ecfdf5' },
-  Health: { icon: 'heart', color: '#e11d48', bg: '#fff1f2' },
-  Potty: { icon: 'baby', color: '#0891b2', bg: '#ecfeff' },
-  Observation: { icon: 'eyeScan', color: '#475569', bg: '#f1f5f9' },
-  Photos: { icon: 'image', color: '#db2777', bg: '#fdf2f8' },
-  Videos: { icon: 'video', color: '#db2777', bg: '#fdf2f8' },
+  Attendance: { icon: 'attendance', color: 'var(--blue)', bg: 'var(--blue-50)' },
+  Food: { icon: 'food', color: 'var(--amber)', bg: 'var(--amber-50)' },
+  Sleep: { icon: 'moon', color: 'var(--slate)', bg: 'var(--slate-50)' },
+  'Play and Learn': { icon: 'puzzle', color: 'var(--green)', bg: 'var(--green-50)' },
+  Star: { icon: 'star', color: 'var(--marigold-ink)', bg: 'var(--marigold-50)' },
+  Diary: { icon: 'book', color: 'var(--primary)', bg: 'var(--primary-50)' },
+  Health: { icon: 'heart', color: 'var(--red)', bg: 'var(--red-50)' },
+  Potty: { icon: 'baby', color: 'var(--cyan)', bg: 'var(--cyan-50)' },
+  Observation: { icon: 'eyeScan', color: 'var(--slate)', bg: 'var(--slate-50)' },
+  Photos: { icon: 'image', color: 'var(--pink)', bg: 'var(--pink-50)' },
+  Videos: { icon: 'video', color: 'var(--pink)', bg: 'var(--pink-50)' },
 };
-const style = (t: string) => TYPE_STYLE[t] ?? { icon: 'activity', color: '#7c3aed', bg: '#f5f3ff' };
+const style = (t: string) => TYPE_STYLE[t] ?? { icon: 'activity', color: 'var(--primary)', bg: 'var(--primary-50)' };
 
 const shiftDays = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('en-CA'); };
 

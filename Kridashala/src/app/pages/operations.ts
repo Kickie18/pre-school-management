@@ -127,15 +127,15 @@ export class Enquiries {
   imports: [Icon, FormsModule, Modal],
   styles: `
     .cal { display: grid; grid-template-columns: repeat(7, 1fr); border-top: 1px solid var(--border-2); border-left: 1px solid var(--border-2); border-radius: 12px; overflow: hidden; }
-    .dow { background: #faf7ff; font-size: 12px; font-weight: 900; letter-spacing: .05em; color: var(--muted); padding: 10px; text-align: center; border-right: 1px solid var(--border-2); border-bottom: 1px solid var(--border-2); }
-    .cell { min-height: 110px; padding: 8px; border-right: 1px solid var(--border-2); border-bottom: 1px solid var(--border-2); background: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
-    .cell:hover { background: #fcfaff; }
-    .cell.other { background: #fafafa; color: var(--muted-2); }
+    .dow { background: var(--surface-2); font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--muted); padding: 10px; text-align: center; border-right: 1px solid var(--border-2); border-bottom: 1px solid var(--border-2); }
+    .cell { min-height: 110px; padding: 8px; border-right: 1px solid var(--border-2); border-bottom: 1px solid var(--border-2); background: var(--surface); cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+    .cell:hover { background: var(--surface-2); }
+    .cell.other { background: var(--surface-2); color: var(--muted-2); }
     .cell .d { font-weight: 700; font-size: 13px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; }
-    .cell.today .d { background: var(--grad); color: #fff; }
-    .ev { font-size: 12px; font-weight: 700; color: #fff; border-radius: 6px; padding: 3px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; gap: 4px; align-items: center; }
+    .cell.today .d { background: var(--primary); color: var(--on-primary); }
+    .ev { font-size: 12px; font-weight: 560; color: #fff; border-radius: 6px; padding: 3px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; gap: 4px; align-items: center; }
     .ev input { margin: 0; }
-    .month { font-size: 20px; font-weight: 900; min-width: 180px; text-align: center; }
+    .month { font-size: 20px; font-weight: 650; min-width: 180px; text-align: center; }
   `,
   template: `
     <div class="page">
@@ -243,8 +243,8 @@ export class Calendar {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon, FormsModule, Modal, Empty],
   styles: `.num { text-align: right; } .qty { display: inline-flex; align-items: center; gap: 6px; }
-    .qty button { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 900; }
-    .low { color: var(--red); font-weight: 900; }`,
+    .qty button { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); font-weight: 650; }
+    .low { color: var(--red); font-weight: 650; }`,
   template: `
     <div class="page">
       <div class="card">
