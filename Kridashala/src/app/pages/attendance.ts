@@ -15,29 +15,27 @@ const LABEL: Record<AttStatus, string> = { in: 'In', out: 'Out', absent: 'Absent
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon, ProgramTabs, FormsModule, Modal, DatePipe],
   styles: `
-    .stat .stat-foot { background: var(--amber-50); color: var(--amber); }
-    .toolbar { position: sticky; top: 60px; z-index: 5; display: flex; flex-direction: column; gap: 14px; padding: 16px 18px; border-bottom: 1px solid var(--border-2); background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
-    .board { padding: 0; }
-    .acts { display: flex; gap: 10px; flex-wrap: wrap; }
-    .act { height: 36px; padding: 0 14px; border-radius: var(--radius-sm); font-weight: 560; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-xs); transition: background-color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast); }
-    .act:not(:disabled):active { transform: translateY(1px); }
-    .act app-icon { width: 16px; height: 16px; }
-    .act:disabled { opacity: .45; cursor: not-allowed; }
-    .act.in { color: var(--green); border-color: var(--green-100); } .act.in:not(:disabled):hover { background: var(--green-50); }
-    .act.out { color: var(--cyan); border-color: var(--cyan-100); } .act.out:not(:disabled):hover { background: var(--cyan-50); }
-    .act.absent { color: var(--red); border-color: var(--red-100); } .act.absent:not(:disabled):hover { background: var(--red-50); }
-    .act.leave { color: var(--amber); border-color: var(--amber-100); } .act.leave:not(:disabled):hover { background: var(--amber-50); }
-    .act.unmark { color: var(--muted); }
-    .when { display: flex; gap: 10px; margin-left: auto; }
-    .when label { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font-weight: 520; color: var(--text-2); box-shadow: var(--shadow-xs); }
-    .when label:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring); }
+    .today .rail-item { cursor: default; }
+    .today .rail-item:hover { background: transparent; color: var(--text-2); }
+    .today .pct { font-family: var(--font-mono); font-size: 11px; color: var(--muted); min-width: 34px; text-align: right; }
+    .today .count { color: var(--text); font-weight: 600; }
+    .today .t-in app-icon { color: var(--green); } .today .t-out app-icon { color: var(--cyan); }
+    .today .t-absent app-icon { color: var(--red); } .today .t-leave app-icon { color: var(--amber); }
+    .today .t-total app-icon { color: var(--primary); } .today .t-none app-icon { color: var(--muted); }
+    .today .bar { display: flex; height: 6px; margin: 4px 8px 8px; border-radius: 999px; overflow: hidden; background: var(--surface-3); }
+    .today .bar i { display: block; height: 100%; }
+    .rail-acts { display: flex; flex-direction: column; gap: 8px; padding: 4px; }
+    .rail-acts .btn { width: 100%; justify-content: flex-start; }
+    .canvas-head .search { flex: 1 1 260px; max-width: 420px; }
+    .when label { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: var(--radius-sm); font-weight: 520; color: var(--text-2); }
+    .when label:focus-within { box-shadow: 0 0 0 2px var(--primary-100); }
     .when input { border: 0; outline: none; font-weight: 520; background: transparent; color: var(--text); font-variant-numeric: tabular-nums; }
     .when app-icon { width: 18px; height: 18px; color: var(--primary); }
-    .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(164px, 1fr)); gap: 10px; padding: 18px; }
-    .person { position: relative; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 20px 12px 14px; border-radius: var(--radius); border: 1px solid var(--border-2); background: var(--surface-2); color: var(--text); transition: border-color var(--dur-fast), background-color var(--dur-fast), box-shadow var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
-    .person:hover { border-color: var(--border-strong); background: var(--surface); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
-    .person.sel { border-color: var(--primary); background: var(--primary-50); box-shadow: inset 0 0 0 1px var(--primary); }
-    .person .name { font-weight: 560; text-align: center; color: var(--text); font-size: 14px; }
+    .people { --card-min: 168px; }
+    .person { position: relative; align-items: center; gap: 9px; padding: 20px 12px 14px; text-align: center; }
+    .person:hover { transform: translateY(-1px); }
+    .person.sel { background: var(--primary-50); }
+    .person .name { font-weight: 560; color: var(--text); font-size: 14px; }
     .person .info { position: absolute; top: 8px; left: 8px; width: 20px; height: 20px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); font-size: 11px; font-weight: 600; color: var(--muted); display: grid; place-items: center; }
     .person .avatar { width: 48px; height: 48px; font-size: 18px; border-radius: 14px; }
     .person .tick { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; border-radius: 6px; background: var(--primary); color: var(--on-primary); animation: pop var(--dur) var(--ease-out); display: grid; place-items: center; }
@@ -45,55 +43,67 @@ const LABEL: Record<AttStatus, string> = { in: 'In', out: 'Out', absent: 'Absent
     .st { font-size: 11.5px; font-weight: 560; padding: 2px 8px; border-radius: 6px; font-variant-numeric: tabular-nums; }
     .st.in { background: var(--green-50); color: var(--green); } .st.out { background: var(--cyan-50); color: var(--cyan); }
     .st.absent { background: var(--red-50); color: var(--red); } .st.leave { background: var(--amber-50); color: var(--amber); }
-    .st.none { background: var(--surface-2); color: var(--muted-2); }
+    .st.none { background: var(--surface-2); color: var(--muted); }
     .person.m-in .avatar { background: var(--green-50); color: var(--green); box-shadow: inset 0 0 0 1px var(--green-100); }
     .person.m-out .avatar { background: var(--cyan-50); color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan-100); }
     .person.m-absent .avatar { background: var(--red-50); color: var(--red); box-shadow: inset 0 0 0 1px var(--red-100); }
     .person.m-leave .avatar { background: var(--amber-50); color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber-100); }
     .person.m-none .avatar { background: var(--surface-3); color: var(--muted); box-shadow: inset 0 0 0 1px var(--border); }
+    .action-bar .act app-icon { width: 16px; height: 16px; }
+    .action-bar .act:disabled { opacity: .45; cursor: not-allowed; }
+    .action-bar .act.in app-icon { color: var(--green-100); } .action-bar .act.out app-icon { color: var(--cyan-100); }
+    .action-bar .act.absent app-icon { color: var(--red-100); } .action-bar .act.leave app-icon { color: var(--amber-100); }
     .hist { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .hist div { text-align: center; border-radius: var(--radius-sm); padding: 8px 4px; background: var(--surface-2); border: 1px solid var(--border-2); font-size: 12px; font-variant-numeric: tabular-nums; }
   `,
   template: `
-    <div class="page">
-      <div class="stats">
-        <div class="stat purple"><div class="stat-label">Total</div><div class="stat-value">{{ people().length }}</div>
-          <span class="stat-icon"><app-icon name="users" /></span>
-          <span class="stat-foot"><app-icon name="clock" style="width:12px;height:12px" />{{ counts().none }} Not Marked</span></div>
-        <div class="stat green"><div class="stat-label">Present</div><div class="stat-value">{{ counts().in }}<small>{{ pct(counts().in) }}%</small></div><span class="stat-icon"><app-icon name="login" /></span></div>
-        <div class="stat cyan"><div class="stat-label">Out</div><div class="stat-value">{{ counts().out }}<small>{{ pct(counts().out) }}%</small></div><span class="stat-icon"><app-icon name="logout" /></span></div>
-        <div class="stat red"><div class="stat-label">Absent</div><div class="stat-value">{{ counts().absent }}<small>{{ pct(counts().absent) }}%</small></div><span class="stat-icon"><app-icon name="userX" /></span></div>
-        <div class="stat amber"><div class="stat-label">On Leave</div><div class="stat-value">{{ counts().leave }}<small>{{ pct(counts().leave) }}%</small></div><span class="stat-icon"><app-icon name="userClock" /></span></div>
-      </div>
+    <div class="ws">
+      <aside class="ws-rail">
+        @if (kind() === 'child') { <app-program-tabs vertical [(value)]="program" /> }
 
-      <div class="card board">
-        <div class="toolbar">
-          @if (kind() === 'child') { <app-program-tabs [(value)]="program" /> }
-          <div class="row wrap">
-            <div class="search grow" style="max-width:360px"><app-icon name="search" />
-              <input class="input" [placeholder]="kind() === 'child' ? 'Search by child name' : 'Search by staff name'" [ngModel]="q()" (ngModelChange)="q.set($event)" /></div>
+        <div class="rail-panel today">
+          <div class="rail-title">Today</div>
+          @if (people().length) {
+            <div class="bar" aria-hidden="true">
+              <i [style.width.%]="pct(counts().in)" style="background:var(--green)"></i>
+              <i [style.width.%]="pct(counts().out)" style="background:var(--cyan)"></i>
+              <i [style.width.%]="pct(counts().absent)" style="background:var(--red)"></i>
+              <i [style.width.%]="pct(counts().leave)" style="background:var(--amber)"></i>
+            </div>
+          }
+          <div class="rail-list">
+            <div class="rail-item t-total"><app-icon name="users" />Total<span class="count">{{ people().length }}</span></div>
+            <div class="rail-item t-in"><app-icon name="login" />Present<span class="count">{{ counts().in }}</span><span class="pct">{{ pct(counts().in) }}%</span></div>
+            <div class="rail-item t-out"><app-icon name="logout" />Out<span class="count">{{ counts().out }}</span><span class="pct">{{ pct(counts().out) }}%</span></div>
+            <div class="rail-item t-absent"><app-icon name="userX" />Absent<span class="count">{{ counts().absent }}</span><span class="pct">{{ pct(counts().absent) }}%</span></div>
+            <div class="rail-item t-leave"><app-icon name="userClock" />On Leave<span class="count">{{ counts().leave }}</span><span class="pct">{{ pct(counts().leave) }}%</span></div>
+            <div class="rail-item t-none"><app-icon name="clock" />Not Marked<span class="count">{{ counts().none }}</span><span class="pct">{{ pct(counts().none) }}%</span></div>
+          </div>
+        </div>
+
+        <div class="rail-panel">
+          <div class="rail-acts">
             <button class="btn btn-outline" (click)="reportOpen.set(true)"><app-icon name="file" /> Reports</button>
             @if (kind() === 'staff') { <button class="btn btn-outline" (click)="selectNotMarked()">Select not marked</button> }
             <button class="btn btn-outline" (click)="toggleAll()"><app-icon name="checkCircle" /> {{ allSelected() ? 'Unselect all' : kind() === 'staff' ? 'Select All-In' : 'Select all' }}</button>
           </div>
-          <div class="row wrap">
-            <div class="acts">
-              <button class="act in" [disabled]="!selected().length" (click)="mark('in')"><app-icon name="login" />In</button>
-              <button class="act out" [disabled]="!selected().length" (click)="mark('out')"><app-icon name="logout" />Out</button>
-              <button class="act absent" [disabled]="!selected().length" (click)="mark('absent')"><app-icon name="userX" />Absent</button>
-              <button class="act leave" [disabled]="!selected().length" (click)="mark('leave')"><app-icon name="userClock" />Leave</button>
-              <button class="act unmark" [disabled]="!selected().length" (click)="mark(null)"><app-icon name="undo" />Unmark</button>
-            </div>
-            <div class="when">
-              <label><app-icon name="calendar" /><input type="date" [max]="today" [ngModel]="date()" (ngModelChange)="date.set($event); selected.set([])" /></label>
-              <label><app-icon name="clock" /><input type="time" [(ngModel)]="time" /></label>
-            </div>
+        </div>
+      </aside>
+
+      <section class="ws-canvas">
+        <div class="canvas-head">
+          <div class="search"><app-icon name="search" />
+            <input class="input" [placeholder]="kind() === 'child' ? 'Search by child name' : 'Search by staff name'" [ngModel]="q()" (ngModelChange)="q.set($event)" /></div>
+          <div class="toolbar-float when">
+            <label><app-icon name="calendar" /><input type="date" [max]="today" [ngModel]="date()" (ngModelChange)="date.set($event); selected.set([])" /></label>
+            <label><app-icon name="clock" /><input type="time" [(ngModel)]="time" /></label>
           </div>
         </div>
-        <div class="people">
+
+        <div class="card-grid people">
           @for (p of filtered(); track p.id) {
             @let m = marks()[p.id];
-            <button class="person" [class]="'m-' + (m?.status ?? 'none')" [class.sel]="selected().includes(p.id)" (click)="toggle(p.id)">
+            <button class="data-card person" [class]="'m-' + (m?.status ?? 'none')" [class.sel]="selected().includes(p.id)" (click)="toggle(p.id)">
               <span class="info" role="button" (click)="$event.stopPropagation(); detail.set(p.id)">i</span>
               @if (selected().includes(p.id)) { <span class="tick"><app-icon name="check" /></span> }
               <span class="avatar">{{ p.name[0] }}</span>
@@ -102,7 +112,18 @@ const LABEL: Record<AttStatus, string> = { in: 'In', out: 'Out', absent: 'Absent
             </button>
           } @empty { <p class="muted" style="padding:24px">No {{ kind() === 'child' ? 'children' : 'staff' }} found.</p> }
         </div>
-      </div>
+
+        @if (selected().length > 0) {
+          <div class="action-bar">
+            <span class="ab-count">{{ selected().length }} selected</span>
+            <button class="btn btn-outline btn-sm act in" [disabled]="!selected().length" (click)="mark('in')"><app-icon name="login" />In</button>
+            <button class="btn btn-outline btn-sm act out" [disabled]="!selected().length" (click)="mark('out')"><app-icon name="logout" />Out</button>
+            <button class="btn btn-outline btn-sm act absent" [disabled]="!selected().length" (click)="mark('absent')"><app-icon name="userX" />Absent</button>
+            <button class="btn btn-outline btn-sm act leave" [disabled]="!selected().length" (click)="mark('leave')"><app-icon name="userClock" />Leave</button>
+            <button class="btn btn-outline btn-sm act unmark" [disabled]="!selected().length" (click)="mark(null)"><app-icon name="undo" />Unmark</button>
+          </div>
+        }
+      </section>
     </div>
 
     @if (detail(); as id) {

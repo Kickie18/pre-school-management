@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
@@ -15,6 +15,7 @@ import { ToastService } from '../core/toast.service';
   selector: 'app-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, Logo, Modal, FormsModule, DatePipe],
+  host: { '(document:keydown)': 'onGlobalKey($event)' },
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
 })
@@ -25,13 +26,15 @@ export class Shell {
   private readonly router = inject(Router);
 
   protected readonly nav = NAV;
-  protected readonly collapsed = signal(false);
-  protected readonly openGroup = signal<string | null>(null);
   protected readonly menu = signal<'school' | 'notif' | 'user' | null>(null);
+  protected readonly launcherOpen = signal(false);
+  protected readonly paletteOpen = signal(false);
+  protected readonly paletteQuery = signal('');
+  protected readonly paletteIndex = signal(0);
+  private readonly paletteInput = viewChild<ElementRef<HTMLInputElement>>('paletteInput');
   protected readonly askOpen = signal(false);
   protected readonly tutorialsOpen = signal(false);
   protected readonly supportOpen = signal(false);
-  protected readonly mobileNav = signal(false);
   protected readonly theme = signal<'light' | 'dark'>(
     document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
   );
@@ -43,21 +46,75 @@ export class Shell {
     try { localStorage.setItem('kd-theme', next); } catch { /* storage unavailable */ }
   }
 
-  /** Close the off-canvas menu after choosing a page on small screens. */
-  onSidebarClick(e: Event) {
-    if ((e.target as HTMLElement).closest('a')) this.mobileNav.set(false);
-  }
 
   private readonly url = toSignal(
     this.router.events.pipe(filter((e) => e instanceof NavigationEnd), map(() => this.router.url)),
     { initialValue: this.router.url },
   );
 
-  /** Group containing the current route is auto-expanded, like the original app. */
-  protected readonly activeGroup = computed(() => {
+  /** Module containing the current route; drives breadcrumbs and contextual tabs. */
+  protected readonly activeItem = computed<NavItem | null>(() => {
     const u = this.url();
-    return NAV.find((g) => g.children?.some((c) => u.startsWith(c.path)) || (g.path && u.startsWith(g.path)))?.label ?? null;
+    return NAV.find((g) => g.children?.some((c) => u.startsWith(c.path)) || (g.path && u.startsWith(g.path))) ?? null;
   });
+  protected readonly activeGroup = computed(() => this.activeItem()?.label ?? null);
+  protected readonly currentPage = computed(() => {
+    const u = this.url();
+    return this.activeItem()?.children?.find((c) => u.startsWith(c.path))?.label ?? null;
+  });
+
+  /** Every page and shell action, searchable from the command palette. */
+  private readonly commands = computed(() => {
+    const pages = [
+      { id: '/home', label: 'Home', group: 'Workspace', icon: 'grid', run: () => this.go('/home') },
+      ...NAV.flatMap((g) => g.children
+        ? g.children.map((c) => ({ id: c.path, label: c.label, group: g.label, icon: g.icon, run: () => this.go(c.path) }))
+        : [{ id: g.path!, label: g.label, group: g.label, icon: g.icon, run: () => this.go(g.path!) }]),
+    ];
+    const actions = [
+      { id: 'ask', label: 'Ask Kriyo', group: 'Actions', icon: 'chat', run: () => this.askOpen.set(true) },
+      { id: 'tutorials', label: 'Tutorials', group: 'Actions', icon: 'play', run: () => this.tutorialsOpen.set(true) },
+      { id: 'theme', label: this.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme', group: 'Actions', icon: this.theme() === 'dark' ? 'sun' : 'moon', run: () => this.toggleTheme() },
+      { id: 'activity', label: 'View all activity', group: 'Actions', icon: 'history', run: () => this.go('/school-activity-log') },
+    ];
+    return [...pages, ...actions];
+  });
+  protected readonly paletteResults = computed(() => {
+    const q = this.paletteQuery().trim().toLowerCase();
+    const list = this.commands();
+    return (q ? list.filter((c) => (c.label + ' ' + c.group).toLowerCase().includes(q)) : list).slice(0, 12);
+  });
+
+  constructor() {
+    effect(() => { if (this.paletteOpen()) setTimeout(() => this.paletteInput()?.nativeElement.focus()); });
+  }
+
+  go(path: string) { this.closeOverlays(); this.router.navigateByUrl(path); }
+
+  closeOverlays() { this.paletteOpen.set(false); this.launcherOpen.set(false); this.menu.set(null); }
+
+  openPalette() { this.paletteQuery.set(''); this.paletteIndex.set(0); this.launcherOpen.set(false); this.menu.set(null); this.paletteOpen.set(true); }
+
+  toggleLauncher() { this.menu.set(null); this.launcherOpen.set(!this.launcherOpen()); }
+
+  paletteKey(e: KeyboardEvent) {
+    const n = Math.max(this.paletteResults().length, 1);
+    if (e.key === 'ArrowDown') { e.preventDefault(); this.paletteIndex.set((this.paletteIndex() + 1) % n); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); this.paletteIndex.set((this.paletteIndex() - 1 + n) % n); }
+    else if (e.key === 'Enter') { e.preventDefault(); this.runCommand(this.paletteIndex()); }
+  }
+
+  runCommand(i: number) {
+    const c = this.paletteResults()[i];
+    if (!c) return;
+    this.paletteOpen.set(false);
+    c.run();
+  }
+
+  onGlobalKey(e: KeyboardEvent) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (this.paletteOpen()) this.paletteOpen.set(false); else this.openPalette(); }
+    else if (e.key === 'Escape') this.closeOverlays();
+  }
 
   protected readonly notifications = computed(() => this.data.logs().slice(0, 6));
   protected readonly unread = signal(true);
@@ -76,18 +133,8 @@ export class Shell {
     { title: 'Managing enquiries & admissions', len: '3:01', icon: 'phone' },
   ];
 
-  isOpen(g: NavItem) {
-    const o = this.openGroup();
-    return o === null ? this.activeGroup() === g.label : o === g.label;
-  }
-
-  clickGroup(g: NavItem) {
-    if (g.path) { this.router.navigateByUrl(g.path); this.openGroup.set(g.label); return; }
-    if (this.collapsed()) { this.collapsed.set(false); this.openGroup.set(g.label); return; }
-    this.openGroup.set(this.isOpen(g) ? '' : g.label);
-  }
-
   toggleMenu(m: 'school' | 'notif' | 'user') {
+    this.launcherOpen.set(false);
     this.menu.set(this.menu() === m ? null : m);
     if (m === 'notif') this.unread.set(false);
   }

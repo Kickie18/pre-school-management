@@ -70,6 +70,20 @@ export class ActivityForm {
   protected readonly title = computed(() => TITLES[this.type()]);
   protected readonly isMedia = computed(() => this.type() === 'photos' || this.type() === 'videos');
 
+  // Presentational helpers for the step composer summary (read-only).
+  protected readonly childNames = computed(() => this.children().map((id) => this.data.childName(id) ?? '?'));
+  protected readonly choiceLabel = computed(() => ({
+    diary: 'Type of Communication', play: 'Activity Name', observation: 'Observation Type', star: 'Star Type', food: 'Select meal type',
+    potty: 'Activity Type', health: 'Select Health Update Type', photos: '', videos: '', sleep: '',
+  } as Record<ActivityType, string>)[this.type()]);
+  protected readonly optLabels: Record<string, string> = {
+    like: 'Allow parents to like', likeView: 'Allow parents to like & view all likes',
+    comment: 'Allow parents to comment', commentView: 'Allow parents to comment & view all comments',
+    me: 'Only me', program: 'Staff in the program', admin: 'Staff in the program + Admin',
+  };
+  hasDetails() { return !!this.details.trim(); }
+  timeRange() { return this.from || this.to ? `${this.from || '--:--'} – ${this.to || '--:--'}` : ''; }
+
   wordCount() { return this.details.trim() ? this.details.trim().split(/\s+/).length : 0; }
 
   pickOne(v: string) { this.choice.set(this.choice()[0] === v ? [] : [v]); }

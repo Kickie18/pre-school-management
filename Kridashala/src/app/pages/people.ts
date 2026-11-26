@@ -15,40 +15,61 @@ interface InviteRow { id: string; name: string; sub: string; phone: string; extr
   imports: [Icon, FormsModule, DatePipe, Empty, ProgramTabs],
   styles: `
     .note { background: var(--marigold-50); border: 1px solid var(--amber-100); border-radius: var(--radius); padding: 10px 14px; color: var(--text-2); font-size: 13px; line-height: 1.6; }
-    .inv { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--border-2); border-radius: 14px; background: var(--surface); }
-    .inv .grow small { display: block; }
+    .who { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .who small { display: block; }
+    .dc-meta app-icon { width: 13px; height: 13px; vertical-align: -2px; margin-right: 4px; }
+    .canvas-head .search { flex: 1 1 260px; max-width: 360px; }
   `,
   template: `
-    <div class="page">
-      @if (kind() === 'parent') { <div class="card"><app-program-tabs includeAll [(value)]="program" /></div> }
-      <div class="stats">
-        @if (kind() === 'parent') { <div class="stat purple"><div class="stat-label">Total Students</div><div class="stat-value">{{ students() }}</div><span class="stat-icon"><app-icon name="baby" /></span></div> }
-        <div class="stat blue"><div class="stat-label">Total {{ noun() }}s</div><div class="stat-value">{{ rows().length }}</div><span class="stat-icon"><app-icon name="users" /></span></div>
-        <div class="stat green"><div class="stat-label">Logged In</div><div class="stat-value">{{ loggedIn() }}</div><span class="stat-icon"><app-icon name="checkCircle" /></span></div>
-        <div class="stat red"><div class="stat-label">{{ kind() === 'parent' ? 'Not Logged In' : 'Never Logged In' }}</div><div class="stat-value">{{ rows().length - loggedIn() }}</div><span class="stat-icon"><app-icon name="userX" /></span></div>
-      </div>
-      <div class="card">
-        <div class="row between wrap" style="margin-bottom:14px">
-          <div class="note"><b>NOTE</b><br>Invite- For {{ noun().toLowerCase() }}s who haven't logged in yet.<br>Re-Invite- For {{ noun().toLowerCase() }}s who have logged in before.</div>
-          <div class="row"><button class="btn btn-primary" (click)="bulk(false)"><app-icon name="send" />Invite All</button>
-            <button class="btn btn-outline-primary" (click)="bulk(true)"><app-icon name="refresh" />Re-Invite All</button></div>
+    <div class="ws">
+      <aside class="ws-rail">
+        @if (kind() === 'parent') { <app-program-tabs vertical includeAll [(value)]="program" /> }
+        <div class="rail-panel">
+          <div class="rail-title">Filter by :</div>
+          <div class="rail-list">
+            @for (f of filters; track f) {
+              <button class="rail-item" [class.active]="filter() === f" [attr.aria-pressed]="filter() === f" (click)="filter.set(f)">
+                <app-icon [name]="f === 'All' ? 'users' : f === 'Logged In' ? 'checkCircle' : 'userX'" />{{ f }}<span class="count">{{ filterCounts()[f] }}</span>
+              </button>
+            }
+          </div>
         </div>
-        <div class="row" style="margin-bottom:14px"><span class="muted">Filter by :</span>
-          <select class="select" style="width:180px" [ngModel]="filter()" (ngModelChange)="filter.set($event)"><option>All</option><option>Logged In</option><option>Not Logged In</option></select>
-          <div class="search" style="width:260px"><app-icon name="search" /><input class="input" placeholder="Search" [ngModel]="q()" (ngModelChange)="q.set($event)" /></div></div>
-        <div class="grid" style="gap:10px">
+        <div class="rail-panel">
+          <dl class="kv" style="padding:6px 8px">
+            @if (kind() === 'parent') { <dt>Total Students</dt><dd>{{ students() }}</dd> }
+            <dt>Total {{ noun() }}s</dt><dd>{{ rows().length }}</dd>
+            <dt>Logged In</dt><dd>{{ loggedIn() }}</dd>
+            <dt>{{ kind() === 'parent' ? 'Not Logged In' : 'Never Logged In' }}</dt><dd>{{ rows().length - loggedIn() }}</dd>
+          </dl>
+        </div>
+        <div class="note"><b>NOTE</b><br>Invite- For {{ noun().toLowerCase() }}s who haven't logged in yet.<br>Re-Invite- For {{ noun().toLowerCase() }}s who have logged in before.</div>
+      </aside>
+      <section class="ws-canvas">
+        <div class="canvas-head">
+          <div class="search"><app-icon name="search" /><input class="input" placeholder="Search" aria-label="Search" [ngModel]="q()" (ngModelChange)="q.set($event)" /></div>
+          <div class="toolbar-float">
+            <button class="btn btn-primary" (click)="bulk(false)"><app-icon name="send" />Invite All</button>
+            <button class="btn btn-outline-primary" (click)="bulk(true)"><app-icon name="refresh" />Re-Invite All</button>
+          </div>
+        </div>
+        <div class="card-grid" style="--card-min: 280px">
           @for (r of shown(); track r.id) {
-            <div class="inv">
-              <span class="avatar">{{ r.name[0] }}</span>
-              <div class="grow"><b>{{ r.name }}</b><small class="muted">{{ r.sub }}</small></div>
-              <span>+91 {{ r.phone }}</span>
-              <span class="muted small" style="min-width:160px">{{ r.extra }}</span>
-              <span class="muted small" style="min-width:190px">@if (r.lastActive) { Last Active : {{ r.lastActive | date: 'd MMM y, hh:mm a' }} } @else { Never logged in }</span>
-              <button class="btn btn-sm" [class.btn-primary]="!r.loggedIn" [class.btn-outline-primary]="r.loggedIn" (click)="invite(r)">{{ r.loggedIn ? 'Re-Invite' : 'Invite' }}</button>
+            <div class="data-card">
+              <div class="dc-head">
+                <div class="who"><span class="avatar">{{ r.name[0] }}</span><div><b class="dc-title">{{ r.name }}</b><small class="muted">{{ r.sub }}</small></div></div>
+              </div>
+              <div class="dc-meta">
+                <span><app-icon name="phone" />+91 {{ r.phone }}</span>
+                <span>{{ r.extra }}</span>
+              </div>
+              <div class="dc-foot">
+                <span class="muted small">@if (r.lastActive) { Last Active : {{ r.lastActive | date: 'd MMM y, hh:mm a' }} } @else { Never logged in }</span>
+                <button class="btn btn-sm" [class.btn-primary]="!r.loggedIn" [class.btn-outline-primary]="r.loggedIn" (click)="invite(r)">{{ r.loggedIn ? 'Re-Invite' : 'Invite' }}</button>
+              </div>
             </div>
           } @empty { <app-empty icon="mail" title="Nobody to show" text="Try another filter." /> }
         </div>
-      </div>
+      </section>
     </div>
   `,
 })
@@ -71,6 +92,8 @@ export class Invites {
     }
   });
   protected readonly loggedIn = computed(() => this.rows().filter((r) => r.loggedIn).length);
+  protected readonly filters = ['All', 'Logged In', 'Not Logged In'];
+  protected readonly filterCounts = computed<Record<string, number>>(() => ({ 'All': this.rows().length, 'Logged In': this.loggedIn(), 'Not Logged In': this.rows().length - this.loggedIn() }));
   protected readonly shown = computed(() => this.rows().filter((r) =>
     (this.filter() === 'All' || (this.filter() === 'Logged In') === r.loggedIn) && r.name.toLowerCase().includes(this.q().toLowerCase())));
 
@@ -106,27 +129,25 @@ export class Invites {
     .t1 .band { background: #101418; } .t1 .pic span { background: #eceeed; color: #101418; }
     .t2 .band { background: #e5a00d; color: #241800; } .t2 .pic span { background: #fdf4df; color: #8a5a00; }
     .print-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .tpls { grid-template-columns: 1fr; gap: 12px; padding: 4px; }
+    .tpls .idc:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .rail-panel .seg { margin: 0 4px 10px; }
+    .rail-panel .section-title { padding: 6px 8px 8px; font-size: 14px; }
+    .school .kv { padding: 0 8px 8px; font-size: 13px; } .school dd { word-break: break-word; }
+    .school .muted.small { display: block; padding: 0 8px 6px; }
+    .stage { background: var(--surface-3); border: 1px solid var(--border-2); border-radius: var(--radius-xl); padding: 24px; min-height: 320px; }
   `,
   template: `
-    <div class="page">
-      <div class="card">
-        <div class="row between wrap"><h3 class="section-title"><app-icon name="building" />School Profile</h3>
-          <span class="muted small">Edit details under Profiles → School Profile</span></div>
-        <div class="row wrap" style="margin-top:12px;gap:24px">
-          <span><span class="muted">Name:</span> <b>{{ school().name }}</b></span>
-          <span><span class="muted">Phone:</span> <b>+91 {{ school().phone }}</b></span>
-          <span><span class="muted">Address:</span> <b>{{ school().address }}, {{ school().locality }}, {{ school().city }}</b></span>
-        </div>
-      </div>
-      <div class="card">
-        <div class="row between wrap" style="margin-bottom:18px">
+    <div class="ws">
+      <aside class="ws-rail">
+        <div class="rail-panel">
           <h3 class="section-title"><app-icon name="idcard" />ID Card Template</h3>
           <div class="seg">@for (t of ['Templates', 'Customize']; track t) { <button [class.active]="tab() === t" (click)="tab.set(t)">{{ t }}</button> }</div>
-        </div>
-        @if (tab() === 'Templates') {
-          <div class="tpls">
-            @for (t of [0, 1, 2]; track t) {
-              <div class="idc" [class]="'t' + t" [class.sel]="tpl() === t" (click)="tpl.set(t)">
+          @if (tab() === 'Templates') {
+            <div class="tpls">
+              @for (t of [0, 1, 2]; track t) {
+                <div class="idc" [class]="'t' + t" [class.sel]="tpl() === t" role="button" tabindex="0" [attr.aria-pressed]="tpl() === t"
+                  (click)="tpl.set(t)" (keydown.enter)="tpl.set(t)" (keydown.space)="$event.preventDefault(); tpl.set(t)">
                 @if (tpl() === t) { <span class="check"><app-icon name="check" /></span> }
                 <div class="band"><span class="sl"><app-icon name="building" /></span><div><b>School Name</b><small>{{ kind() === 'child' ? 'Address' : 'Locality, City' }}</small></div></div>
                 <div class="pic"><span><app-icon name="user" /></span></div>
@@ -137,24 +158,35 @@ export class Invites {
             }
           </div>
         } @else {
-          <div class="form-grid" style="max-width:640px">
+          <div class="rail-fields">
             <div class="field"><label>Header text</label><input class="input" [(ngModel)]="header" /></div>
             <div class="field"><label>Valid till</label><input class="input" type="date" [(ngModel)]="validTill" /></div>
             <label class="check"><input type="checkbox" [(ngModel)]="showBlood" />Show blood group</label>
             <label class="check"><input type="checkbox" [(ngModel)]="showDob" />Show date of birth</label>
           </div>
         }
-      </div>
-      <div class="card">
-        <div class="row between wrap" style="margin-bottom:16px">
-          <h3 class="section-title"><app-icon name="users" />Generate cards</h3>
-          <div class="row">
+        </div>
+        <div class="rail-panel school">
+          <h3 class="section-title"><app-icon name="building" />School Profile</h3>
+          <dl class="kv">
+            <dt>Name:</dt><dd>{{ school().name }}</dd>
+            <dt>Phone:</dt><dd>+91 {{ school().phone }}</dd>
+            <dt>Address:</dt><dd>{{ school().address }}, {{ school().locality }}, {{ school().city }}</dd>
+          </dl>
+          <span class="muted small">Edit details under Profiles → School Profile</span>
+        </div>
+      </aside>
+      <section class="ws-canvas">
+        <div class="canvas-head">
+          <div class="ch-title"><h2>Generate cards</h2></div>
+          <div class="toolbar-float">
             @if (kind() === 'child') {
-              <select class="select" style="width:200px" [ngModel]="program()" (ngModelChange)="program.set($event)">@for (p of data.programs(); track p.id) { <option [value]="p.id">{{ p.name }}</option> }</select>
+              <select class="select" style="width:200px" aria-label="Program" [ngModel]="program()" (ngModelChange)="program.set($event)">@for (p of data.programs(); track p.id) { <option [value]="p.id">{{ p.name }}</option> }</select>
             }
             <button class="btn btn-primary" (click)="print()"><app-icon name="download" />Print / Save PDF</button>
           </div>
         </div>
+        <div class="stage">
         <div class="print-grid print-area">
           @for (p of people(); track p.id) {
             <div class="idc" [class]="'t' + tpl()">
@@ -171,7 +203,8 @@ export class Invites {
             </div>
           }
         </div>
-      </div>
+        </div>
+      </section>
     </div>
   `,
 })

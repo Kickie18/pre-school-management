@@ -1,43 +1,9 @@
-<div class="layout" [class.collapsed]="collapsed()" [class.nav-open]="mobileNav()">
-  @if (mobileNav()) { <div class="nav-scrim" (click)="mobileNav.set(false)"></div> }
-  <aside class="sidebar" (click)="onSidebarClick($event)">
-    <div class="brand">
-      <a routerLink="/home" class="brand-link" aria-label="Kriyo home">
-        <span class="brand-logo"><app-logo [size]="30" /></span>
-        @if (!collapsed()) {
-          <span class="brand-text"><b>Kriyo</b><small>School Management</small></span>
-        }
-      </a>
-      <button class="icon-btn collapse-btn" (click)="collapsed.set(!collapsed())" [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'">
-        <app-icon [name]="collapsed() ? 'chevronRight' : 'chevronLeft'" />
-      </button>
-    </div>
-    <nav class="nav">
-      @for (g of nav; track g.label) {
-        <div class="group" [class.open]="isOpen(g)">
-          <button class="nav-item" [class.active]="activeGroup() === g.label" (click)="clickGroup(g)" [title]="g.label">
-            <span class="nav-main"><app-icon [name]="g.icon" /> @if (!collapsed()) { <span>{{ g.label }}</span> }</span>
-            @if (g.children && !collapsed()) { <app-icon class="chev" name="chevronDown" /> }
-          </button>
-          @if (g.children && isOpen(g) && !collapsed()) {
-            <div class="sub">
-              @for (c of g.children; track c.path) {
-                <a class="sub-item" [routerLink]="c.path" routerLinkActive="active">
-                  <span>{{ c.label }}</span><app-icon name="chevronRight" />
-                </a>
-              }
-            </div>
-          }
-        </div>
-      }
-    </nav>
-  </aside>
-
-  <div class="main">
-    <header class="topbar">
-      <button class="icon-btn hamburger" (click)="mobileNav.set(true)" aria-label="Open menu"><app-icon name="menu" /></button>
+<div class="app">
+  <!-- Workspace header: breadcrumbs left, command field center-right, account at the edge -->
+  <header class="wsbar">
+    <nav class="crumbs" aria-label="Breadcrumb">
       <div class="school-wrap">
-        <button class="school-btn" (click)="toggleMenu('school')">
+        <button class="school-btn" (click)="toggleMenu('school')" [attr.aria-expanded]="menu() === 'school'">
           <span class="school-logo">{{ data.school().name[0] }}</span>
           <p>{{ data.school().name }}</p>
           <app-icon name="chevronDown" />
@@ -50,51 +16,127 @@
           </div>
         }
       </div>
+      <span class="sep" aria-hidden="true">/</span>
+      @if (activeItem(); as g) {
+        <button class="crumb" (click)="toggleLauncher()" [title]="'Switch module'"><app-icon [name]="g.icon" />{{ g.label }}</button>
+        @if (currentPage(); as p) { <span class="sep" aria-hidden="true">/</span><span class="crumb current" aria-current="page">{{ p }}</span> }
+      } @else {
+        <span class="crumb current" aria-current="page"><app-icon name="grid" />Home</span>
+      }
+    </nav>
 
-      <div class="actions">
-        <button class="ask-btn" (click)="askOpen.set(true)"><span class="shine"></span><app-icon name="chat" /> <span class="lbl">Ask Kriyo</span> <span class="beta">BETA</span></button>
-        <button class="btn btn-primary btn-sm tut-btn" (click)="tutorialsOpen.set(true)"><app-icon name="play" /> <span class="lbl">Tutorials</span></button>
-        <button class="icon-btn opt" title="AI Dashboard" (click)="askOpen.set(true)"><app-icon name="bot" /></button>
-        <button class="icon-btn opt" title="What's new" (click)="toast.info('You are on the latest version of Kriyo ✨')"><app-icon name="sparkles" /><span class="dot purple"></span></button>
-        <button class="icon-btn theme-btn" (click)="toggleTheme()" [attr.aria-label]="theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" [title]="theme() === 'dark' ? 'Light theme' : 'Dark theme'"><app-icon [name]="theme() === 'dark' ? 'sun' : 'moon'" /></button>
-        <div class="rel">
-          <button class="icon-btn" title="Notifications" (click)="toggleMenu('notif')"><app-icon name="bell" />@if (unread()) { <span class="dot red"></span> }</button>
-          @if (menu() === 'notif') {
-            <div class="dropdown" style="right:0;width:340px">
-              <div class="dd-title">Notifications</div>
-              @for (n of notifications(); track n.id) {
-                <div class="notif"><span class="avatar avatar-sm">{{ n.by[0] }}</span>
-                  <div><b>{{ n.type }}</b> · {{ n.title }}<div class="muted small">{{ n.by }} · {{ n.at | date: 'd MMM, h:mm a' }}</div></div></div>
-              }
-              <a class="dd-item center" routerLink="/school-activity-log" (click)="menu.set(null)">View all activity</a>
-            </div>
-          }
-        </div>
-        <a class="icon-btn opt" title="Settings" routerLink="/school-profile"><app-icon name="settings" /></a>
-        <span class="vsep opt"></span>
-        <div class="rel">
-          <button class="user-avatar" (click)="toggleMenu('user')">{{ auth.user()?.name?.[0] ?? 'U' }}</button>
-          @if (menu() === 'user') {
-            <div class="dropdown" style="right:0;width:240px">
-              <div class="dd-user"><b>{{ auth.user()?.name }}</b><span class="muted small">+91 {{ auth.user()?.mobile }}</span></div>
-              <a class="dd-item" routerLink="/staff-profiles" (click)="menu.set(null)"><app-icon name="user" />My profile</a>
-              <button class="dd-item" (click)="data.resetDemo()"><app-icon name="refresh" />Reset demo data</button>
-              <button class="dd-item danger" (click)="logout()"><app-icon name="logout" />Logout</button>
-            </div>
-          }
-        </div>
-      </div>
-    </header>
-    @if (menu()) { <div class="click-catcher" (click)="menu.set(null)"></div> }
+    <button class="cmd-field" (click)="openPalette()" aria-label="Search or jump to (Ctrl K)">
+      <app-icon name="search" /><span class="ph">Search or jump to…</span><kbd>Ctrl K</kbd>
+    </button>
 
-    <main class="content"><router-outlet /></main>
-  </div>
+    <div class="rel">
+      <button class="user-avatar" (click)="toggleMenu('user')" aria-label="Account menu">{{ auth.user()?.name?.[0] ?? 'U' }}</button>
+      @if (menu() === 'user') {
+        <div class="dropdown" style="right:0;width:240px">
+          <div class="dd-user"><b>{{ auth.user()?.name }}</b><span class="muted small">+91 {{ auth.user()?.mobile }}</span></div>
+          <a class="dd-item" routerLink="/staff-profiles" (click)="menu.set(null)"><app-icon name="user" />My profile</a>
+          <button class="dd-item" (click)="data.resetDemo()"><app-icon name="refresh" />Reset demo data</button>
+          <button class="dd-item danger" (click)="logout()"><app-icon name="logout" />Logout</button>
+        </div>
+      }
+    </div>
+  </header>
+
+  <!-- Contextual tabs: sibling pages of the current module -->
+  @if (activeItem()?.children; as kids) {
+    <nav class="ctx-tabs" [attr.aria-label]="activeGroup() + ' pages'">
+      @for (c of kids; track c.path) {
+        <a class="ctx-tab" [routerLink]="c.path" routerLinkActive="active">{{ c.label }}</a>
+      }
+    </nav>
+  }
+
+  @if (menu()) { <div class="click-catcher" (click)="menu.set(null)"></div> }
+
+  <main class="content"><router-outlet /></main>
 </div>
 
-<button class="support-fab" (click)="supportOpen.set(!supportOpen())" aria-label="Open chat"><app-icon name="message" /></button>
+<!-- Floating dock -->
+<nav class="dock" aria-label="Workspace">
+  <a class="dock-btn brand" routerLink="/home" aria-label="Kriyo home" title="Home" (click)="closeOverlays()"><app-logo [size]="24" /></a>
+  <button class="dock-btn" [class.on]="launcherOpen()" (click)="toggleLauncher()" title="All modules" aria-label="All modules"><app-icon name="grid" /><span class="lbl">Modules</span></button>
+  <button class="dock-btn only-sm" (click)="openPalette()" title="Search" aria-label="Search"><app-icon name="search" /></button>
+  <span class="dock-sep"></span>
+  <button class="dock-btn ask" (click)="askOpen.set(true)" title="Ask Kriyo"><app-icon name="chat" /><span class="lbl">Ask Kriyo</span> <span class="beta">BETA</span></button>
+  <button class="dock-btn" (click)="tutorialsOpen.set(true)" title="Tutorials" aria-label="Tutorials"><app-icon name="play" /><span class="lbl">Tutorials</span></button>
+  <span class="dock-sep"></span>
+  <button class="dock-btn opt" title="AI Dashboard" aria-label="AI Dashboard" (click)="askOpen.set(true)"><app-icon name="bot" /></button>
+  <button class="dock-btn opt" title="What's new" aria-label="What's new" (click)="toast.info('You are on the latest version of Kriyo ✨')"><app-icon name="sparkles" /><span class="dot purple"></span></button>
+  <div class="rel">
+    <button class="dock-btn" title="Notifications" aria-label="Notifications" (click)="toggleMenu('notif')"><app-icon name="bell" />@if (unread()) { <span class="dot red"></span> }</button>
+    @if (menu() === 'notif') {
+      <div class="dropdown up" style="width:340px">
+        <div class="dd-title">Notifications</div>
+        @for (n of notifications(); track n.id) {
+          <div class="notif"><span class="avatar avatar-sm">{{ n.by[0] }}</span>
+            <div><b>{{ n.type }}</b> · {{ n.title }}<div class="muted small">{{ n.by }} · {{ n.at | date: 'd MMM, h:mm a' }}</div></div></div>
+        }
+        <a class="dd-item center" routerLink="/school-activity-log" (click)="menu.set(null)">View all activity</a>
+      </div>
+    }
+  </div>
+  <button class="dock-btn" (click)="toggleTheme()" [attr.aria-label]="theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" [title]="theme() === 'dark' ? 'Light theme' : 'Dark theme'"><app-icon [name]="theme() === 'dark' ? 'sun' : 'moon'" /></button>
+  <a class="dock-btn opt" title="Settings" aria-label="Settings" routerLink="/school-profile" (click)="closeOverlays()"><app-icon name="settings" /></a>
+  <span class="dock-sep opt"></span>
+  <button class="dock-btn support" [class.on]="supportOpen()" (click)="supportOpen.set(!supportOpen())" aria-label="Open chat"><app-icon name="message" /></button>
+</nav>
+
+<!-- App launcher: every module at a glance -->
+@if (launcherOpen()) {
+  <div class="launcher-scrim" (click)="launcherOpen.set(false)"></div>
+  <section class="launcher" aria-label="All modules">
+    <div class="launcher-head">
+      <b>Modules</b>
+      <button class="cmd-mini" (click)="openPalette()"><app-icon name="search" />Search<kbd>Ctrl K</kbd></button>
+    </div>
+    <div class="launcher-grid">
+      @for (g of nav; track g.label) {
+        <div class="mod" [class.current]="activeGroup() === g.label">
+          @if (g.path) {
+            <a class="mod-head" [routerLink]="g.path" (click)="launcherOpen.set(false)"><span class="mod-ico"><app-icon [name]="g.icon" /></span>{{ g.label }}</a>
+          } @else {
+            <div class="mod-head"><span class="mod-ico"><app-icon [name]="g.icon" /></span>{{ g.label }}</div>
+            <div class="mod-links">
+              @for (c of g.children; track c.path) {
+                <a [routerLink]="c.path" routerLinkActive="active" (click)="launcherOpen.set(false)">{{ c.label }}</a>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+}
+
+<!-- Command palette -->
+@if (paletteOpen()) {
+  <div class="palette-scrim" (click)="paletteOpen.set(false)"></div>
+  <div class="palette" role="dialog" aria-label="Command palette">
+    <div class="palette-input">
+      <app-icon name="search" />
+      <input #paletteInput placeholder="Search pages and actions…" aria-label="Search pages and actions"
+        [ngModel]="paletteQuery()" (ngModelChange)="paletteQuery.set($event); paletteIndex.set(0)" (keydown)="paletteKey($event)" />
+      <kbd>Esc</kbd>
+    </div>
+    <div class="palette-list" role="listbox">
+      @for (c of paletteResults(); track c.id; let i = $index) {
+        <button class="palette-item" role="option" [class.on]="i === paletteIndex()" [attr.aria-selected]="i === paletteIndex()"
+          (mouseenter)="paletteIndex.set(i)" (click)="runCommand(i)">
+          <span class="pi-ico"><app-icon [name]="c.icon" /></span><span class="pi-label">{{ c.label }}</span><span class="pi-group">{{ c.group }}</span>
+        </button>
+      } @empty { <p class="muted palette-empty">No matches.</p> }
+    </div>
+  </div>
+}
+
 @if (supportOpen()) {
   <div class="support-card">
-    <div class="support-head"><b>Kriyo Support</b><button class="icon-btn" (click)="supportOpen.set(false)"><app-icon name="close" /></button></div>
+    <div class="support-head"><b>Kriyo Support</b><button class="icon-btn" (click)="supportOpen.set(false)" aria-label="Close"><app-icon name="close" /></button></div>
     <p>👋 Hi there! Need help? Our team typically replies within a few minutes.</p>
     <a class="btn btn-primary" href="mailto:support@example.com">Email support</a>
   </div>
@@ -104,13 +146,13 @@
   <div class="drawer-backdrop" (click)="askOpen.set(false)"></div>
   <aside class="drawer">
     <div class="drawer-head"><span class="row"><app-icon name="sparkles" /><b>Ask Kriyo</b><span class="beta">BETA</span></span>
-      <button class="icon-btn" (click)="askOpen.set(false)"><app-icon name="close" /></button></div>
+      <button class="icon-btn" (click)="askOpen.set(false)" aria-label="Close"><app-icon name="close" /></button></div>
     <div class="drawer-body">
       @for (m of chat(); track $index) { <div class="bubble" [class.me]="m.from === 'me'">{{ m.text }}</div> }
     </div>
     <form class="drawer-foot" (submit)="$event.preventDefault(); sendChat()">
       <input class="input" name="q" placeholder="Ask anything about your school…" [(ngModel)]="chatInput" />
-      <button class="btn btn-primary" type="submit"><app-icon name="send" /></button>
+      <button class="btn btn-primary" type="submit" aria-label="Send"><app-icon name="send" /></button>
     </form>
   </aside>
 }

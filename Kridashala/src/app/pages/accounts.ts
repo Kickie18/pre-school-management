@@ -22,68 +22,82 @@ const BADGE: Record<string, string> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon, FormsModule, DatePipe, Modal],
   styles: `
-    .top { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 200px; gap: 14px; }
-    .fc { --tone: var(--primary); --tone-bg: var(--primary-50); position: relative; background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border-2); overflow: hidden; transition: box-shadow var(--dur) var(--ease-out); }
-    .fc:hover { box-shadow: var(--shadow); }
-    .fc::before { content: ''; position: absolute; left: 18px; top: 0; width: 28px; height: 3px; border-radius: 0 0 3px 3px; background: var(--tone); }
-    .fc .h { padding: 16px 18px; }
-    .fc .lbl { font-weight: 600; letter-spacing: .06em; font-size: 11px; color: var(--muted); }
-    .fc .val { font-family: var(--font-mono); font-size: 26px; font-weight: 560; letter-spacing: -.03em; margin-top: 10px; font-variant-numeric: tabular-nums; }
-    .fc .ico { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: var(--radius-sm); display: grid; place-items: center; background: var(--tone-bg); color: var(--tone); }
-    .fc .ico app-icon { width: 18px; height: 18px; }
-    .fc .f { padding: 10px 18px; border-top: 1px solid var(--border-2); background: var(--surface-2); color: var(--text-2); font-size: 12.5px; font-weight: 500; display: flex; flex-direction: column; gap: 6px; }
-    .fc .f span { display: flex; align-items: center; gap: 8px; } .fc .f app-icon { width: 14px; height: 14px; color: var(--muted-2); }
+    .sumrow { --tone: var(--primary); --tone-bg: var(--primary-50); display: grid; grid-template-columns: 28px 1fr; gap: 2px 10px; padding: 10px 8px; border-radius: var(--radius-sm); }
+    .sumrow + .sumrow { border-top: 1px solid var(--border-2); border-radius: 0; }
+    .sumrow .ico { grid-row: span 3; width: 28px; height: 28px; border-radius: var(--radius-sm); display: grid; place-items: center; background: var(--tone-bg); color: var(--tone); }
+    .sumrow .ico app-icon { width: 15px; height: 15px; }
+    .sumrow .lbl { font-weight: 600; letter-spacing: .06em; font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+    .sumrow .val { font-family: var(--font-mono); font-size: 13px; font-weight: 560; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+    .sumrow .f { grid-column: 2; display: flex; flex-direction: column; gap: 2px; color: var(--text-2); font-size: 12px; }
+    .sumrow .f span { display: flex; align-items: center; gap: 6px; } .sumrow .f app-icon { width: 12px; height: 12px; color: var(--muted); }
     .t { --tone: var(--primary); --tone-bg: var(--primary-50); }
     .p { --tone: var(--green); --tone-bg: var(--green-50); }
     .d { --tone: var(--amber); --tone-bg: var(--amber-50); }
     .o { --tone: var(--red); --tone-bg: var(--red-50); }
-    .side { display: flex; flex-direction: column; gap: 10px; }
-    .side .lbl { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .06em; }
-    .export { flex: 1; min-height: 40px; border-radius: var(--radius); border: 1px solid var(--green-100); background: var(--green-50); color: var(--green); font-weight: 580; font-size: 14px; transition: border-color var(--dur-fast); display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .export { min-height: 38px; border-radius: var(--radius); border: 1px solid var(--green-100); background: var(--green-50); color: var(--green); font-weight: 580; font-size: 14px; transition: border-color var(--dur-fast); display: flex; align-items: center; justify-content: center; gap: 8px; }
     .export:hover { border-color: var(--green); }
-    tr.prog td { cursor: pointer; } tr.prog:hover td { background: var(--primary-50); }
+    .note { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+    .mi-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .mi-total { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .breakdown { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+    .bd { padding: 8px 10px; border: 1px solid var(--border-2); border-radius: var(--radius-sm); background: var(--surface-2); display: flex; flex-direction: column; gap: 2px; }
+    .bd span { font-size: 12px; color: var(--muted); } .bd b { font-family: var(--font-mono); font-size: 13.5px; font-weight: 560; font-variant-numeric: tabular-nums; }
+    .bd.tot { background: var(--primary-50); border-color: var(--primary-100); }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
-    @media (max-width: 1100px) { .top { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) { .top { grid-template-columns: 1fr; } }
   `,
   template: `
-    <div class="page">
-      <div class="top">
-        <div class="fc t"><div class="h"><div class="lbl">TOTAL</div><div class="val">{{ fmt(sum().total) }}</div><span class="ico"><app-icon name="file" /></span></div>
-          <div class="f"><span><app-icon name="file" />{{ sum().count }} invoices generated</span><span><app-icon name="grad" />{{ sum().kids }} children billed</span></div></div>
-        <div class="fc p"><div class="h"><div class="lbl">PAID</div><div class="val">{{ fmt(sum().paid) }}</div><span class="ico"><app-icon name="checkCircle" /></span></div>
-          <div class="f"><span><app-icon name="file" />{{ sum().nPaid }}/{{ sum().count }} invoices</span><span><app-icon name="grad" />{{ sum().kPaid }}/{{ sum().kids }} children</span></div></div>
-        <div class="fc d"><div class="h"><div class="lbl">DUE</div><div class="val">{{ fmt(sum().due) }}</div><span class="ico"><app-icon name="clock" /></span></div>
-          <div class="f"><span><app-icon name="file" />{{ sum().nDue }}/{{ sum().count }} invoices</span><span><app-icon name="grad" />{{ sum().kDue }}/{{ sum().kids }} children</span></div></div>
-        <div class="fc o"><div class="h"><div class="lbl">OVERDUE</div><div class="val">{{ fmt(sum().overdue) }}</div><span class="ico"><app-icon name="info" /></span></div>
-          <div class="f"><span><app-icon name="file" />{{ sum().nOver }}/{{ sum().count }} invoices</span><span><app-icon name="grad" />{{ sum().kOver }}/{{ sum().kids }} children</span></div></div>
-        <div class="side">
-          <span class="lbl">ACADEMIC YEAR</span>
-          <select class="select" [ngModel]="year()" (ngModelChange)="year.set($event)"><option>2026-27</option><option>2025-26</option></select>
-          <button class="export" (click)="export()"><app-icon name="excel" />Export to Excel</button>
+    <div class="ws">
+      <aside class="ws-rail">
+        <div class="rail-panel">
+          <div class="sumrow t"><span class="ico"><app-icon name="file" /></span>
+            <div class="lbl">TOTAL <span class="val">{{ fmt(sum().total) }}</span></div>
+            <div class="f"><span><app-icon name="file" />{{ sum().count }} invoices generated</span><span><app-icon name="grad" />{{ sum().kids }} children billed</span></div></div>
+          <div class="sumrow p"><span class="ico"><app-icon name="checkCircle" /></span>
+            <div class="lbl">PAID <span class="val">{{ fmt(sum().paid) }}</span></div>
+            <div class="f"><span><app-icon name="file" />{{ sum().nPaid }}/{{ sum().count }} invoices</span><span><app-icon name="grad" />{{ sum().kPaid }}/{{ sum().kids }} children</span></div></div>
+          <div class="sumrow d"><span class="ico"><app-icon name="clock" /></span>
+            <div class="lbl">DUE <span class="val">{{ fmt(sum().due) }}</span></div>
+            <div class="f"><span><app-icon name="file" />{{ sum().nDue }}/{{ sum().count }} invoices</span><span><app-icon name="grad" />{{ sum().kDue }}/{{ sum().kids }} children</span></div></div>
+          <div class="sumrow o"><span class="ico"><app-icon name="info" /></span>
+            <div class="lbl">OVERDUE <span class="val">{{ fmt(sum().overdue) }}</span></div>
+            <div class="f"><span><app-icon name="file" />{{ sum().nOver }}/{{ sum().count }} invoices</span><span><app-icon name="grad" />{{ sum().kOver }}/{{ sum().kids }} children</span></div></div>
         </div>
-      </div>
-
-      <div class="row between wrap">
-        <div>
-          <p class="row muted"><app-icon name="info" style="width:16px;height:16px" />All amounts are in <b style="color:var(--text-2)">INR</b></p>
-          <label class="check" style="margin-top:8px"><input type="checkbox" [ngModel]="includeInactive()" (ngModelChange)="includeInactive.set($event)" />Include deactivated/deleted programs in total</label>
+        <div class="rail-panel">
+          <div class="rail-fields">
+            <label class="rail-title" for="fi-year" style="padding:0">ACADEMIC YEAR</label>
+            <select id="fi-year" class="select" [ngModel]="year()" (ngModelChange)="year.set($event)"><option>2026-27</option><option>2025-26</option></select>
+            <button class="export" (click)="export()"><app-icon name="excel" />Export to Excel</button>
+            <p class="note muted"><app-icon name="info" style="width:16px;height:16px" />All amounts are in <b style="color:var(--text-2)">INR</b></p>
+            <label class="check small"><input type="checkbox" [ngModel]="includeInactive()" (ngModelChange)="includeInactive.set($event)" />Include deactivated/deleted programs in total</label>
+          </div>
         </div>
-        <button class="btn btn-primary" (click)="openNew()"><app-icon name="plus" />Create Invoice</button>
-      </div>
+      </aside>
 
-      <div class="table-wrap">
-        <table class="table">
-          <thead><tr><th>Program</th>@for (c of cols; track c.key) { <th class="num">{{ c.label }}</th> }<th class="num">Total</th></tr></thead>
-          <tbody>
+      <section class="ws-canvas">
+        <div class="canvas-head">
+          <div class="ch-title"><h2>Program</h2></div>
+          <div class="toolbar-float"><button class="btn btn-primary" (click)="openNew()"><app-icon name="plus" />Create Invoice</button></div>
+        </div>
+        <div class="split">
+          <div class="master">
             @for (r of rows(); track r.id) {
-              <tr class="prog" (click)="open.set(open() === r.id ? null : r.id)">
-                <td><b>{{ r.name }}</b><div class="muted small">{{ r.withInv }} / {{ r.kids }} students with invoices</div></td>
-                @for (c of cols; track c.key) { <td class="num">{{ r.by[c.key] ? fmt(r.by[c.key]) : '—' }}</td> }
-                <td class="num"><b>{{ r.total ? fmt(r.total) : '—' }}</b></td>
-              </tr>
-              @if (open() === r.id) {
-                <tr><td [attr.colspan]="cols.length + 2" style="background:var(--surface-2);padding:0">
+              <button class="master-item" [class.active]="sel()?.id === r.id" [attr.aria-pressed]="sel()?.id === r.id" (click)="open.set(r.id)">
+                <span class="mi-top"><b>{{ r.name }}</b><span class="mi-total">{{ r.total ? fmt(r.total) : '—' }}</span></span>
+                <span class="muted small">{{ r.withInv }} / {{ r.kids }} students with invoices</span>
+              </button>
+            }
+          </div>
+          @if (sel(); as r) {
+            <div class="detail-pane">
+              <div class="pane-head">
+                <div><h3>{{ r.name }}</h3><div class="muted small">{{ r.withInv }} / {{ r.kids }} students with invoices</div></div>
+              </div>
+              <div class="pane-body">
+                <div class="breakdown">
+                  @for (c of cols; track c.key) { <div class="bd"><span>{{ c.label }}</span><b>{{ r.by[c.key] ? fmt(r.by[c.key]) : '—' }}</b></div> }
+                  <div class="bd tot"><span>Total</span><b>{{ r.total ? fmt(r.total) : '—' }}</b></div>
+                </div>
+                <div class="table-wrap">
                   <table class="table">
                     <thead><tr><th>Invoice</th><th>Child</th><th>Title</th><th>Due date</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead>
                     <tbody>
@@ -94,12 +108,12 @@ const BADGE: Record<string, string> = {
                       } @empty { <tr><td colspan="7" class="muted">No invoices for this program.</td></tr> }
                     </tbody>
                   </table>
-                </td></tr>
-              }
-            }
-          </tbody>
-        </table>
-      </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
     </div>
     @if (formOpen()) {
       <app-modal title="Create Invoice" (closed)="formOpen.set(false)">
@@ -152,6 +166,7 @@ export class FeeInvoices {
     for (const i of inv) by[i.status] = (by[i.status] ?? 0) + i.amount;
     return { id: p.id, name: p.name, kids: this.data.childrenIn(p.id).length, withInv: new Set(inv.map((i) => i.childId)).size, by, total: inv.reduce((a, i) => a + i.amount, 0) };
   }));
+  protected readonly sel = computed(() => this.rows().find((r) => r.id === this.open()) ?? this.rows()[0] ?? null);
 
   fmt = inr;
   statusLabel(s: string) { return INV_COLS.find((c) => c.key === s)?.label ?? s; }
@@ -183,39 +198,91 @@ export class FeeInvoices {
   selector: 'app-expenses',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon, FormsModule, DatePipe, Modal, Empty],
-  styles: `.num { text-align: right; } .filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; } .filters .field { min-width: 150px; }
-    .group-h td { background: var(--surface-3); font-weight: 620; color: var(--text); }`,
+  styles: `.num { text-align: right; }
+    .grp { display: flex; flex-direction: column; gap: 10px; }
+    .grp-h { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 620; color: var(--text); padding: 6px 2px; border-bottom: 1px solid var(--border-2); }
+    .data-card { cursor: pointer; } .data-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .amt { font-family: var(--font-mono); font-size: 13.5px; font-weight: 560; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rail-item .badge { margin-left: auto; }`,
   template: `
-    <div class="page">
-      <div class="page-head"><h1 class="page-title">Expenses</h1>
-        <div class="row"><button class="btn btn-outline" (click)="export()"><app-icon name="download" />Actions</button>
-          <button class="btn btn-primary" (click)="openNew()"><app-icon name="plus" />Add Expense</button></div></div>
-      <div class="card">
-        <div class="filters">
-          <div class="field"><label>Group By</label><select class="select" [ngModel]="groupBy()" (ngModelChange)="groupBy.set($event)"><option>Default</option><option>Category</option><option>Payee</option><option>Method</option></select></div>
-          <div class="field"><label>Date Range</label><select class="select" [ngModel]="range()" (ngModelChange)="range.set($event)"><option>All</option><option>Last 7 days</option><option>Last 30 days</option></select></div>
-          <div class="field"><label>Academic Year</label><select class="select"><option>2026-27</option></select></div>
-          <div class="seg">@for (s of statuses; track s) { <button [class.active]="status() === s" (click)="status.set(s)">{{ s }}</button> }</div>
+    <div class="ws" [class.with-inspector]="!!selected()">
+      <aside class="ws-rail">
+        <div class="rail-panel">
+          <div class="rail-fields">
+            <div class="field"><label>Group By</label><select class="select" [ngModel]="groupBy()" (ngModelChange)="groupBy.set($event)"><option>Default</option><option>Category</option><option>Payee</option><option>Method</option></select></div>
+            <div class="field"><label>Date Range</label><select class="select" [ngModel]="range()" (ngModelChange)="range.set($event)"><option>All</option><option>Last 7 days</option><option>Last 30 days</option></select></div>
+            <div class="field"><label>Academic Year</label><select class="select"><option>2026-27</option></select></div>
+          </div>
         </div>
-      </div>
-      <div class="table-wrap">
-        <table class="table">
-          <thead><tr><th>Date</th><th>Expense</th><th class="num">Amount</th><th>Payee</th><th>Category</th><th>Account</th><th>Method</th><th>Status</th><th></th></tr></thead>
-          <tbody>
-            @for (g of grouped(); track g.key) {
-              @if (g.key) { <tr class="group-h"><td colspan="9">{{ g.key }} · INR {{ fmt(g.total) }}</td></tr> }
-              @for (e of g.items; track e.id) {
-                <tr><td>{{ e.date | date: 'd MMM y' }}</td><td><b>{{ e.name }}</b></td><td class="num">INR {{ fmt(e.amount) }}</td><td>{{ e.payee }}</td><td>{{ e.category }}</td>
-                  <td>{{ e.account }}</td><td>{{ e.method }}</td><td><span class="badge" [class]="badge[e.status]">{{ e.status }}</span></td>
-                  <td><div class="row" style="gap:2px">
-                    @if (e.status !== 'paid') { <button class="icon-btn" title="Mark paid" (click)="patch(e.id, 'paid')"><app-icon name="checkCircle" /></button> }
-                    <button class="icon-btn" title="Delete" (click)="remove(e.id)"><app-icon name="trash" /></button></div></td></tr>
-              }
+        <div class="rail-panel">
+          <div class="rail-list" role="group" aria-label="Status">
+            @for (s of statuses; track s) {
+              <button class="rail-item" [class.active]="status() === s" [attr.aria-pressed]="status() === s" (click)="status.set(s)">{{ s }}<span class="count">{{ statusCounts()[s] }}</span></button>
             }
-          </tbody>
-        </table>
+          </div>
+        </div>
+        @if (groupBy() !== 'Default') {
+          <div class="rail-panel">
+            <div class="rail-title">{{ groupBy() }}</div>
+            <div class="rail-list">
+              @for (g of grouped(); track g.key) { <div class="rail-item">{{ g.key }}<span class="count">INR {{ fmt(g.total) }}</span></div> }
+            </div>
+          </div>
+        }
+      </aside>
+
+      <section class="ws-canvas">
+        <div class="canvas-head">
+          <div class="ch-title"><h2>Expenses</h2></div>
+          <div class="toolbar-float"><button class="btn btn-outline" (click)="export()"><app-icon name="download" />Actions</button>
+            <button class="btn btn-primary" (click)="openNew()"><app-icon name="plus" />Add Expense</button></div>
+        </div>
+        @for (g of grouped(); track g.key) {
+          @if (g.items.length) {
+            <div class="grp">
+              @if (g.key) { <div class="grp-h">{{ g.key }} · INR {{ fmt(g.total) }}</div> }
+              <div class="card-grid" style="--card-min: 250px">
+                @for (e of g.items; track e.id) {
+                  <div class="data-card" role="button" tabindex="0" [class.sel]="selectedId() === e.id" [attr.aria-pressed]="selectedId() === e.id"
+                    (click)="select(e.id)" (keydown.enter)="select(e.id)" (keydown.space)="$event.preventDefault(); select(e.id)">
+                    <div class="dc-head"><span class="dc-title">{{ e.name }}</span><span class="amt">INR {{ fmt(e.amount) }}</span></div>
+                    <div class="dc-meta"><span>{{ e.date | date: 'd MMM y' }}</span><span>{{ e.payee }}</span><span>{{ e.category }}</span><span>{{ e.account }}</span><span>{{ e.method }}</span></div>
+                    <div class="dc-foot"><span class="badge" [class]="badge[e.status]">{{ e.status }}</span>
+                      <div class="row" style="gap:2px">
+                        @if (e.status !== 'paid') { <button class="icon-btn" title="Mark paid" (click)="$event.stopPropagation(); patch(e.id, 'paid')"><app-icon name="checkCircle" /></button> }
+                        <button class="icon-btn" title="Delete" (click)="$event.stopPropagation(); remove(e.id)"><app-icon name="trash" /></button></div></div>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        }
         @if (!filtered().length) { <app-empty icon="wallet" title="No expenses found" text="Try a different filter or add an expense." /> }
-      </div>
+      </section>
+
+      @if (selected(); as e) {
+        <aside class="ws-inspector">
+          <div class="inspector">
+            <div class="pane-head"><h3>{{ e.name }}</h3><button class="icon-btn" aria-label="Close" (click)="selectedId.set(null)"><app-icon name="close" /></button></div>
+            <div class="pane-body">
+              <dl class="kv">
+                <dt>Date</dt><dd>{{ e.date | date: 'd MMM y' }}</dd>
+                <dt>Expense</dt><dd>{{ e.name }}</dd>
+                <dt>Amount</dt><dd class="amt">INR {{ fmt(e.amount) }}</dd>
+                <dt>Payee</dt><dd>{{ e.payee }}</dd>
+                <dt>Category</dt><dd>{{ e.category }}</dd>
+                <dt>Account</dt><dd>{{ e.account }}</dd>
+                <dt>Method</dt><dd>{{ e.method }}</dd>
+                <dt>Status</dt><dd><span class="badge" [class]="badge[e.status]">{{ e.status }}</span></dd>
+              </dl>
+              <div class="row" style="gap:6px">
+                @if (e.status !== 'paid') { <button class="btn btn-sm btn-success-soft" title="Mark paid" (click)="patch(e.id, 'paid')"><app-icon name="checkCircle" />Mark paid</button> }
+                <button class="btn btn-sm btn-danger-soft" title="Delete" (click)="remove(e.id)"><app-icon name="trash" />Delete</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      }
     </div>
     @if (formOpen()) {
       <app-modal title="Add Expense" (closed)="formOpen.set(false)">
@@ -261,6 +328,15 @@ export class Expenses {
   });
 
   blank() { return { name: '', amount: 0, date: todayIso(), payee: '', category: 'Stationery', account: 'Main Account', method: 'UPI', status: 'paid' as ExpenseStatus }; }
+  protected readonly selectedId = signal<string | null>(null);
+  protected readonly selected = computed(() => this.filtered().find((e) => e.id === this.selectedId()) ?? null);
+  protected readonly statusCounts = computed(() => {
+    const days = this.range() === 'Last 7 days' ? 7 : this.range() === 'Last 30 days' ? 30 : 0;
+    const min = days ? new Date(Date.now() - days * 864e5).toLocaleDateString('en-CA') : '';
+    const l = this.data.expenses().filter((e) => !min || e.date >= min);
+    return Object.fromEntries(this.statuses.map((s) => [s, s === 'All' ? l.length : l.filter((e) => e.status === s.toLowerCase()).length])) as Record<string, number>;
+  });
+  select(id: string) { this.selectedId.set(this.selectedId() === id ? null : id); }
   openNew() { this.form = this.blank(); this.formOpen.set(true); }
   save() {
     if (!this.form.name.trim() || !(this.form.amount > 0)) { this.toast.error('Expense name and amount are required'); return; }

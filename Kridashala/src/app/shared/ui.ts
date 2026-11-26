@@ -24,7 +24,7 @@ export class Logo { readonly size = input(36); }
   imports: [Icon],
   template: `
     <div class="backdrop" (click)="closed.emit()">
-      <div class="modal" [class.wide]="wide()" (click)="$event.stopPropagation()" role="dialog" [attr.aria-label]="title()">
+      <div class="modal" [class.wide]="wide()" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" [attr.aria-label]="title()">
         <div class="modal-head">
           <h3>{{ title() }}</h3>
           <button class="icon-btn" (click)="closed.emit()" aria-label="Close"><app-icon name="close" /></button>
@@ -54,18 +54,35 @@ export interface TabOption { id: string; label: string; count?: number; }
     .nav:hover { border-color: var(--border-strong); color: var(--text); }
     .nav app-icon { width: 16px; height: 16px; }
     .chip .count { font-family: var(--font-mono); background: var(--surface-3); color: var(--muted); border-radius: 5px; padding: 0 6px; font-size: 11px; line-height: 18px; }
+    :host(.vertical) { display: block; }
+    .dotc { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); flex: none; }
+    .rail-item.active .dotc { background: var(--primary); }
     .chip.active .count { background: color-mix(in srgb, var(--surface) 22%, transparent); color: inherit; }
   `,
+  host: { '[class.vertical]': 'vertical()' },
   template: `
-    <button class="nav" (click)="scroll(-1)" aria-label="Scroll left"><app-icon name="chevronLeft" /></button>
-    <div class="track" #track>
-      @for (o of options(); track o.id) {
-        <button class="chip" [class.active]="value() === o.id" (click)="value.set(o.id)">
-          {{ o.label }} @if (o.count !== undefined) { <span class="count">{{ o.count }}</span> }
-        </button>
-      }
-    </div>
-    <button class="nav" (click)="scroll(1)" aria-label="Scroll right"><app-icon name="chevronRight" /></button>
+    @if (vertical()) {
+      <div class="rail-panel">
+        <div class="rail-title">Programs</div>
+        <div class="rail-list" role="tablist" aria-orientation="vertical">
+          @for (o of options(); track o.id) {
+            <button class="rail-item" role="tab" [attr.aria-selected]="value() === o.id" [class.active]="value() === o.id" (click)="value.set(o.id)">
+              <span class="dotc"></span>{{ o.label }} @if (o.count !== undefined) { <span class="count">{{ o.count }}</span> }
+            </button>
+          }
+        </div>
+      </div>
+    } @else {
+      <button class="nav" (click)="scroll(-1)" aria-label="Scroll left"><app-icon name="chevronLeft" /></button>
+      <div class="track" #track>
+        @for (o of options(); track o.id) {
+          <button class="chip" [class.active]="value() === o.id" (click)="value.set(o.id)">
+            {{ o.label }} @if (o.count !== undefined) { <span class="count">{{ o.count }}</span> }
+          </button>
+        }
+      </div>
+      <button class="nav" (click)="scroll(1)" aria-label="Scroll right"><app-icon name="chevronRight" /></button>
+    }
   `,
 })
 export class ProgramTabs {
@@ -75,7 +92,9 @@ export class ProgramTabs {
   readonly includeUntagged = input(false, { transform: booleanAttribute });
   readonly counts = input<Record<string, number> | null>(null);
   readonly custom = input<TabOption[] | null>(null);
-  private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
+  /** Render as a vertical rail list instead of a horizontal chip strip. */
+  readonly vertical = input(false, { transform: booleanAttribute });
+  private readonly track = viewChild<ElementRef<HTMLElement>>('track');
 
   readonly options = computed<TabOption[]>(() => {
     if (this.custom()) return this.custom()!;
@@ -86,7 +105,7 @@ export class ProgramTabs {
     return opts;
   });
 
-  scroll(dir: number) { this.track().nativeElement.scrollBy({ left: dir * 240 }); }
+  scroll(dir: number) { this.track()?.nativeElement.scrollBy({ left: dir * 240 }); }
 }
 
 @Component({

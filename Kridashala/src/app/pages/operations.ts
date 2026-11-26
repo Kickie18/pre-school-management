@@ -14,50 +14,106 @@ import { downloadCsv, inr } from '../core/csv';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon, FormsModule, DatePipe, Modal, Empty],
   styles: `
-    .filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; } .filters .field { min-width: 150px; }
     .st-open { background: var(--blue-50); color: var(--blue); } .st-enrolled { background: var(--green-50); color: var(--green); }
     .st-closed { background: var(--surface-2); color: var(--muted); } .st-followup { background: var(--amber-50); color: var(--amber); }
-    td select { height: 30px; width: auto; font-size: 12px; font-weight: 700; border-radius: 999px; border: 0; padding: 0 10px; }
+    select.pill { height: 28px; width: auto; font-size: 12px; font-weight: 700; border-radius: 999px; border: 0; padding: 0 10px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .dot.st-open { background: var(--blue); } .dot.st-followup { background: var(--amber); } .dot.st-enrolled { background: var(--green); } .dot.st-closed { background: var(--muted); }
+    .lane-head span:first-child { display: inline-flex; align-items: center; gap: 8px; text-transform: capitalize; }
+    .dc-open { all: unset; display: flex; flex-direction: column; gap: 6px; cursor: pointer; border-radius: var(--radius-xs); }
+    .dc-open:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    .data-card { gap: 6px; }
+    .lane .empty-lane { padding: 18px 8px; text-align: center; color: var(--muted); font-size: 12.5px; }
+    .conv { font-family: var(--font-mono); }
+    .head-search { min-width: 220px; }
   `,
   template: `
-    <div class="page">
-      <div class="stats">
-        <div class="stat purple"><div class="stat-label">Total Enquiries</div><div class="stat-value">{{ stats().total }}</div><span class="stat-icon"><app-icon name="phone" /></span></div>
-        <div class="stat green"><div class="stat-label">Enrolled</div><div class="stat-value">{{ stats().enrolled }}</div><span class="stat-icon"><app-icon name="checkCircle" /></span></div>
-        <div class="stat blue"><div class="stat-label">Conversion</div><div class="stat-value">{{ stats().conv }}%</div><span class="stat-icon"><app-icon name="trending" /></span></div>
-        <div class="stat amber"><div class="stat-label">Open</div><div class="stat-value">{{ stats().open }}</div><span class="stat-icon"><app-icon name="clock" /></span></div>
-      </div>
-      <div class="card">
-        <div class="row between wrap" style="margin-bottom:14px">
-          <div class="row"><button class="btn btn-outline" (click)="copyForm()"><app-icon name="file" />Enquiry Form</button>
-            <button class="btn btn-primary" (click)="openNew()"><app-icon name="plus" />Add Enquiry</button></div>
-          <div class="row"><select class="select" style="width:120px"><option>2026-27</option></select>
-            <button class="btn btn-outline" (click)="export()"><app-icon name="download" />Actions</button></div>
+    <div class="ws with-inspector">
+      <aside class="ws-rail">
+        <div class="rail-panel">
+          <div class="rail-fields">
+            <div class="field"><label>FROM</label><input class="input" type="date" [ngModel]="from()" (ngModelChange)="from.set($event)" /></div>
+            <div class="field"><label>TO</label><input class="input" type="date" [ngModel]="to()" (ngModelChange)="to.set($event)" /></div>
+            <div class="field"><label>SORT BY</label><select class="select" [ngModel]="sort()" (ngModelChange)="sort.set($event)"><option>Newest First</option><option>Oldest First</option><option>Name</option></select></div>
+            <div class="field"><label>STATUS</label><select class="select" [ngModel]="status()" (ngModelChange)="status.set($event)">
+              <option value="all">All</option>@for (s of statuses; track s) { <option [value]="s">{{ s }}</option> }</select></div>
+          </div>
         </div>
-        <div class="filters">
-          <div class="field"><label>FROM</label><input class="input" type="date" [ngModel]="from()" (ngModelChange)="from.set($event)" /></div>
-          <div class="field"><label>TO</label><input class="input" type="date" [ngModel]="to()" (ngModelChange)="to.set($event)" /></div>
-          <div class="field"><label>SORT BY</label><select class="select" [ngModel]="sort()" (ngModelChange)="sort.set($event)"><option>Newest First</option><option>Oldest First</option><option>Name</option></select></div>
-          <div class="field"><label>STATUS</label><select class="select" [ngModel]="status()" (ngModelChange)="status.set($event)">
-            <option value="all">All</option>@for (s of statuses; track s) { <option [value]="s">{{ s }}</option> }</select></div>
-          <div class="search grow" style="min-width:200px"><app-icon name="search" /><input class="input" placeholder="Search name or phone" [ngModel]="q()" (ngModelChange)="q.set($event)" /></div>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table class="table">
-          <thead><tr><th>Name</th><th>Phone</th><th>Address</th><th>Assigned to</th><th>Followup date</th><th>Labels</th><th>Status</th><th></th></tr></thead>
-          <tbody>
-            @for (e of list(); track e.id) {
-              <tr><td><b>{{ e.name }}</b> <span class="muted">– {{ e.childName }}'s {{ e.relation }}</span><div class="muted small">Interested in {{ e.programInterest }} · {{ e.createdAt | date: 'd MMM y' }}</div></td>
-                <td>+91 {{ e.phone }}</td><td>{{ e.address }}</td><td>{{ e.assignedTo }}</td><td>{{ e.followup ? (e.followup | date: 'd MMM y') : '—' }}</td>
-                <td>@for (l of e.labels; track l) { <span class="badge badge-purple">{{ l }}</span> } @empty { — }</td>
-                <td><select [class]="'st-' + e.status" [ngModel]="e.status" (ngModelChange)="patch(e.id, { status: $event })">@for (s of statuses; track s) { <option [value]="s">{{ s }}</option> }</select></td>
-                <td><button class="icon-btn" (click)="remove(e.id)" title="Delete"><app-icon name="trash" /></button></td></tr>
+        <div class="rail-panel">
+          <div class="rail-list">
+            <button class="rail-item" [class.active]="status() === 'all'" (click)="status.set('all')">All <span class="count">{{ stats().total }}</span></button>
+            @for (s of statuses; track s) {
+              <button class="rail-item" [class.active]="status() === s" (click)="status.set(s)"><span class="dot" [class]="'dot st-' + s"></span>{{ s }} <span class="count">{{ statusCounts()[s] }}</span></button>
             }
-          </tbody>
-        </table>
+          </div>
+        </div>
+        <div class="rail-panel">
+          <dl class="kv" style="padding:6px 8px">
+            <dt>Total Enquiries</dt><dd>{{ stats().total }}</dd>
+            <dt>Enrolled</dt><dd>{{ stats().enrolled }}</dd>
+            <dt>Conversion</dt><dd class="conv">{{ stats().conv }}%</dd>
+            <dt>Open</dt><dd>{{ stats().open }}</dd>
+          </dl>
+        </div>
+      </aside>
+
+      <section class="ws-canvas">
+        <div class="canvas-head">
+          <div class="search head-search grow"><app-icon name="search" /><input class="input" placeholder="Search name or phone" [ngModel]="q()" (ngModelChange)="q.set($event)" /></div>
+          <div class="toolbar-float">
+            <button class="btn btn-outline btn-sm" (click)="copyForm()"><app-icon name="file" />Enquiry Form</button>
+            <select class="select" style="width:110px;height:32px"><option>2026-27</option></select>
+            <button class="btn btn-outline btn-sm" (click)="export()"><app-icon name="download" />Actions</button>
+            <button class="btn btn-primary btn-sm" (click)="openNew()"><app-icon name="plus" />Add Enquiry</button>
+          </div>
+        </div>
+        <div class="kanban">
+          @for (lane of lanes(); track lane.status) {
+            <div class="lane">
+              <div class="lane-head"><span><span [class]="'dot st-' + lane.status"></span>{{ lane.status }}</span><span class="count">{{ lane.items.length }}</span></div>
+              @for (e of lane.items; track e.id) {
+                <div class="data-card" [class.sel]="selected()?.id === e.id">
+                  <button class="dc-open" (click)="selectedId.set(e.id)" [attr.aria-pressed]="selected()?.id === e.id">
+                    <span class="dc-title">{{ e.name }} <span class="muted small">– {{ e.childName }}'s {{ e.relation }}</span></span>
+                    <span class="dc-meta"><span>+91 {{ e.phone }}</span><span>Interested in {{ e.programInterest }} · {{ e.createdAt | date: 'd MMM y' }}</span></span>
+                    <span class="dc-meta"><span><app-icon name="clock" /> {{ e.followup ? (e.followup | date: 'd MMM y') : '—' }}</span>
+                      @for (l of e.labels; track l) { <span class="badge badge-purple">{{ l }}</span> }</span>
+                  </button>
+                  <div class="dc-foot">
+                    <select class="pill" [class]="'pill st-' + e.status" aria-label="Status" [ngModel]="e.status" (ngModelChange)="patch(e.id, { status: $event })">@for (s of statuses; track s) { <option [value]="s">{{ s }}</option> }</select>
+                    <button class="icon-btn" (click)="remove(e.id)" title="Delete"><app-icon name="trash" /></button>
+                  </div>
+                </div>
+              } @empty { <div class="empty-lane">—</div> }
+            </div>
+          }
+        </div>
         @if (!list().length) { <app-empty icon="phone" title="No enquiries found" text="Adjust filters or add a new enquiry." /> }
-      </div>
+      </section>
+
+      <aside class="ws-inspector">
+        @if (selected(); as e) {
+          <div class="inspector">
+            <div class="pane-head"><div><h3>{{ e.name }}</h3><div class="muted small">– {{ e.childName }}'s {{ e.relation }}</div></div>
+              <button class="icon-btn" (click)="remove(e.id)" title="Delete"><app-icon name="trash" /></button></div>
+            <div class="pane-body">
+              <div class="muted small">Interested in {{ e.programInterest }} · {{ e.createdAt | date: 'd MMM y' }}</div>
+              <dl class="kv">
+                <dt>Name</dt><dd>{{ e.name }}</dd>
+                <dt>Phone</dt><dd>+91 {{ e.phone }}</dd>
+                <dt>Address</dt><dd>{{ e.address }}</dd>
+                <dt>Assigned to</dt><dd>{{ e.assignedTo }}</dd>
+                <dt>Followup date</dt><dd>{{ e.followup ? (e.followup | date: 'd MMM y') : '—' }}</dd>
+                <dt>Labels</dt><dd>@for (l of e.labels; track l) { <span class="badge badge-purple">{{ l }}</span> } @empty { — }</dd>
+                <dt>Status</dt><dd><select class="pill" [class]="'pill st-' + e.status" aria-label="Status" [ngModel]="e.status" (ngModelChange)="patch(e.id, { status: $event })">@for (s of statuses; track s) { <option [value]="s">{{ s }}</option> }</select></dd>
+                <dt>Notes</dt><dd style="white-space:pre-wrap">{{ e.notes || '—' }}</dd>
+              </dl>
+            </div>
+          </div>
+        } @else {
+          <div class="inspector"><app-empty icon="phone" title="No enquiries found" text="Adjust filters or add a new enquiry." /></div>
+        }
+      </aside>
     </div>
     @if (formOpen()) {
       <app-modal title="Add Enquiry" (closed)="formOpen.set(false)">
@@ -83,6 +139,7 @@ export class Enquiries {
   protected readonly from = signal(''); protected readonly to = signal('');
   protected readonly sort = signal('Newest First'); protected readonly status = signal('all'); protected readonly q = signal('');
   protected readonly formOpen = signal(false);
+  protected readonly selectedId = signal<string | null>(null);
   protected form = this.blank();
 
   protected readonly stats = computed(() => {
@@ -97,6 +154,14 @@ export class Enquiries {
     const s = this.sort();
     return [...l].sort((a, b) => s === 'Name' ? a.name.localeCompare(b.name) : s === 'Oldest First' ? a.createdAt.localeCompare(b.createdAt) : b.createdAt.localeCompare(a.createdAt));
   });
+  protected readonly statusCounts = computed(() => {
+    const c: Record<string, number> = {};
+    for (const s of this.statuses) c[s] = 0;
+    for (const e of this.data.enquiries()) c[e.status] = (c[e.status] ?? 0) + 1;
+    return c;
+  });
+  protected readonly lanes = computed(() => this.statuses.map((s) => ({ status: s, items: this.list().filter((e) => e.status === s) })));
+  protected readonly selected = computed(() => { const l = this.list(); return l.find((e) => e.id === this.selectedId()) ?? l[0] ?? null; });
 
   blank() { return { name: '', relation: 'Mother', childName: '', phone: '', address: '', programInterest: this.data.programs()[0]?.name ?? '', assignedTo: this.data.staff()[0]?.name ?? '', followup: '' }; }
   openNew() { this.form = this.blank(); this.formOpen.set(true); }
@@ -124,52 +189,86 @@ export class Enquiries {
 @Component({
   selector: 'app-calendar',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, FormsModule, Modal],
+  imports: [Icon, FormsModule, DatePipe, Modal],
   styles: `
-    .cal { display: grid; grid-template-columns: repeat(7, 1fr); border-top: 1px solid var(--border-2); border-left: 1px solid var(--border-2); border-radius: 12px; overflow: hidden; }
-    .dow { background: var(--surface-2); font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--muted); padding: 10px; text-align: center; border-right: 1px solid var(--border-2); border-bottom: 1px solid var(--border-2); }
-    .cell { min-height: 110px; padding: 8px; border-right: 1px solid var(--border-2); border-bottom: 1px solid var(--border-2); background: var(--surface); cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+    .grid-card { background: var(--surface); border: 1px solid var(--border-2); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .dow { background: var(--surface-2); font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--muted); padding: 10px 4px; text-align: center; border-right: 1px solid var(--border-2); border-bottom: 1px solid var(--border-2); overflow: hidden; text-overflow: ellipsis; }
+    .cell { min-height: 110px; padding: 8px; border-right: 1px solid var(--border-2); border-bottom: 1px solid var(--border-2); background: var(--surface); cursor: pointer; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .cal > :nth-child(7n) { border-right: 0; }
     .cell:hover { background: var(--surface-2); }
-    .cell.other { background: var(--surface-2); color: var(--muted-2); }
+    .cell.other { background: var(--surface-2); color: var(--muted); }
     .cell .d { font-weight: 700; font-size: 13px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; }
     .cell.today .d { background: var(--primary); color: var(--on-primary); }
-    .ev { font-size: 12px; font-weight: 560; color: #fff; border-radius: 6px; padding: 3px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; gap: 4px; align-items: center; }
+    .ev { font-size: 12px; font-weight: 560; color: var(--on-primary); border-radius: 6px; padding: 3px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; gap: 4px; align-items: center; }
     .ev input { margin: 0; }
-    .month { font-size: 20px; font-weight: 650; min-width: 180px; text-align: center; }
+    .month { font-size: 16px; font-weight: 650; min-width: 150px; text-align: center; }
+    .agenda-item { align-items: flex-start; }
+    .agenda-item .sw { width: 10px; height: 10px; border-radius: 3px; margin-top: 4px; flex: none; }
+    .agenda-item .ai { display: flex; flex-direction: column; min-width: 0; }
+    .agenda-item .ai b { font-weight: 560; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .agenda-item.picked { background: var(--red-50); }
+    @media (max-width: 600px) { .cell { min-height: 64px; padding: 4px; } .dow { font-size: 9px; letter-spacing: 0; } .ev { font-size: 10px; padding: 2px 3px; } }
   `,
   template: `
-    <div class="page">
-      <div class="card">
-        <div class="page-head" style="margin-bottom:14px"><h1 class="page-title">Calendar</h1>
-          <div class="row">
-            <button class="btn btn-danger-soft" (click)="toggleDelete()"><app-icon name="trash" />{{ deleting() ? 'Delete (' + picked().length + ')' : 'Delete Events' }}</button>
-            @if (deleting()) { <button class="btn btn-outline" (click)="deleting.set(false); picked.set([])">Cancel</button> }
-            <button class="btn btn-primary" (click)="openNew(todayStr)"><app-icon name="plus" />Add Event</button></div></div>
-        <div class="row wrap">
-          <button class="chip" [class.active]="prog() === 'all'" (click)="prog.set('all')">All</button>
-          @for (p of data.programs(); track p.id) { <button class="chip" [class.active]="prog() === p.id" (click)="prog.set(p.id)">{{ p.name }}</button> }
+    <div class="ws">
+      <aside class="ws-rail">
+        <div class="rail-panel">
+          <div class="rail-list">
+            <button class="rail-item" [class.active]="prog() === 'all'" (click)="prog.set('all')"><app-icon name="calendar" />All</button>
+            @for (p of data.programs(); track p.id) { <button class="rail-item" [class.active]="prog() === p.id" (click)="prog.set(p.id)">{{ p.name }}</button> }
+          </div>
         </div>
-      </div>
-      <div class="card">
-        <div class="row" style="justify-content:center;margin-bottom:14px">
-          <button class="icon-btn" (click)="shift(-1)" aria-label="Previous month"><app-icon name="chevronLeft" /></button>
-          <span class="month">{{ monthLabel() }}</span>
-          <button class="icon-btn" (click)="shift(1)" aria-label="Next month"><app-icon name="chevronRight" /></button>
-          <button class="btn btn-outline btn-sm" (click)="goToday()">Today</button>
+        <div class="rail-panel">
+          <div class="rail-title">Upcoming events <span>{{ upcoming().length }}</span></div>
+          <div class="rail-list">
+            @for (e of upcoming(); track e.id) {
+              <button class="rail-item agenda-item" [class.picked]="deleting() && picked().includes(e.id)" (click)="deleting() ? togglePick(e.id) : edit(e)">
+                <span class="sw" [style.background]="e.color"></span>
+                <span class="ai"><b>{{ e.title }}</b><span class="muted small">{{ e.date | date: 'EEE, d MMM' }}</span></span>
+              </button>
+            } @empty { <div class="muted small" style="padding:6px 8px">—</div> }
+          </div>
         </div>
-        <div class="cal">
-          @for (d of dows; track d) { <div class="dow">{{ d }}</div> }
-          @for (c of cells(); track c.iso) {
-            <div class="cell" [class.other]="!c.inMonth" [class.today]="c.iso === todayStr" (click)="!deleting() && openNew(c.iso)">
-              <span class="d">{{ c.day }}</span>
-              @for (e of eventsOn(c.iso); track e.id) {
-                <span class="ev" [style.background]="e.color" [title]="e.title + (e.description ? ' — ' + e.description : '')" (click)="$event.stopPropagation(); deleting() ? togglePick(e.id) : edit(e)">
-                  @if (deleting()) { <input type="checkbox" [checked]="picked().includes(e.id)" /> }{{ e.title }}</span>
-              }
-            </div>
-          }
+      </aside>
+
+      <section class="ws-canvas">
+        <div class="canvas-head">
+          <div class="ch-title"><h1>Calendar</h1></div>
+          <div class="toolbar-float">
+            <button class="icon-btn" (click)="shift(-1)" aria-label="Previous month"><app-icon name="chevronLeft" /></button>
+            <span class="month">{{ monthLabel() }}</span>
+            <button class="icon-btn" (click)="shift(1)" aria-label="Next month"><app-icon name="chevronRight" /></button>
+            <button class="btn btn-outline btn-sm" (click)="goToday()">Today</button>
+          </div>
+          <div class="toolbar-float">
+            <button class="btn btn-danger-soft btn-sm" (click)="toggleDelete()"><app-icon name="trash" />{{ deleting() ? 'Delete (' + picked().length + ')' : 'Delete Events' }}</button>
+            @if (deleting()) { <button class="btn btn-outline btn-sm" (click)="deleting.set(false); picked.set([])">Cancel</button> }
+            <button class="btn btn-primary btn-sm" (click)="openNew(todayStr)"><app-icon name="plus" />Add Event</button>
+          </div>
         </div>
-      </div>
+        <div class="grid-card">
+          <div class="cal">
+            @for (d of dows; track d) { <div class="dow">{{ d }}</div> }
+            @for (c of cells(); track c.iso) {
+              <div class="cell" [class.other]="!c.inMonth" [class.today]="c.iso === todayStr" (click)="!deleting() && openNew(c.iso)">
+                <span class="d">{{ c.day }}</span>
+                @for (e of eventsOn(c.iso); track e.id) {
+                  <span class="ev" [style.background]="e.color" [title]="e.title + (e.description ? ' — ' + e.description : '')" (click)="$event.stopPropagation(); deleting() ? togglePick(e.id) : edit(e)">
+                    @if (deleting()) { <input type="checkbox" [checked]="picked().includes(e.id)" /> }{{ e.title }}</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+        @if (deleting() && picked().length) {
+          <div class="action-bar">
+            <span class="ab-count">{{ picked().length }} selected</span>
+            <button class="btn btn-outline btn-sm" (click)="deleting.set(false); picked.set([])">Cancel</button>
+            <button class="btn btn-primary btn-sm" (click)="toggleDelete()"><app-icon name="trash" />{{ 'Delete (' + picked().length + ')' }}</button>
+          </div>
+        }
+      </section>
     </div>
     @if (formOpen()) {
       <app-modal [title]="editingId ? 'Edit Event' : 'Add Event'" (closed)="formOpen.set(false)">
@@ -212,6 +311,7 @@ export class Calendar {
     });
   });
   private readonly visible = computed(() => this.data.events().filter((e) => this.prog() === 'all' || e.programIds.includes(this.prog())));
+  protected readonly upcoming = computed(() => this.visible().filter((e) => e.date >= this.todayStr).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 8));
 
   firstOfMonth(d: Date) { return new Date(d.getFullYear(), d.getMonth(), 1); }
   goToday() { this.cursor.set(this.firstOfMonth(new Date())); }
@@ -242,36 +342,62 @@ export class Calendar {
   selector: 'app-inventory',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon, FormsModule, Modal, Empty],
-  styles: `.num { text-align: right; } .qty { display: inline-flex; align-items: center; gap: 6px; }
-    .qty button { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); font-weight: 650; }
-    .low { color: var(--red); font-weight: 650; }`,
+  styles: `.num { text-align: right; font-family: var(--font-mono); } .qty { display: inline-flex; align-items: center; gap: 6px; }
+    .qty button { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); font-weight: 650; color: var(--text); }
+    .qty button:hover { background: var(--surface-3); }
+    .qty span { min-width: 28px; text-align: center; font-family: var(--font-mono); font-weight: 600; }
+    .low { color: var(--red); font-weight: 650; }
+    .data-card .kv { font-size: 12.5px; }
+    .rail-panel .search { width: 100%; }`,
   template: `
-    <div class="page">
-      <div class="card">
-        <div class="page-head"><div><h1 class="page-title">Current Stock</h1><p class="muted">Track and manage your inventory stock levels</p></div>
-          <div class="row"><button class="btn btn-success-soft" (click)="export()"><app-icon name="excel" />Export to Excel</button>
-            <button class="btn btn-primary" (click)="openNew()"><app-icon name="plus" />Add Item</button></div></div>
-        <div class="row" style="margin-top:14px">
-          <div class="seg">@for (t of ['Stocks', 'Bundles & Stocks']; track t) { <button [class.active]="tab() === t" (click)="tab.set(t)">{{ t }}</button> }</div>
-          <div class="search" style="width:260px"><app-icon name="search" /><input class="input" placeholder="Search items" [ngModel]="q()" (ngModelChange)="q.set($event)" /></div>
+    <div class="ws">
+      <aside class="ws-rail">
+        <div class="rail-panel">
+          <div class="rail-list">
+            @for (t of ['Stocks', 'Bundles & Stocks']; track t) { <button class="rail-item" [class.active]="tab() === t" (click)="tab.set(t)"><app-icon [name]="t === 'Stocks' ? 'box' : 'layers'" />{{ t }}</button> }
+          </div>
         </div>
-      </div>
-      @if (tab() === 'Stocks') {
-        <div class="table-wrap">
-          <table class="table">
-            <thead><tr><th>Item Name</th><th>Category</th><th>Quantity</th><th class="num">Cost Price (INR)</th><th class="num">Selling Price (INR)</th><th>Actions</th></tr></thead>
-            <tbody>@for (i of list(); track i.id) {
-              <tr><td><b>{{ i.name }}</b></td><td><span class="badge badge-purple">{{ i.category }}</span></td>
-                <td><span class="qty"><button (click)="adjust(i, -1)" aria-label="Decrease">−</button><span [class.low]="i.qty === 0">{{ i.qty }}</span><button (click)="adjust(i, 1)" aria-label="Increase">+</button></span></td>
-                <td class="num">{{ fmt(i.cost) }}</td><td class="num">{{ fmt(i.sell) }}</td>
-                <td><button class="icon-btn" (click)="edit(i)"><app-icon name="edit" /></button><button class="icon-btn" (click)="remove(i.id)"><app-icon name="trash" /></button></td></tr>
-            }</tbody>
-          </table>
-          @if (!list().length) { <app-empty icon="box" title="No items found" /> }
+        @if (tab() === 'Stocks') {
+          <div class="rail-panel">
+            <div class="rail-fields"><div class="search"><app-icon name="search" /><input class="input" placeholder="Search items" [ngModel]="q()" (ngModelChange)="q.set($event)" /></div></div>
+            <div class="rail-list" style="margin-top:6px">
+              <button class="rail-item" [class.active]="cat() === 'all'" (click)="cat.set('all')">All <span class="count">{{ list().length }}</span></button>
+              @for (c of categories(); track c.name) {
+                <button class="rail-item" [class.active]="cat() === c.name" (click)="cat.set(c.name)">{{ c.name }} <span class="count">{{ c.count }}</span></button>
+              }
+            </div>
+          </div>
+        }
+      </aside>
+
+      <section class="ws-canvas">
+        <div class="canvas-head">
+          <div class="ch-title"><h1>Current Stock</h1><p>Track and manage your inventory stock levels</p></div>
+          <div class="toolbar-float">
+            <button class="btn btn-success-soft btn-sm" (click)="export()"><app-icon name="excel" />Export to Excel</button>
+            <button class="btn btn-primary btn-sm" (click)="openNew()"><app-icon name="plus" />Add Item</button>
+          </div>
         </div>
-      } @else {
-        <div class="card"><app-empty icon="layers" title="No bundles created yet" text="Bundles let you group stock items (e.g. a starter kit) and sell them together." /></div>
-      }
+        @if (tab() === 'Stocks') {
+          <div class="card-grid" style="--card-min: 240px">
+            @for (i of shown(); track i.id) {
+              <div class="data-card">
+                <div class="dc-head"><div class="dc-title" title="Item Name">{{ i.name }}</div><span class="badge badge-purple" title="Category">{{ i.category }}</span></div>
+                <dl class="kv">
+                  <dt>Quantity</dt><dd><span class="qty"><button (click)="adjust(i, -1)" aria-label="Decrease">−</button><span [class.low]="i.qty === 0">{{ i.qty }}</span><button (click)="adjust(i, 1)" aria-label="Increase">+</button></span></dd>
+                  <dt>Cost Price (INR)</dt><dd class="num">{{ fmt(i.cost) }}</dd>
+                  <dt>Selling Price (INR)</dt><dd class="num">{{ fmt(i.sell) }}</dd>
+                </dl>
+                <div class="dc-foot"><span class="muted small">Actions</span>
+                  <span><button class="icon-btn" (click)="edit(i)" aria-label="Edit"><app-icon name="edit" /></button><button class="icon-btn" (click)="remove(i.id)" aria-label="Delete"><app-icon name="trash" /></button></span></div>
+              </div>
+            }
+          </div>
+          @if (!shown().length) { <div class="card"><app-empty icon="box" title="No items found" /></div> }
+        } @else {
+          <div class="card"><app-empty icon="layers" title="No bundles created yet" text="Bundles let you group stock items (e.g. a starter kit) and sell them together." /></div>
+        }
+      </section>
     </div>
     @if (formOpen()) {
       <app-modal [title]="editingId ? 'Edit Item' : 'Add Item'" (closed)="formOpen.set(false)">
@@ -292,11 +418,19 @@ export class Inventory {
   private readonly toast = inject(ToastService);
   protected readonly tab = signal('Stocks');
   protected readonly q = signal('');
+  protected readonly cat = signal('all');
   protected readonly formOpen = signal(false);
   protected editingId: string | null = null;
   protected form = { name: '', category: 'Stationery', qty: 0, cost: 0, sell: 0 };
   fmt = inr;
   protected readonly list = computed(() => this.data.inventory().filter((i) => i.name.toLowerCase().includes(this.q().toLowerCase())));
+  protected readonly categories = computed(() => {
+    const m = new Map<string, number>();
+    for (const i of this.data.inventory()) m.set(i.category, 0);
+    for (const i of this.list()) m.set(i.category, (m.get(i.category) ?? 0) + 1);
+    return [...m].map(([name, count]) => ({ name, count }));
+  });
+  protected readonly shown = computed(() => this.list().filter((i) => this.cat() === 'all' || i.category === this.cat()));
 
   adjust(i: InventoryItem, d: number) { this.data.inventory.update((l) => l.map((x) => (x.id === i.id ? { ...x, qty: Math.max(0, x.qty + d) } : x))); }
   openNew() { this.editingId = null; this.form = { name: '', category: 'Stationery', qty: 0, cost: 0, sell: 0 }; this.formOpen.set(true); }
