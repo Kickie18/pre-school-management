@@ -174,9 +174,32 @@ Green, red, amber, blue and cyan each have a solid tone plus `-50` (wash) and `-
 
 ## Layout
 
-- Shell grid: a 248px rail (72px collapsed) plus fluid content, capped at 1560px with 24–28px gutters. The topbar is 60px, sticky and frosted. Below 900px the rail becomes an off-canvas drawer.
-- Spacing runs on a 4pt scale (`--sp-1`…`--sp-10`). Page sections sit 20px apart and grids use 12–16px gaps.
-- Dashboard pattern: metric cards (`.stats`, auto-fit, min 180px), then a toolbar card, then content.
+- **Shell:** there is no sidebar.
+  - A 56px sticky, frosted workspace header shows breadcrumbs (school switcher / module / page) and a command field (Ctrl K).
+  - A 44px sticky contextual tab strip lists the current module's sibling pages.
+  - A floating graphite **dock** at bottom-center holds Home, Modules (app launcher), Ask Kriyo, Tutorials, notifications, theme, settings and support.
+  - Content is capped at 1600px, with 24–28px gutters and 120px of bottom padding to clear the dock.
+  - `--sticky-top` on `.app` exposes the header height (68px, or 112px when the tab strip shows) so page rails can stick beneath it.
+- **Page compositions** come from shared primitives in `src/styles.scss`:
+  - `.ws`: a 232px sticky left rail plus a canvas, with an optional `.ws-inspector`.
+  - `.split`: a master list plus a detail pane.
+  - `.bento`: a 12-column tile grid.
+  - `.card-grid`, `.timeline`, `.kanban`.
+  - `.composer`: numbered `.step` cards plus a sticky `.summary`.
+  - `.action-bar`: a floating graphite bar that appears only when something is selected.
+- **Page mapping:**
+  - Attendance, Notice Board, Children/Staff/Driver Profiles and Albums use a rail and canvas.
+  - Fee Invoices, Parent Notes and Assessments use master-detail.
+  - Enquiries and LMS use kanban.
+  - Activity logs use a timeline.
+  - Activity, Diary and Media forms use the step composer.
+- **Home is the admin analytics bento:** children attendance by program; fee collection with outstanding amounts by program; a "Needs attention" queue; staff attendance; school at a glance; the admissions funnel; upcoming events; and a recent-activity strip. Every figure is derived from the store.
+- Spacing runs on a 4pt scale (`--sp-1`…`--sp-10`). Sections sit 16–20px apart, and grids use 12–16px gaps.
+
+### Named Rules
+- **No Stat Strip.** Pages never open with a row of metric cards. Counts live in the rail, an inline summary, or a bento tile.
+- **Dialogs Slide In.** Every `<app-modal>` renders as a full-height right-side inspector (520px, or 820px when `wide`), never as a centered box.
+- **Selection Summons Actions.** Bulk actions live in the floating `.action-bar` and appear only when something is selected.
 
 ## Elevation & Depth
 
@@ -227,12 +250,13 @@ The radius scale is 6 / 8 / 12 / 18 / 22 px, plus pill. Controls use 8px, cards 
 - `.table-wrap` caps its height at 72vh so the sticky header engages.
 
 ### Navigation
-- The graphite rail lists groups as 36px rows.
-- The active group gets a raised graphite background, an evergreen icon and a 3px evergreen indicator that scales in on the left edge.
-- Sub-items sit under a 1px guide line. The active sub-item gets a 1px evergreen tick and a chevron.
+- **Command palette (Ctrl/⌘ K):** searches every page plus shell actions. Arrow keys move, Enter runs, Esc closes.
+- **App launcher:** a masonry panel of all modules that rises above the dock. Each module has a graphite icon tile; the current module is tinted.
+- **Contextual tabs:** an evergreen underline scales in under the active tab.
+- **Dock buttons:** 40px with a 12px radius, lifting 2px on hover. The active dock button is raised graphite with an evergreen icon.
 
 ### Feedback
-- Toasts are graphite pills at bottom-center, with a red inset edge for errors.
+- Toasts are graphite pills at the top center, under the header, with a red inset edge for errors.
 - Empty states use a 56px icon tile inside a dashed halo.
 - `.skeleton` provides a shimmer for loading.
 

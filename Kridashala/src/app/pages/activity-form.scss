@@ -1,4 +1,12 @@
-.form-page { max-width: 1100px; }
+.form-page { max-width: none; }
+
+/* ---------- Step composer ---------- */
+.step .chips { margin-top: 12px; }
+.summary .kv { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); font-size: 13px; dd { word-break: break-word; } }
+.summary .mono { font-family: var(--font-mono); font-size: 12.5px; }
+.summary .note { min-width: 0; }
+.sum-tag { display: inline-flex; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border-2); font-size: 12px; }
+.sum-actions { display: flex; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border-2); .btn { flex: 1; } }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
