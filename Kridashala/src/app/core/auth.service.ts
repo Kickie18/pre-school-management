@@ -3,7 +3,8 @@ import { CanActivateFn, Router } from '@angular/router';
 
 export interface SessionUser { name: string; mobile: string; role: 'school' | 'family'; }
 
-const KEY = 'kriyo.session';
+const KEY = 'kridaverse.session';
+const LEGACY_KEY = 'kriyo.session';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -29,14 +30,30 @@ export class AuthService {
 
   logout() {
     localStorage.removeItem(KEY);
+    localStorage.removeItem(LEGACY_KEY);
     this.user.set(null);
   }
 
   private registered(): Record<string, string> {
-    try { return JSON.parse(localStorage.getItem(KEY + '.registered') ?? '{}'); } catch { return {}; }
+    try {
+      const currentKey = KEY + '.registered';
+      const current = localStorage.getItem(currentKey);
+      if (current !== null) return JSON.parse(current);
+      const legacy = localStorage.getItem(LEGACY_KEY + '.registered');
+      if (legacy === null) return {};
+      localStorage.setItem(currentKey, legacy);
+      return JSON.parse(legacy);
+    } catch { return {}; }
   }
   private restore(): SessionUser | null {
-    try { return JSON.parse(localStorage.getItem(KEY) ?? 'null'); } catch { return null; }
+    try {
+      const current = localStorage.getItem(KEY);
+      if (current !== null) return JSON.parse(current);
+      const legacy = localStorage.getItem(LEGACY_KEY);
+      if (legacy === null) return null;
+      localStorage.setItem(KEY, legacy);
+      return JSON.parse(legacy);
+    } catch { return null; }
   }
 }
 

@@ -81,7 +81,7 @@ import { readFiles } from '../core/csv';
             }
           </div>
         } @else {
-          <div class="card"><app-empty icon="message" title="No updates of notes for this program" text="Notes sent by parents from the Kriyo app will appear here." /></div>
+          <div class="card"><app-empty icon="message" title="No updates of notes for this program" text="Notes sent by parents from the Kridaverse app will appear here." /></div>
         }
       </section>
     </div>

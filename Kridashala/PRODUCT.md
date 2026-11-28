@@ -12,7 +12,7 @@ Preschool owners, administrators, and teachers in India. They use it on desktop 
 
 ## Product Purpose
 
-Kridashala (UI copy still reads "Kriyo") is a school management console. Its modules are attendance, communication (diary, parent notes, staff connect, notice board), media sharing, child activities, academics, accounts, enquiries, calendar, inventory, history logs, profiles, invites, and ID cards. Success means staff finish routine daily tasks quickly and with confidence.
+Kridaverse is a school management console. Its modules are attendance, communication (diary, parent notes, staff connect, notice board), media sharing, child activities, academics, accounts, enquiries, calendar, inventory, history logs, profiles, invites, and ID cards. Success means staff finish routine daily tasks quickly and with confidence.
 
 ## Operating Context
 
@@ -28,7 +28,7 @@ Kridashala (UI copy still reads "Kriyo") is a school management console. Its mod
 
 ## Brand Commitments
 
-- Keep the existing product text exactly as it is, including the "Kriyo" name in the UI copy.
+- Use the Kridaverse name consistently in UI copy.
 - The user pinned the design references: Linear, Notion, Stripe Dashboard, Vercel, Microsoft Fluent 2, and Atlassian. The target is modern enterprise SaaS.
 - The user explicitly asked for a dark-mode toggle.
 

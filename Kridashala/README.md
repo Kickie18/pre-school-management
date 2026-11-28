@@ -1,13 +1,13 @@
-# Kriyo School Management (Angular replica)
+# Kridaverse School Management
 
-An Angular 22 recreation of the Kriyo school web app (`school.ikriyo.com`): the same login screen, the sidebar/header shell, and every module in the navigation. All data is **fictional demo data** stored in the browser (`localStorage`). There is no backend.
+An Angular 22 school management app with a login screen, sidebar/header shell, and every module in the navigation. All data is **fictional demo data** stored in the browser (`localStorage`). There is no backend.
 
 ## Run
 
 ```bash
 npm install
 npm start          # http://localhost:4200
-npm run build      # production build → dist/kriyo-school
+npm run build      # production build → dist/kridaverse
 ```
 
 **Demo login:** any 10-digit mobile number with a password of 4+ characters. You can also use **Login with OTP** with OTP `1234`.
@@ -29,7 +29,7 @@ To restore the seed data, open the avatar menu and choose **Reset demo data**.
 | History | `/school-activity-log`, `/child-activity-log`, `/media-library` | Filterable timelines, per-child log, media search |
 | Profiles | `/programs`, `/children-profiles`, `/staff-profiles`, `/school-profile`, `/driver-profiles`, `/deactivated-profiles`, `/graduated-profiles`, `/archived-data` | Full CRUD. Children can be deactivated, graduated, archived and restored |
 | Invites / ID Cards | `/parent-invite`, `/staff-invite`, `/driver-invite`, `/id-cards/*` | Login status, invite/re-invite, ID card templates, print to PDF |
-| Shell | — | Collapsible accordion sidebar (off-canvas below 900px), school switcher, **Ask Kriyo** assistant that answers from local data, tutorials, notifications, support chat |
+| Shell | — | Collapsible accordion sidebar (off-canvas below 900px), school switcher, **Ask Kridaverse** assistant that answers from local data, tutorials, notifications, support chat |
 
 `/my-tasks` and `/scheduled-posts` show **Access Denied**, as they do in the original app for this role.
 

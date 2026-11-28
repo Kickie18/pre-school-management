@@ -5,7 +5,8 @@ import {
   InventoryItem, Invoice, LessonPlan, Notice, ParentNote, Program, SchoolProfile, Staff, Task,
 } from './models';
 
-const PREFIX = 'kriyo.v1.';
+const PREFIX = 'kridaverse.v1.';
+const LEGACY_PREFIX = 'kriyo.v1.';
 type AttendanceBook = Record<string, Record<string, AttendanceMark>>;
 
 export const uid = (p = 'id') => `${p}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
@@ -70,7 +71,7 @@ export class DataService {
   }
 
   resetDemo() {
-    Object.keys(localStorage).filter((k) => k.startsWith(PREFIX)).forEach((k) => localStorage.removeItem(k));
+    Object.keys(localStorage).filter((k) => k.startsWith(PREFIX) || k.startsWith(LEGACY_PREFIX)).forEach((k) => localStorage.removeItem(k));
     location.reload();
   }
 
@@ -85,8 +86,11 @@ export class DataService {
   private persist<T>(key: string, initial: T): WritableSignal<T> {
     let value = initial;
     try {
-      const raw = localStorage.getItem(PREFIX + key);
+      const storageKey = PREFIX + key;
+      const current = localStorage.getItem(storageKey);
+      const raw = current ?? localStorage.getItem(LEGACY_PREFIX + key);
       if (raw) value = JSON.parse(raw) as T;
+      if (current === null && raw !== null) localStorage.setItem(storageKey, raw);
     } catch { /* corrupted storage falls back to seed */ }
     const s = signal<T>(value);
     effect(() => {

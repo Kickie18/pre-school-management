@@ -1,5 +1,5 @@
 ---
-name: Kridashala (Kriyo console)
+name: Kridaverse
 description: Graphite & Evergreen, a calm instrument panel for the preschool day.
 colors:
   evergreen: "#0b7a68"
@@ -127,7 +127,7 @@ components:
     height: "36px"
 ---
 
-# Design System: Kridashala (Kriyo console)
+# Design System: Kridaverse
 
 ## Overview
 
@@ -177,7 +177,7 @@ Green, red, amber, blue and cyan each have a solid tone plus `-50` (wash) and `-
 - **Shell:** there is no sidebar.
   - A 56px sticky, frosted workspace header shows breadcrumbs (school switcher / module / page) and a command field (Ctrl K).
   - A 44px sticky contextual tab strip lists the current module's sibling pages.
-  - A floating graphite **dock** at bottom-center holds Home, Modules (app launcher), Ask Kriyo, Tutorials, notifications, theme, settings and support.
+  - A floating graphite **dock** at bottom-center holds Home, Modules (app launcher), Ask Kridaverse, Tutorials, notifications, theme, settings and support.
   - Content is capped at 1600px, with 24–28px gutters and 120px of bottom padding to clear the dock.
   - `--sticky-top` on `.app` exposes the header height (68px, or 112px when the tab strip shows) so page rails can stick beneath it.
 - **Page compositions** come from shared primitives in `src/styles.scss`:

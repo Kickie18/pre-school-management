@@ -72,7 +72,7 @@ export class Shell {
         : [{ id: g.path!, label: g.label, group: g.label, icon: g.icon, run: () => this.go(g.path!) }]),
     ];
     const actions = [
-      { id: 'ask', label: 'Ask Kriyo', group: 'Actions', icon: 'chat', run: () => this.askOpen.set(true) },
+      { id: 'ask', label: 'Ask Kridaverse', group: 'Actions', icon: 'chat', run: () => this.askOpen.set(true) },
       { id: 'tutorials', label: 'Tutorials', group: 'Actions', icon: 'play', run: () => this.tutorialsOpen.set(true) },
       { id: 'theme', label: this.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme', group: 'Actions', icon: this.theme() === 'dark' ? 'sun' : 'moon', run: () => this.toggleTheme() },
       { id: 'activity', label: 'View all activity', group: 'Actions', icon: 'history', run: () => this.go('/school-activity-log') },
@@ -120,12 +120,12 @@ export class Shell {
   protected readonly unread = signal(true);
 
   protected chat = signal<{ from: 'me' | 'bot'; text: string }[]>([
-    { from: 'bot', text: "Hi! I'm Kriyo, your school assistant. Ask me things like \"How many children are present today?\" or \"Show overdue fees\"." },
+    { from: 'bot', text: "Hi! I'm Kridaverse, your school assistant. Ask me things like \"How many children are present today?\" or \"Show overdue fees\"." },
   ]);
   protected chatInput = '';
 
   protected readonly tutorials = [
-    { title: 'Getting started with Kriyo', len: '3:12', icon: 'play' },
+    { title: 'Getting started with Kridaverse', len: '3:12', icon: 'play' },
     { title: 'Marking attendance in seconds', len: '1:48', icon: 'attendance' },
     { title: 'Sending diary notes & announcements', len: '2:30', icon: 'message' },
     { title: 'Sharing photos and albums', len: '2:05', icon: 'camera' },

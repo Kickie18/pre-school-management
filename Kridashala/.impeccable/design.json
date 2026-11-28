@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-11-26T23:05:00+05:30",
-  "title": "Design System: Kridashala (Kriyo console)",
+  "title": "Design System: Kridaverse",
   "extensions": {
     "colorMeta": {
       "evergreen": { "role": "primary", "displayName": "Evergreen", "tonalRamp": ["#e6f3f0", "#c9e6df", "#34c3a7", "#0b7a68", "#08604f"] },

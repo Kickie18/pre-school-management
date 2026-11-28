@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "kriyo-school": {
+    "kridaverse": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -65,10 +65,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "kriyo-school:build:production"
+              "buildTarget": "kridaverse:build:production"
             },
             "development": {
-              "buildTarget": "kriyo-school:build:development"
+              "buildTarget": "kridaverse:build:development"
             }
           },
           "defaultConfiguration": "development"

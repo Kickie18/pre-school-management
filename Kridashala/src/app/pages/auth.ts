@@ -21,8 +21,8 @@ export const COUNTRY_CODES = [
     <div class="auth-page">
       <div class="auth-card">
         <div class="auth-head">
-          <h1>Welcome to Kriyo!</h1>
-          <p>Log in with your Kriyo mobile app credentials</p>
+          <h1>Welcome to Kridaverse!</h1>
+          <p>Log in with your Kridaverse mobile app credentials</p>
         </div>
 
         <div class="role-tabs">
@@ -107,7 +107,7 @@ export class Login {
   template: `
     <div class="auth-page">
       <div class="auth-card">
-        <div class="auth-head"><h1>Create your account</h1><p>Register your school on Kriyo in under a minute</p></div>
+        <div class="auth-head"><h1>Create your account</h1><p>Register your school on Kridaverse in under a minute</p></div>
         <form (submit)="$event.preventDefault(); submit()">
           <label class="lbl" for="name">Your Name</label>
           <input class="plain" id="name" name="name" placeholder="Full name" [(ngModel)]="name" />

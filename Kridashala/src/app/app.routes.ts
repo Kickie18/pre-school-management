@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard, guestGuard } from './core/auth.service';
 
-const page = (title: string) => `${title} | Kriyo`;
+const page = (title: string) => `${title} | Kridaverse`;
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },

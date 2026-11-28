@@ -9,7 +9,7 @@ import { DataService } from '../core/data.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { style: 'display:inline-flex' },
   template: `
-    <svg [attr.width]="size()" [attr.height]="size()" viewBox="0 0 48 48" aria-label="Kriyo Logo">
+    <svg [attr.width]="size()" [attr.height]="size()" viewBox="0 0 48 48" aria-label="Kridaverse Logo">
       <path d="M24 40V22" fill="none" stroke="#34c3a7" stroke-width="3.5" stroke-linecap="round"/>
       <path d="M23 25C23 16.5 17 11 8 11c0 9 6 14.5 15 14z" fill="#34c3a7"/>
       <path d="M25 21.5C25 13.5 30.5 8 39.5 8c0 8.5-5.5 14-14.5 13.5z" fill="#8fe3d2"/>

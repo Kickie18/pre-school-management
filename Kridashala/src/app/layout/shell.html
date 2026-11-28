@@ -58,15 +58,15 @@
 
 <!-- Floating dock -->
 <nav class="dock" aria-label="Workspace">
-  <a class="dock-btn brand" routerLink="/home" aria-label="Kriyo home" title="Home" (click)="closeOverlays()"><app-logo [size]="24" /></a>
+  <a class="dock-btn brand" routerLink="/home" aria-label="Kridaverse home" title="Home" (click)="closeOverlays()"><app-logo [size]="24" /></a>
   <button class="dock-btn" [class.on]="launcherOpen()" (click)="toggleLauncher()" title="All modules" aria-label="All modules"><app-icon name="grid" /><span class="lbl">Modules</span></button>
   <button class="dock-btn only-sm" (click)="openPalette()" title="Search" aria-label="Search"><app-icon name="search" /></button>
   <span class="dock-sep"></span>
-  <button class="dock-btn ask" (click)="askOpen.set(true)" title="Ask Kriyo"><app-icon name="chat" /><span class="lbl">Ask Kriyo</span> <span class="beta">BETA</span></button>
+  <button class="dock-btn ask" (click)="askOpen.set(true)" title="Ask Kridaverse"><app-icon name="chat" /><span class="lbl">Ask Kridaverse</span> <span class="beta">BETA</span></button>
   <button class="dock-btn" (click)="tutorialsOpen.set(true)" title="Tutorials" aria-label="Tutorials"><app-icon name="play" /><span class="lbl">Tutorials</span></button>
   <span class="dock-sep"></span>
   <button class="dock-btn opt" title="AI Dashboard" aria-label="AI Dashboard" (click)="askOpen.set(true)"><app-icon name="bot" /></button>
-  <button class="dock-btn opt" title="What's new" aria-label="What's new" (click)="toast.info('You are on the latest version of Kriyo ✨')"><app-icon name="sparkles" /><span class="dot purple"></span></button>
+  <button class="dock-btn opt" title="What's new" aria-label="What's new" (click)="toast.info('You are on the latest version of Kridaverse ✨')"><app-icon name="sparkles" /><span class="dot purple"></span></button>
   <div class="rel">
     <button class="dock-btn" title="Notifications" aria-label="Notifications" (click)="toggleMenu('notif')"><app-icon name="bell" />@if (unread()) { <span class="dot red"></span> }</button>
     @if (menu() === 'notif') {
@@ -136,7 +136,7 @@
 
 @if (supportOpen()) {
   <div class="support-card">
-    <div class="support-head"><b>Kriyo Support</b><button class="icon-btn" (click)="supportOpen.set(false)" aria-label="Close"><app-icon name="close" /></button></div>
+    <div class="support-head"><b>Kridaverse Support</b><button class="icon-btn" (click)="supportOpen.set(false)" aria-label="Close"><app-icon name="close" /></button></div>
     <p>👋 Hi there! Need help? Our team typically replies within a few minutes.</p>
     <a class="btn btn-primary" href="mailto:support@example.com">Email support</a>
   </div>
@@ -145,7 +145,7 @@
 @if (askOpen()) {
   <div class="drawer-backdrop" (click)="askOpen.set(false)"></div>
   <aside class="drawer">
-    <div class="drawer-head"><span class="row"><app-icon name="sparkles" /><b>Ask Kriyo</b><span class="beta">BETA</span></span>
+    <div class="drawer-head"><span class="row"><app-icon name="sparkles" /><b>Ask Kridaverse</b><span class="beta">BETA</span></span>
       <button class="icon-btn" (click)="askOpen.set(false)" aria-label="Close"><app-icon name="close" /></button></div>
     <div class="drawer-body">
       @for (m of chat(); track $index) { <div class="bubble" [class.me]="m.from === 'me'">{{ m.text }}</div> }
