@@ -3,9 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { Icon } from '../shared/icon';
 import { ChildPicker, Empty, Modal, ProgramTabs } from '../shared/ui';
-import { DataService, todayIso, uid } from '../core/data.service';
+import { DataService, todayIso } from '../core/data.service';
 import { ToastService } from '../core/toast.service';
-import { AuthService } from '../core/auth.service';
 import { Conversation, Notice } from '../core/models';
 import { readFiles } from '../core/csv';
 
@@ -113,10 +112,10 @@ export class ParentNotes {
   protected readonly selectedId = signal<string | null>(null);
   protected readonly selected = computed(() => this.notes().find((n) => n.id === this.selectedId()) ?? this.notes()[0]);
 
-  reply(id: string) {
+  async reply(id: string) {
     const text = (this.drafts[id] ?? '').trim();
     if (!text) return;
-    this.data.parentNotes.update((l) => l.map((n) => (n.id === id ? { ...n, reply: text, repliedAt: new Date().toISOString() } : n)));
+    if (!(await this.data.replyToNote(id, text))) return;
     delete this.drafts[id];
     this.toast.show('Reply sent');
   }
@@ -205,19 +204,17 @@ export class StaffConnect {
     return { All: l.length, Group: l.filter((c) => c.kind === 'group').length, Broadcast: l.filter((c) => c.kind === 'broadcast').length } as Record<string, number>;
   });
 
-  send() {
-    const t = this.text.trim(); if (!t) return;
-    this.data.conversations.update((l) => l.map((c) => (c.id === this.active() ? { ...c, messages: [...c.messages, { from: 'me', text: t, at: new Date().toISOString() }] } : c)));
-    this.text = '';
+  async send() {
+    const t = this.text.trim(); const id = this.active(); if (!t || !id) return;
+    if (await this.data.sendMessage(id, t)) this.text = '';
   }
-  create() {
+  async create() {
     const ids = this.recipients();
     if (!ids.length || !this.firstMsg.trim()) { this.toast.error('Select recipients and write a message'); return; }
-    const names = ids.map((id) => this.data.staff().find((s) => s.id === id)?.name ?? '');
-    const title = this.kind === 'group' ? this.groupName.trim() || 'New group' : this.kind === 'broadcast' ? `Broadcast (${ids.length})` : names[0];
-    const c: Conversation = { id: uid('cv'), kind: this.kind, title, staffIds: ids, messages: [{ from: 'me', text: this.firstMsg.trim(), at: new Date().toISOString() }] };
-    this.data.conversations.update((l) => [c, ...l]);
-    this.active.set(c.id); this.newOpen.set(false); this.firstMsg = ''; this.groupName = ''; this.recipients.set([]);
+    if (this.kind === 'direct' && ids.length !== 1) { this.toast.error('A direct message needs exactly one recipient'); return; }
+    const id = await this.data.createConversation(this.kind, ids, this.groupName.trim(), this.firstMsg.trim());
+    if (!id) return;
+    this.active.set(id); this.newOpen.set(false); this.firstMsg = ''; this.groupName = ''; this.recipients.set([]);
     this.toast.show('Message sent');
   }
 }
@@ -338,7 +335,6 @@ export class StaffConnect {
 export class NoticeBoard {
   protected readonly data = inject(DataService);
   private readonly toast = inject(ToastService);
-  private readonly auth = inject(AuthService);
   protected readonly program = signal('all');
   protected readonly filter = signal('All');
   protected readonly q = signal('');
@@ -358,17 +354,17 @@ export class NoticeBoard {
   protected readonly inspectId = signal<string | null>(null);
   protected readonly inspected = computed(() => this.list().find((n) => n.id === this.inspectId()));
 
-  patch(id: string, p: Partial<Notice>) { this.data.notices.update((l) => l.map((n) => (n.id === id ? { ...n, ...p } : n))); }
+  async patch(id: string, p: { important?: boolean; archived?: boolean }) { await this.data.patchNotice(id, p); }
   togglePick(id: string) { this.picked.update((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id])); }
   toggleExpand(id: string) { this.expanded.update((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id])); }
   toggleProg(id: string) { const s = this.form.programIds; this.form.programIds = s.includes(id) ? s.filter((x) => x !== id) : [...s, id]; }
 
-  deleteSelected() {
+  async deleteSelected() {
     if (!this.deleteMode()) { this.deleteMode.set(true); this.toast.info('Select notices to delete'); return; }
     const ids = this.picked();
     if (!ids.length) { this.toast.error('No notices selected'); return; }
     if (!confirm(`Delete ${ids.length} notice(s)?`)) return;
-    this.data.notices.update((l) => l.filter((n) => !ids.includes(n.id)));
+    if (!(await this.data.deleteNotices(ids))) return;
     this.picked.set([]); this.deleteMode.set(false);
     this.toast.show('Notice(s) deleted');
   }
@@ -378,11 +374,10 @@ export class NoticeBoard {
       : { title: '', body: '', programIds: this.program() !== 'all' ? [this.program()] : [], important: false };
     this.editor.set(true);
   }
-  save() {
+  async save() {
     const f = this.form;
     if (!f.title.trim() || !f.body.trim() || !f.programIds.length) { this.toast.error('Title, programs and message are required'); return; }
-    if (this.editing) this.patch(this.editing, { ...f, title: f.title.trim() });
-    else this.data.notices.update((l) => [{ id: uid('n'), ...f, title: f.title.trim(), author: this.auth.user()?.name ?? 'You', at: new Date().toISOString(), archived: false }, ...l]);
+    if (!(await this.data.saveNotice(this.editing, { ...f, title: f.title.trim() }))) return;
     this.editor.set(false);
     this.toast.show(this.editing ? 'Notice updated' : 'Notice posted');
   }
@@ -462,6 +457,7 @@ export class Albums {
   protected readonly view = signal<string | null>(null);
   protected readonly photos = signal<string[]>([]);
   protected name = ''; protected progs: string[] = [];
+  private rawPhotos: File[] = [];
   protected readonly list = computed(() => this.data.albums().filter((a) => a.date >= this.from() && a.date <= this.to()));
   protected readonly current = computed(() => this.data.albums().find((a) => a.id === this.view()));
   protected readonly program = signal('all');
@@ -472,12 +468,22 @@ export class Albums {
     return c;
   });
 
-  async pick(files: FileList | null) { this.photos.set(await readFiles(files, 12)); }
-  create() {
+  async pick(files: FileList | null) {
+    this.rawPhotos = Array.from(files ?? []).filter((f) => /image\/(jpe?g|png|webp)/.test(f.type)).slice(0, 12);
+    if (this.rawPhotos.length < (files?.length ?? 0)) this.toast.error('Some files were skipped (JPG, PNG or WEBP only)');
+    this.photos.set(await readFiles(this.rawPhotos, 12));
+  }
+  async create() {
     if (!this.name.trim()) { this.toast.error('Album name is required'); return; }
-    this.data.albums.update((l) => [{ id: uid('al'), name: this.name.trim(), date: todayIso(), programIds: this.progs, photos: this.photos() }, ...l]);
-    this.name = ''; this.progs = []; this.photos.set([]); this.newOpen.set(false);
+    const urls = await this.data.upload(this.rawPhotos);
+    if (!urls) return;
+    if (!urls.length) { this.toast.error('Please choose at least one photo'); return; }
+    if (!(await this.data.createAlbum(this.name.trim(), this.progs, urls))) return;
+    this.name = ''; this.progs = []; this.photos.set([]); this.rawPhotos = []; this.newOpen.set(false);
     this.toast.show('Album created');
   }
-  remove(id: string) { this.data.albums.update((l) => l.filter((a) => a.id !== id)); this.view.set(null); this.toast.show('Album deleted'); }
+  async remove(id: string) {
+    if (!(await this.data.deleteAlbum(id))) return;
+    this.view.set(null); this.toast.show('Album deleted');
+  }
 }

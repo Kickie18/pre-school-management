@@ -5,7 +5,7 @@ import { filter, map } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { Icon } from '../shared/icon';
-import { Logo, Modal } from '../shared/ui';
+import { Modal } from '../shared/ui';
 import { NAV, NavItem } from '../core/nav';
 import { AuthService } from '../core/auth.service';
 import { DataService, todayIso } from '../core/data.service';
@@ -14,7 +14,7 @@ import { ToastService } from '../core/toast.service';
 @Component({
   selector: 'app-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, Logo, Modal, FormsModule, DatePipe],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, Modal, FormsModule, DatePipe],
   host: { '(document:keydown)': 'onGlobalKey($event)' },
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
@@ -74,6 +74,7 @@ export class Shell {
     const actions = [
       { id: 'ask', label: 'Ask Kridaverse', group: 'Actions', icon: 'chat', run: () => this.askOpen.set(true) },
       { id: 'tutorials', label: 'Tutorials', group: 'Actions', icon: 'play', run: () => this.tutorialsOpen.set(true) },
+      { id: 'support', label: 'Contact support', group: 'Actions', icon: 'message', run: () => this.supportOpen.set(true) },
       { id: 'theme', label: this.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme', group: 'Actions', icon: this.theme() === 'dark' ? 'sun' : 'moon', run: () => this.toggleTheme() },
       { id: 'activity', label: 'View all activity', group: 'Actions', icon: 'history', run: () => this.go('/school-activity-log') },
     ];
@@ -140,6 +141,16 @@ export class Shell {
   }
 
   logout() { this.auth.logout(); this.router.navigateByUrl('/school-login'); }
+
+  async switchSchool(id: string) {
+    this.menu.set(null);
+    if (id === this.auth.user()?.schoolId) return;
+    const err = await this.auth.switchSchool(id);
+    if (err) { this.toast.error(err); return; }
+    await this.data.ensureLoaded();
+    await this.router.navigateByUrl('/home');
+    this.toast.show(`Switched to ${this.auth.user()?.schoolName}`);
+  }
 
   sendChat() {
     const q = this.chatInput.trim();

@@ -16,9 +16,9 @@ Kridaverse is a school management console. Its modules are attendance, communica
 
 ## Operating Context
 
-- Angular 22 standalone components with signals. All data is fictional demo data kept in `localStorage`. There is no backend.
+- Angular 22 standalone components with signals. Data is loaded from and saved to the .NET API in `../Kridashala.Backend` (SQL Server); the dev server proxies `/api` and `/uploads`.
 - Pages are lazy-loaded from `src/app/app.routes.ts`. Shell navigation is defined in `src/app/core/nav.ts`.
-- Demo login: any 10-digit mobile number with a password of at least 4 characters, or OTP `1234`.
+- Demo login (Development): mobile `9876543210` with password `demo1234`, or OTP `1234`.
 
 ## Capabilities and Constraints
 
@@ -29,12 +29,12 @@ Kridaverse is a school management console. Its modules are attendance, communica
 ## Brand Commitments
 
 - Use the Kridaverse name consistently in UI copy.
-- The user pinned the design references: Linear, Notion, Stripe Dashboard, Vercel, Microsoft Fluent 2, and Atlassian. The target is modern enterprise SaaS.
-- The user explicitly asked for a dark-mode toggle.
+- Use a joyful, playful, modern preschool visual identity with bright, child-friendly colors and clear, accessible task surfaces.
+- Keep the dark-mode toggle and apply the same colorful identity to its theme.
 
 ## Evidence on Hand
 
-- Seed data lives in `src/app/core/seed.ts` and is fictional. No real testimonials, customers, or metrics exist, and none should be invented.
+- Demo data is seeded by the API's `DemoDataSeeder` and is fictional. No real testimonials, customers, or metrics exist, and none should be invented.
 
 ## Product Principles
 

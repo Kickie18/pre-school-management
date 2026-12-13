@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { Icon } from '../shared/icon';
 import { Empty, Modal } from '../shared/ui';
-import { DataService, todayIso, uid } from '../core/data.service';
+import { DataService, todayIso } from '../core/data.service';
 import { ToastService } from '../core/toast.service';
 import { Expense, ExpenseStatus, Invoice, InvoiceStatus } from '../core/models';
 import { downloadCsv, inr } from '../core/csv';
@@ -171,17 +171,14 @@ export class FeeInvoices {
   fmt = inr;
   statusLabel(s: string) { return INV_COLS.find((c) => c.key === s)?.label ?? s; }
   invoicesOf(pid: string) { return this.counted().filter((i) => i.programId === pid); }
-  markPaid(id: string) {
-    this.data.invoices.update((l) => l.map((i) => (i.id === id ? { ...i, status: 'paid', paid: i.amount } : i)));
-    this.toast.show('Invoice marked as paid');
+  async markPaid(id: string) {
+    if (await this.data.markInvoicePaid(id)) this.toast.show('Invoice marked as paid');
   }
   openNew() { this.form = { childId: '', title: 'Term Fees', amount: 0, dueDate: todayIso() }; this.formOpen.set(true); }
-  create() {
+  async create() {
     const c = this.data.children().find((x) => x.id === this.form.childId);
     if (!c || !c.programId || !(this.form.amount > 0)) { this.toast.error('Select a child (in a program) and enter an amount'); return; }
-    const n = this.data.invoices().length + 1;
-    this.data.invoices.update((l) => [...l, { id: uid('inv'), number: `INV-${String(n).padStart(4, '0')}`, childId: c.id, programId: c.programId!, title: this.form.title,
-      amount: +this.form.amount, paid: 0, status: this.form.dueDate < todayIso() ? 'overdue' : 'due', dueDate: this.form.dueDate, year: this.year() }]);
+    if (!(await this.data.createInvoice({ childId: c.id, title: this.form.title, amount: +this.form.amount, dueDate: this.form.dueDate, year: this.year() }))) return;
     this.formOpen.set(false); this.toast.show('Invoice created');
   }
   export() {
@@ -338,13 +335,13 @@ export class Expenses {
   });
   select(id: string) { this.selectedId.set(this.selectedId() === id ? null : id); }
   openNew() { this.form = this.blank(); this.formOpen.set(true); }
-  save() {
+  async save() {
     if (!this.form.name.trim() || !(this.form.amount > 0)) { this.toast.error('Expense name and amount are required'); return; }
-    this.data.expenses.update((l) => [{ id: uid('ex'), ...this.form, amount: +this.form.amount }, ...l]);
+    if (!(await this.data.addExpense({ ...this.form, amount: +this.form.amount }))) return;
     this.formOpen.set(false); this.toast.show('Expense added');
   }
-  patch(id: string, status: ExpenseStatus) { this.data.expenses.update((l) => l.map((e) => (e.id === id ? { ...e, status } : e))); }
-  remove(id: string) { if (confirm('Delete this expense?')) this.data.expenses.update((l) => l.filter((e) => e.id !== id)); }
+  patch(id: string, status: ExpenseStatus) { this.data.setExpenseStatus(id, status); }
+  remove(id: string) { if (confirm('Delete this expense?')) this.data.deleteExpense(id); }
   export() {
     downloadCsv('expenses.csv', [['Date', 'Expense', 'Amount', 'Payee', 'Category', 'Account', 'Method', 'Status'],
       ...this.filtered().map((e) => [e.date, e.name, e.amount, e.payee, e.category, e.account, e.method, e.status])]);

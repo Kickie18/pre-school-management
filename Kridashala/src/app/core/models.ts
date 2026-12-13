@@ -3,7 +3,7 @@ export type AttStatus = 'in' | 'out' | 'absent' | 'leave';
 export interface Program { id: string; name: string; }
 export interface Child {
   id: string; name: string; programId: string | null; gender: 'Male' | 'Female';
-  dob: string; bloodGroup: string; regId: string; parentName: string; parentRelation: 'FATHER' | 'MOTHER';
+  dob: string; bloodGroup: string; regId: string; parentName: string; parentRelation: 'FATHER' | 'MOTHER' | 'GUARDIAN';
   parentPhone: string; parentLoggedIn: boolean; status: 'active' | 'deactivated' | 'graduated' | 'archived';
   graduatedOn?: string; graduatedFrom?: string; deactivatedOn?: string;
 }
@@ -31,7 +31,7 @@ export interface Enquiry { id: string; name: string; childName: string; relation
 export interface CalEvent { id: string; title: string; date: string; programIds: string[]; description: string; color: string; }
 export interface InventoryItem { id: string; name: string; category: string; qty: number; cost: number; sell: number; }
 export interface Album { id: string; name: string; date: string; programIds: string[]; photos: string[]; }
-export interface Assessment { id: string; name: string; programId: string; scaleId: string; date: string; skills: string[]; scores: Record<string, Record<string, string>>; }
+export interface Assessment { id: string; name: string; programId: string; scaleId: string; date: string; skills: string[]; scores: Record<string, Record<string, string>>; /** skill name -> API skill id */ skillIds: Record<string, string>; }
 export interface AssessmentScale { id: string; name: string; levels: string[]; }
 export interface LessonPlan { id: string; title: string; programId: string; date: string; subject: string; objectives: string; status: 'draft' | 'published'; }
 export interface SchoolProfile {
@@ -39,3 +39,4 @@ export interface SchoolProfile {
   locality: string; city: string; state: string; pincode: string; country: string; logo?: string;
 }
 export interface Task { id: string; title: string; due: string; done: boolean; assignee: string; }
+export interface Subject { id: string; name: string; }

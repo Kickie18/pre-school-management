@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { NgTemplateOutlet } from '@angular/common';
 import { Icon } from '../shared/icon';
 import { ChildPicker, Modal } from '../shared/ui';
-import { DataService, uid } from '../core/data.service';
+import { DataService, apiTime } from '../core/data.service';
 import { ToastService } from '../core/toast.service';
 import { readFiles } from '../core/csv';
 
@@ -11,6 +11,9 @@ export type ActivityType = 'diary' | 'photos' | 'videos' | 'play' | 'observation
 
 const TITLES: Record<ActivityType, string> = {
   diary: 'Diary', photos: 'Photos', videos: 'Videos', play: 'Play and Learn', observation: 'Observation', star: 'Star', food: 'Food', sleep: 'Sleep', potty: 'Potty', health: 'Health',
+};
+const API_TYPES: Record<ActivityType, string> = {
+  diary: 'diary', photos: 'photos', videos: 'videos', play: 'playAndLearn', observation: 'observation', star: 'star', food: 'food', sleep: 'sleep', potty: 'potty', health: 'health',
 };
 
 @Component({
@@ -30,6 +33,8 @@ export class ActivityForm {
   protected readonly sub = signal<string>('');
   protected readonly files = signal<string[]>([]);
   protected readonly fileNames = signal<string[]>([]);
+  private readonly rawFiles = signal<File[]>([]);
+  protected readonly submitting = signal(false);
   protected readonly meals = signal<Record<string, string>>({});
   protected readonly tplOpen = signal(false);
   protected readonly addTplOpen = signal(false);
@@ -104,10 +109,12 @@ export class ActivityForm {
     const urls = await readFiles(ok, 10);
     this.files.update((f) => [...f, ...urls.map((u, i) => (isImg(ok[i]) ? u : ''))]);
     this.fileNames.update((n) => [...n, ...ok.slice(0, 10).map((f) => f.name)]);
+    this.rawFiles.update((r) => [...r, ...ok.slice(0, 10)]);
   }
   removeFile(i: number) {
     this.files.update((f) => f.filter((_, j) => j !== i));
     this.fileNames.update((f) => f.filter((_, j) => j !== i));
+    this.rawFiles.update((f) => f.filter((_, j) => j !== i));
   }
   drop(e: DragEvent) { e.preventDefault(); this.dragging = false; this.onFiles(e.dataTransfer?.files ?? null); }
 
@@ -125,9 +132,9 @@ export class ActivityForm {
     this.toast.info('Draft generated with AI ✨ — feel free to edit');
   }
   useTemplate(body: string) { this.details = body; this.tplOpen.set(false); }
-  saveTemplate() {
+  async saveTemplate() {
     if (!this.tplName.trim() || !this.details.trim()) { this.toast.error('Add a template name and some text first'); return; }
-    this.templates.update((t) => [...t, { id: uid('tpl'), name: this.tplName.trim(), body: this.details }]);
+    if (!(await this.data.addDiaryTemplate(this.tplName.trim(), this.details))) return;
     this.tplName = ''; this.addTplOpen.set(false);
     this.toast.show('Template saved');
   }
@@ -150,28 +157,31 @@ export class ActivityForm {
     return null;
   }
 
-  submit() {
+  async submit() {
     const err = this.validate();
     if (err) { this.toast.error(err); return; }
-    const t = this.type();
-    let title = this.choice().join(', ');
-    const tags = [...this.choice()];
-    if (t === 'food') { title = `${this.choice()[0]} (${this.foodSource})`; tags.push(...this.mealKeys().map((k) => `${k}: ${this.meals()[k]}`)); }
-    if (t === 'sleep') title = `Slept ${this.from} – ${this.to}`;
-    if (t === 'potty') title = `${this.sub()} – ${this.choice()[0]}`;
-    if (t === 'play') title = `${this.sub()} · ${title}`;
-    if (t === 'health' && this.choice()[0] === 'Growth') tags.push(`Height ${this.growth.height || '-'} cm`, `Weight ${this.growth.weight || '-'} kg`);
-    if (this.isMedia()) title = `${this.files().length} ${t === 'photos' ? 'photo(s)' : 'video(s)'} shared`;
-    this.data.addLog({
-      type: TITLES[t], title: title || TITLES[t], childIds: this.children(), details: this.details, by: 'You', tags,
-      media: t === 'photos' ? this.files().slice(0, 4) : undefined,
-    });
-    this.toast.show(t === 'observation' ? 'Observation saved' : `${TITLES[t]} sent to ${this.children().length} child(ren)'s parents`);
-    this.reset();
+    if (this.submitting()) return;
+    this.submitting.set(true);
+    try {
+      const t = this.type();
+      // Attachments are uploaded first; the activity stores their URLs.
+      const urls = await this.data.upload(this.rawFiles());
+      if (!urls) return;
+      const ok = await this.data.createActivity({
+        type: API_TYPES[t], childIds: this.children(), choices: this.choice(), subType: this.sub() || null,
+        details: this.details, fromTime: this.from ? apiTime(this.from) : null, toTime: this.to ? apiTime(this.to) : null,
+        foodSource: t === 'food' ? this.foodSource : null, meals: t === 'food' ? this.meals() : null,
+        growth: t === 'health' && this.choice()[0] === 'Growth' ? { heightCm: +this.growth.height || null, weightKg: +this.growth.weight || null } : null,
+        media: urls.map((url, i) => ({ url, fileName: this.fileNames()[i] })),
+      });
+      if (!ok) return;
+      this.toast.show(t === 'observation' ? 'Observation saved' : `${TITLES[t]} sent to ${this.children().length} child(ren)'s parents`);
+      this.reset();
+    } finally { this.submitting.set(false); }
   }
 
   reset() {
-    this.children.set([]); this.choice.set([]); this.sub.set(''); this.files.set([]); this.fileNames.set([]); this.meals.set({});
+    this.children.set([]); this.choice.set([]); this.sub.set(''); this.files.set([]); this.fileNames.set([]); this.rawFiles.set([]); this.meals.set({});
     this.details = ''; this.search = ''; this.from = ''; this.to = ''; this.growth = { height: '', weight: '' };
   }
 }

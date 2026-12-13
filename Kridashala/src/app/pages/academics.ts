@@ -3,9 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { Icon } from '../shared/icon';
 import { Empty, Modal, ProgramTabs } from '../shared/ui';
-import { DataService, todayIso, uid } from '../core/data.service';
+import { DataService, todayIso } from '../core/data.service';
 import { ToastService } from '../core/toast.service';
-import { LessonPlan } from '../core/models';
 
 /* ===================== LMS ===================== */
 @Component({
@@ -92,23 +91,26 @@ export class Lms {
   protected readonly tab = signal('Lesson Plans');
   protected readonly program = signal(this.data.programs()[0]?.id ?? '');
   protected readonly formOpen = signal(false);
-  protected readonly subjects = signal(['Math', 'Language', 'Science', 'Art', 'Music', 'Physical Education']);
+  protected readonly subjects = computed(() => this.data.subjects().map((s) => s.name));
   protected newSubject = '';
   protected form = { title: '', subject: 'Math', date: todayIso(), objectives: '' };
   protected readonly plans = computed(() => this.data.lessonPlans().filter((p) => p.programId === this.program()));
   protected readonly lanes = computed(() => (['draft', 'published'] as const).map((status) => ({ status, items: this.plans().filter((p) => p.status === status) })));
 
-  openNew() { this.form = { title: '', subject: this.subjects()[0], date: todayIso(), objectives: '' }; this.formOpen.set(true); }
-  save() {
+  openNew() { this.form = { title: '', subject: this.subjects()[0] ?? '', date: todayIso(), objectives: '' }; this.formOpen.set(true); }
+  async save() {
     if (!this.form.title.trim()) { this.toast.error('Title is required'); return; }
-    const p: LessonPlan = { id: uid('lp'), ...this.form, programId: this.program(), status: 'draft' };
-    this.data.lessonPlans.update((l) => [p, ...l]);
+    if (!(await this.data.addLessonPlan({ ...this.form, title: this.form.title.trim(), programId: this.program() }))) return;
     this.formOpen.set(false); this.toast.show('Lesson plan saved as draft');
   }
-  publish(id: string) { this.data.lessonPlans.update((l) => l.map((p) => (p.id === id ? { ...p, status: 'published' } : p))); this.toast.show('Published'); }
-  remove(id: string) { this.data.lessonPlans.update((l) => l.filter((p) => p.id !== id)); }
-  addSubject() { const s = this.newSubject.trim(); if (s && !this.subjects().includes(s)) this.subjects.update((x) => [...x, s]); this.newSubject = ''; }
-  removeSubject(s: string) { this.subjects.update((x) => x.filter((y) => y !== s)); }
+  async publish(id: string) { if (await this.data.publishLessonPlan(id)) this.toast.show('Published'); }
+  remove(id: string) { this.data.deleteLessonPlan(id); }
+  async addSubject() {
+    const s = this.newSubject.trim();
+    if (s && !this.subjects().includes(s) && !(await this.data.addSubject(s))) return;
+    this.newSubject = '';
+  }
+  removeSubject(s: string) { this.data.deleteSubject(s); }
 }
 
 /* ===================== Assessments ===================== */
@@ -236,19 +238,18 @@ export class Assessments {
   levels(id: string) { return this.data.scales().find((s) => s.id === id)?.levels ?? []; }
   scoredFor(cid: string) { return this.list().reduce((n, a) => n + Object.values(a.scores[cid] ?? {}).filter(Boolean).length, 0); }
   openNew() { this.form = { name: '', scaleId: this.data.scales()[0]?.id ?? '', template: this.templates()[0].name }; this.formOpen.set(true); }
-  save() {
+  async save() {
     if (!this.form.name.trim()) { this.toast.error('Name is required'); return; }
+    if (!this.form.scaleId) { this.toast.error('Add an assessment scale first'); return; }
     const skills = this.templates().find((t) => t.name === this.form.template)?.skills ?? [];
-    this.data.assessments.update((l) => [...l, { id: uid('as'), name: this.form.name.trim(), programId: this.program(), scaleId: this.form.scaleId, date: todayIso(), skills, scores: {} }]);
+    if (!(await this.data.createAssessment(this.form.name.trim(), this.program(), this.form.scaleId, skills))) return;
     this.formOpen.set(false); this.toast.show('Assessment created');
   }
-  score(aid: string, cid: string, skill: string, v: string) {
-    this.data.assessments.update((l) => l.map((a) => a.id !== aid ? a : { ...a, scores: { ...a.scores, [cid]: { ...(a.scores[cid] ?? {}), [skill]: v } } }));
-  }
-  addScale() {
+  score(aid: string, cid: string, skill: string, v: string) { this.data.setScore(aid, cid, skill, v); }
+  async addScale() {
     const levels = this.scaleForm.levels.split(',').map((s) => s.trim()).filter(Boolean);
     if (!this.scaleForm.name.trim() || levels.length < 2) { this.toast.error('Enter a name and at least two levels'); return; }
-    this.data.scales.update((l) => [...l, { id: uid('sc'), name: this.scaleForm.name.trim(), levels }]);
+    if (!(await this.data.addScale(this.scaleForm.name.trim(), levels))) return;
     this.scaleForm = { name: '', levels: '' }; this.toast.show('Scale added');
   }
 }

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Icon } from '../shared/icon';
+import { Scene } from '../shared/scene';
 import { AuthService } from '../core/auth.service';
 import { ToastService } from '../core/toast.service';
 
@@ -15,17 +16,18 @@ export const COUNTRY_CODES = [
 @Component({
   selector: 'app-login',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, RouterLink, Icon],
+  imports: [FormsModule, RouterLink, Icon, Scene],
   styleUrl: './auth.scss',
   template: `
     <div class="auth-page">
+      <div class="auth-art"><app-scene variant="auth" /></div>
       <div class="auth-card">
         <div class="auth-head">
           <h1>Welcome to Kridaverse!</h1>
           <p>Log in with your Kridaverse mobile app credentials</p>
         </div>
 
-        <div class="role-tabs">
+        <div class="role-tabs" [class.family]="role() === 'family'">
           <button type="button" [class.active]="role() === 'school'" (click)="role.set('school')"><app-icon name="school" [stroke]="1.8" />Schools</button>
           <button type="button" [class.active]="role() === 'family'" (click)="role.set('family')"><app-icon name="family" [stroke]="1.6" />Families</button>
         </div>
@@ -58,7 +60,7 @@ export const COUNTRY_CODES = [
 
           <div class="right"><button type="button" class="link-btn" (click)="otpMode.set(!otpMode())">{{ otpMode() ? 'Login with Password' : 'Login with OTP' }}</button></div>
           @if (error()) { <p class="err">{{ error() }}</p> }
-          <button class="login-btn" type="submit">LOGIN</button>
+          <button class="login-btn" type="submit" [disabled]="busy()">{{ busy() ? 'LOGGING IN…' : 'LOGIN' }}</button>
           <p class="foot">Don't have an account yet? <a routerLink="/register">Register</a></p>
         </form>
       </div>
@@ -76,6 +78,7 @@ export class Login {
   protected readonly otpSent = signal(false);
   protected readonly showPw = signal(false);
   protected readonly error = signal('');
+  protected readonly busy = signal(false);
   cc = 'IN91';
   mobile = '';
   password = '';
@@ -83,15 +86,20 @@ export class Login {
 
   digits(v: string) { return (v ?? '').replace(/\D/g, ''); }
 
-  sendOtp() {
+  async sendOtp() {
     if (!/^\d{10}$/.test(this.mobile)) { this.error.set('Please enter a valid 10-digit mobile number'); return; }
     this.error.set('');
+    const res = await this.auth.sendOtp(this.mobile);
+    if (res.error) { this.error.set(res.error); return; }
     this.otpSent.set(true);
-    this.toast.info('OTP sent! (Demo OTP: 1234)');
+    this.toast.info(res.devCode ? `OTP sent! (Demo OTP: ${res.devCode})` : 'OTP sent to your mobile');
   }
 
-  submit() {
-    const err = this.auth.login(this.mobile, this.otpMode() ? this.otp : this.password, this.role(), this.otpMode());
+  async submit() {
+    if (this.busy()) return;
+    this.busy.set(true);
+    const err = await this.auth.login(this.mobile, this.otpMode() ? this.otp : this.password, this.role(), this.otpMode());
+    this.busy.set(false);
     this.error.set(err ?? '');
     if (err) return;
     this.toast.show('Login successful!');
@@ -102,10 +110,11 @@ export class Login {
 @Component({
   selector: 'app-register',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, Scene],
   styleUrl: './auth.scss',
   template: `
     <div class="auth-page">
+      <div class="auth-art"><app-scene variant="auth" /></div>
       <div class="auth-card">
         <div class="auth-head"><h1>Create your account</h1><p>Register your school on Kridaverse in under a minute</p></div>
         <form (submit)="$event.preventDefault(); submit()">
@@ -136,11 +145,12 @@ export class Register {
   protected readonly error = signal('');
   cc = 'IN91'; name = ''; school = ''; mobile = ''; password = '';
 
-  submit() {
+  async submit() {
     if (!this.name.trim() || !this.school.trim()) { this.error.set('Please fill in your name and school name'); return; }
     if (!/^\d{10}$/.test(this.mobile)) { this.error.set('Please enter a valid 10-digit mobile number'); return; }
     if (this.password.length < 4) { this.error.set('Password must be at least 4 characters'); return; }
-    this.auth.register(this.name.trim(), this.mobile);
+    const err = await this.auth.register(this.name.trim(), this.school.trim(), this.mobile, this.password);
+    if (err) { this.error.set(err); return; }
     this.toast.show('Account created! Please log in.');
     this.router.navigateByUrl('/school-login');
   }

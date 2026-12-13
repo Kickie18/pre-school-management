@@ -4,21 +4,23 @@
   "title": "Design System: Kridaverse",
   "extensions": {
     "colorMeta": {
-      "evergreen": { "role": "primary", "displayName": "Evergreen", "tonalRamp": ["#e6f3f0", "#c9e6df", "#34c3a7", "#0b7a68", "#08604f"] },
-      "marigold": { "role": "secondary", "displayName": "Marigold", "tonalRamp": ["#fdf4df", "#f2b632", "#e5a00d", "#8a5a00"] },
-      "graphite-rail": { "role": "neutral", "displayName": "Graphite Rail", "tonalRamp": ["#090b0d", "#101418", "#171c21", "#1f262c"] },
-      "stone-canvas": { "role": "neutral", "displayName": "Stone Canvas", "tonalRamp": ["#ffffff", "#f6f7f6", "#f1f3f2", "#eceeed", "#e7eae8"] }
+      "sky": { "role": "primary accent", "displayName": "Sky Blue", "tonalRamp": ["#e8f7ff", "#c5edff", "#4fc3f7", "#0277bd", "#075985"] },
+      "sunshine": { "role": "warm accent", "displayName": "Sunshine Yellow", "tonalRamp": ["#fff9e6", "#ffedaa", "#ffd54f", "#e3aa00", "#624900"] },
+      "coral": { "role": "accent", "displayName": "Coral", "tonalRamp": ["#fff1ec", "#ffd2c5", "#ff8a65", "#d75c3a", "#9c3d20"] },
+      "mint": { "role": "positive accent", "displayName": "Mint", "tonalRamp": ["#eef8ed", "#d4efcf", "#81c784", "#4b8c51", "#28603b"] },
+      "lavender": { "role": "supporting accent", "displayName": "Lavender", "tonalRamp": ["#f6f1ff", "#e5dafa", "#b39ddb", "#7960a7", "#503c78"] },
+      "paper": { "role": "canvas", "displayName": "Warm Paper", "tonalRamp": ["#ffffff", "#fffaf3", "#f2faff", "#e7f5fe"] }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Home hero greeting only." },
-      "metric": { "displayName": "Metric", "purpose": "Measured or counted values in metric cards and totals." },
+      "display": { "displayName": "Nunito Display", "purpose": "Friendly page titles, the home greeting, and headline dashboard metrics." },
+      "metric": { "displayName": "Metric", "purpose": "Dense measured values and tabular details; dashboard headline metrics use Nunito with tabular numerals." },
       "inset-label": { "displayName": "Inset label", "purpose": "Floating label inside text controls." }
     },
     "shadows": [
-      { "name": "shadow-xs", "value": "0 1px 1px rgba(16,24,22,.04)", "purpose": "Inputs and outline buttons." },
-      { "name": "shadow-sm", "value": "0 1px 2px rgba(16,24,22,.05), 0 2px 6px -2px rgba(16,24,22,.06)", "purpose": "Cards at rest." },
-      { "name": "shadow", "value": "0 2px 4px -1px rgba(16,24,22,.05), 0 10px 24px -8px rgba(16,24,22,.12)", "purpose": "Hover lift." },
-      { "name": "shadow-lg", "value": "0 8px 16px -6px rgba(16,24,22,.10), 0 24px 48px -12px rgba(16,24,22,.20)", "purpose": "Overlays: dropdowns, modals, drawers, toasts." }
+      { "name": "shadow-xs", "value": "0 1px 2px rgba(42,75,100,.06)", "purpose": "Inputs and outline buttons." },
+      { "name": "shadow-sm", "value": "0 3px 8px -3px rgba(42,75,100,.12), 0 1px 2px rgba(42,75,100,.05)", "purpose": "Cards at rest." },
+      { "name": "shadow", "value": "0 8px 18px -8px rgba(42,75,100,.20), 0 3px 8px -4px rgba(42,75,100,.08)", "purpose": "Hover lift." },
+      { "name": "shadow-lg", "value": "0 18px 42px -18px rgba(42,75,100,.28), 0 8px 18px -10px rgba(42,75,100,.12)", "purpose": "Overlays: dropdowns, modals, drawers, toasts." }
     ],
     "motion": [
       { "name": "ease-out", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "All entrances and state changes." },
@@ -34,33 +36,33 @@
     ]
   },
   "components": [
-    { "name": "Primary Button", "kind": "button", "refersTo": "button-primary", "description": "The single primary action per surface.",
-      "html": "<button class=\"ds-btn\">Create Invoice</button>",
-      "css": ".ds-btn{height:36px;padding:0 14px;border:0;border-radius:8px;background:#0b7a68;color:#fff;font:560 14px Geist,system-ui,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(6,60,50,.25);transition:background .12s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:#08604f}.ds-btn:active{transform:translateY(1px)}" },
-    { "name": "Inset Field", "kind": "input", "refersTo": "input-inset-label", "description": "Floating inset label inside a text control.",
+    { "name": "Primary Button", "kind": "button", "refersTo": "button-primary", "description": "The single primary action per surface, using deep blue for readable contrast.",
+      "html": "<button class=\"ds-btn\">Mark attendance</button>",
+      "css": ".ds-btn{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#0277bd;color:#fff;font:800 15px Nunito,system-ui,sans-serif;box-shadow:0 8px 18px rgba(2,119,189,.22);transition:transform .18s ease,background .18s ease}.ds-btn:hover{background:#02669f;transform:translateY(-2px)}.ds-btn:active{transform:translateY(0)}" },
+    { "name": "Inset Field", "kind": "input", "refersTo": "input-inset-label", "description": "A friendly floating label inside a softly rounded text control.",
       "html": "<label class=\"ds-f\"><span>Child name</span><input placeholder=\" \"></label>",
-      "css": ".ds-f{position:relative;display:block;width:280px;font-family:Geist,system-ui,sans-serif}.ds-f span{position:absolute;top:7px;left:13px;font-size:11px;font-weight:600;color:#5b656b}.ds-f input{width:100%;height:50px;padding:18px 12px 0;border:1px solid #dbe0de;border-radius:8px;font-size:14px;outline:none}.ds-f input:focus{border-color:#0b7a68;box-shadow:0 0 0 3px rgba(11,122,104,.28)}.ds-f:focus-within span{color:#0b7a68}" },
-    { "name": "Program Chip", "kind": "chip", "refersTo": "chip", "description": "Program filter tabs; active inverts to ink.",
+      "css": ".ds-f{position:relative;display:block;width:280px;font-family:Nunito,system-ui,sans-serif}.ds-f span{position:absolute;top:7px;left:13px;font-size:11px;font-weight:700;color:#586b80}.ds-f input{width:100%;height:50px;padding:18px 12px 0;border:1px solid #dce8f1;border-radius:14px;font-size:14px;outline:none}.ds-f input:focus{border-color:#0277bd;box-shadow:0 0 0 3px rgba(79,195,247,.3)}.ds-f:focus-within span{color:#015985}" },
+    { "name": "Program Chip", "kind": "chip", "refersTo": "chip", "description": "Program filters use a soft sky-blue wash for the active selection.",
       "html": "<button class=\"ds-chip on\">Day care</button><button class=\"ds-chip\">Grade 1</button>",
-      "css": ".ds-chip{height:32px;padding:0 12px;margin-right:6px;border-radius:999px;border:1px solid #dbe0de;background:#fff;color:#353d42;font:540 13px Geist,system-ui,sans-serif}.ds-chip.on{background:#121619;border-color:#121619;color:#fff}" },
-    { "name": "Metric Card", "kind": "card", "refersTo": "card", "description": "Dashboard metric with tone tab, icon tile and mono value.",
+      "css": ".ds-chip{min-height:36px;padding:0 14px;margin-right:6px;border-radius:999px;border:1px solid #dce8f1;background:#fff;color:#34465b;font:700 14px Nunito,system-ui,sans-serif}.ds-chip.on{background:#e8f7ff;border-color:#81d4fa;color:#015985}" },
+    { "name": "Metric Card", "kind": "card", "refersTo": "card", "description": "A bright, spacious dashboard metric card with clear type and soft depth.",
       "html": "<div class=\"ds-stat\"><div class=\"l\">Present</div><div class=\"v\">18<small>82%</small></div></div>",
-      "css": ".ds-stat{position:relative;width:200px;padding:16px 18px 18px;background:#fff;border:1px solid #e7eae8;border-radius:18px;box-shadow:0 1px 2px rgba(16,24,22,.05),0 2px 6px -2px rgba(16,24,22,.06);font-family:Geist,system-ui,sans-serif}.ds-stat:before{content:'';position:absolute;left:18px;top:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:#17804c}.ds-stat .l{font-size:13px;color:#5b656b}.ds-stat .v{font:560 30px 'Geist Mono',monospace;letter-spacing:-.03em;margin-top:10px}.ds-stat small{font:500 13px Geist,sans-serif;color:#5b656b;margin-left:8px}" },
-    { "name": "Rail Item", "kind": "nav", "refersTo": "nav-item-active", "description": "Graphite rail entry with evergreen active indicator.",
-      "html": "<nav class=\"ds-rail\"><a class=\"on\">Attendance</a><a>Communication</a></nav>",
-      "css": ".ds-rail{width:220px;padding:8px 12px;background:#101418;border-radius:12px;font:500 13.5px Geist,system-ui,sans-serif}.ds-rail a{position:relative;display:flex;align-items:center;height:36px;padding:0 10px;border-radius:8px;color:#c5cdd1}.ds-rail a.on{background:#1f262c;color:#fff}.ds-rail a.on:before{content:'';position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#34c3a7}" }
+      "css": ".ds-stat{width:200px;padding:18px;background:#fff;border:1px solid #e7eef5;border-radius:24px;box-shadow:0 8px 24px rgba(47,76,108,.08);font-family:Nunito,system-ui,sans-serif}.ds-stat .l{font-size:14px;color:#607389}.ds-stat .v{font:800 30px Nunito,system-ui,sans-serif;letter-spacing:-.03em;margin-top:10px;color:#26384d}.ds-stat small{font:700 13px Nunito,system-ui,sans-serif;color:#0277bd;margin-left:8px}" },
+    { "name": "Launcher Item", "kind": "nav", "refersTo": "nav-item-active", "description": "A rounded module launcher item with a soft, colorful active state.",
+      "html": "<nav class=\"ds-launcher\"><a class=\"on\">Children</a><a>Attendance</a></nav>",
+      "css": ".ds-launcher{display:flex;gap:8px;padding:8px;background:#fffaf0;border-radius:18px;font:700 14px Nunito,system-ui,sans-serif}.ds-launcher a{display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;color:#42566e}.ds-launcher a.on{background:#e8f7ff;color:#015985}" }
   ],
   "narrative": {
-    "northStar": "Graphite & Evergreen",
-    "overview": "A calm instrument panel for the preschool day: a constant graphite rail, stone canvas, white hairline surfaces, one evergreen accent, and marigold kept for warm moments. Light and dark themes swap token values only.",
-    "keyCharacteristics": ["Graphite rail in both themes", "Single evergreen action color", "Geist with Geist Mono for metrics", "Inset floating labels via :has()", "Sticky-header zebra tables"],
+    "northStar": "Picture-Book Pages",
+    "overview": "A warm, welcoming preschool workspace with a bright top bar, colorful module launcher, storybook-inspired home, warm-paper surfaces, and playful pastel accents. Sky blue, sunshine yellow, coral, mint, and lavender bring energy while deep blue keeps primary actions readable. Light and dark themes retain the same friendly character.",
+    "keyCharacteristics": ["Bright responsive top-bar navigation", "Warm paper canvas and rounded white cards", "Sky blue, sunshine, coral, mint, and lavender accents", "Nunito headings and readable metric values", "Softly colored status chips and table rows"],
     "rules": [
-      { "name": "One Accent Rule", "body": "Evergreen is the only action color; status hues describe state only.", "section": "colors" },
-      { "name": "Rail Is Constant", "body": "The graphite rail does not invert with theme.", "section": "colors" },
-      { "name": "No 900s", "body": "The weight ceiling is 680; hierarchy comes from size and tracking.", "section": "typography" },
-      { "name": "Glass Has a Job", "body": "Blur only where content scrolls beneath chrome.", "section": "elevation" }
+      { "name": "Palette With Purpose", "body": "Use the five accent colors for illustration, gentle surface washes, and semantic statuses; deep blue backs primary actions.", "section": "colors" },
+      { "name": "Warm Paper Canvas", "body": "Keep light surfaces warm and open; preserve a blue-night palette in dark mode.", "section": "colors" },
+      { "name": "Nunito Voice", "body": "Use Nunito for friendly headings, controls, and metric values, with clear size and weight steps.", "section": "typography" },
+      { "name": "Soft, Useful Depth", "body": "Use offset soft shadows to distinguish cards and overlays, not as decoration.", "section": "elevation" }
     ],
-    "dos": ["Read all colors from tokens", "Use mono only for measured figures", "One primary action per surface"],
-    "donts": ["No gradients on buttons, text or avatars", "No colored border-left strips", "No accent-colored page titles", "Never re-theme user-picked data colors"]
+    "dos": ["Use the five-color palette for playful accents and illustrations", "Pair white action text with deep blue, not pastel fills", "Use rounded surfaces and generous spacing", "Keep user-picked data colors intact"],
+    "donts": ["No graphite navigation rail or evergreen-only controls", "No gradients behind small text", "No decorative colored border strips", "Never re-theme user-picked data colors"]
   }
 }

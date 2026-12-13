@@ -1,0 +1,51 @@
+﻿@host = http://localhost:5248
+@token = paste-accessToken-from-login
+
+### Login (school portal, demo admin seeded in Development)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "mobile": "9876543210", "portal": "school", "password": "demo1234" }
+
+### Request OTP (Development returns devCode = 1234)
+POST {{host}}/api/auth/otp
+Content-Type: application/json
+
+{ "mobile": "9876543210" }
+
+### Register a new school
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "name": "Anitha", "schoolName": "My Preschool", "mobile": "9123456789", "password": "secret12" }
+
+### Home dashboard
+GET {{host}}/api/dashboard
+Authorization: Bearer {{token}}
+
+### Programs
+GET {{host}}/api/programs
+Authorization: Bearer {{token}}
+
+### Active children
+GET {{host}}/api/children?status=active
+Authorization: Bearer {{token}}
+
+### Today's child attendance board
+GET {{host}}/api/attendance/child
+Authorization: Bearer {{token}}
+
+### Post a diary entry
+POST {{host}}/api/activities
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "type": "diary", "childIds": ["<child-id>"], "choices": ["Homework"], "details": "Practise letters A–E" }
+
+### School activity log (last 7 days)
+GET {{host}}/api/activity-logs
+Authorization: Bearer {{token}}
+
+### Fee summary
+GET {{host}}/api/invoices/summary?year=2026-27
+Authorization: Bearer {{token}}

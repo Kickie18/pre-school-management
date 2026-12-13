@@ -191,6 +191,11 @@ export class Attendance {
 
   constructor() {
     effect(() => { this.program(); untracked(() => this.selected.set([])); });
+    // Dates outside the preloaded 30-day window are fetched on demand.
+    effect(() => {
+      const d = this.date(); const kind = this.kind();
+      untracked(() => { if (!this.book()[d]) this.data.loadAttendanceRange(kind, d, d).catch(() => this.toast.error('Could not load attendance')); });
+    });
   }
 
   pct(n: number) { const t = this.people().length; return t ? Math.round((n / t) * 100) : 0; }
@@ -199,30 +204,22 @@ export class Attendance {
   toggleAll() { this.selected.set(this.allSelected() ? [] : this.filtered().map((p) => p.id)); }
   selectNotMarked() { this.selected.set(this.filtered().filter((p) => !this.marks()[p.id]).map((p) => p.id)); }
 
-  mark(status: AttStatus | null) {
+  async mark(status: AttStatus | null) {
     const ids = this.selected();
     if (!ids.length) return;
-    const t = this.fmtTime(this.time);
-    this.data.markAttendance(this.kind(), this.date(), ids, status, t);
-    if (status && this.kind() === 'child') {
-      this.data.addLog({ type: 'Attendance', title: `Checked-${status === 'in' ? 'In' : status === 'out' ? 'Out' : status === 'absent' ? 'Absent' : 'Leave'} at ${t}`, childIds: ids, details: '', by: 'You', tags: [] });
-    }
+    if (!(await this.data.markAttendance(this.kind(), this.date(), ids, status, this.time))) return;
     this.toast.show(status ? `${ids.length} marked ${LABEL[status]}` : `${ids.length} unmarked`);
     this.selected.set([]);
   }
 
-  exportReport() {
+  async exportReport() {
     const days: string[] = [];
     for (let d = new Date(this.repFrom); d <= new Date(this.repTo); d.setDate(d.getDate() + 1)) days.push(d.toLocaleDateString('en-CA'));
     if (!days.length) { this.toast.error('Invalid date range'); return; }
+    try { await this.data.loadAttendanceRange(this.kind(), this.repFrom, this.repTo); } catch { this.toast.error('Could not load attendance for the report'); return; }
     const rows = this.people().map((p) => [p.name, ...days.map((d) => (this.book()[d]?.[p.id] ? LABEL[this.book()[d][p.id].status] : '-'))]);
     downloadCsv(`attendance-${this.repFrom}-to-${this.repTo}.csv`, [['Name', ...days], ...rows]);
     this.reportOpen.set(false);
     this.toast.show('Report downloaded');
-  }
-
-  private fmtTime(hhmm: string) {
-    const [h, m] = hhmm.split(':').map(Number);
-    return `${String(((h + 11) % 12) + 1).padStart(2, '0')}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
   }
 }

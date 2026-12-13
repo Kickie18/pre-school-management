@@ -97,10 +97,13 @@ export class Invites {
   protected readonly shown = computed(() => this.rows().filter((r) =>
     (this.filter() === 'All' || (this.filter() === 'Logged In') === r.loggedIn) && r.name.toLowerCase().includes(this.q().toLowerCase())));
 
-  invite(r: InviteRow) { this.toast.show(`${r.loggedIn ? 'Re-invite' : 'Invite'} sent to +91 ${r.phone}`); }
-  bulk(re: boolean) {
-    const n = this.rows().filter((r) => r.loggedIn === re).length;
-    this.toast.show(n ? `${re ? 'Re-invites' : 'Invites'} sent to ${n} ${this.noun().toLowerCase()}(s)` : `No ${this.noun().toLowerCase()}s to ${re ? 're-invite' : 'invite'}`);
+  async invite(r: InviteRow) {
+    const msg = await this.data.sendInvite(this.kind(), r.id);
+    if (msg) this.toast.show(msg);
+  }
+  async bulk(re: boolean) {
+    const msg = await this.data.sendBulkInvites(this.kind(), re);
+    if (msg) this.toast.show(msg);
   }
 }
 
@@ -111,23 +114,24 @@ export class Invites {
   imports: [Icon, FormsModule, DatePipe],
   styles: `
     .tpls { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-    .idc { position: relative; width: 100%; max-width: 300px; margin: 0 auto; background: #fff; color: #121619; --muted: #5b656b; --border: #dbe0de; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); border: 2px solid transparent; cursor: pointer; transition: transform var(--dur) var(--ease-out), box-shadow var(--dur); }
+    .idc { position: relative; width: 100%; max-width: 300px; margin: 0 auto; background: #fff; color: #26364a; --muted: #586b80; --border: #d7e7f2; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); border: 2px solid transparent; cursor: pointer; transition: transform var(--dur) var(--ease-out), box-shadow var(--dur); }
     .idc:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
     .idc.sel { border-color: var(--green); }
-    .idc .check { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 8px; background: #0b7a68; color: #fff; display: grid; place-items: center; z-index: 2; }
+    .idc .check { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 11px; background: #0277bd; color: #fff; display: grid; place-items: center; z-index: 2; }
     .idc .check app-icon { width: 16px; height: 16px; }
     .band { padding: 18px 18px 54px; color: #fff; display: flex; gap: 12px; align-items: center; }
-    .band .sl { width: 42px; height: 42px; border-radius: 10px; background: rgba(255,255,255,.2); display: grid; place-items: center; overflow: hidden; }
-    .band .sl img { width: 100%; height: 100%; object-fit: cover; }
+    .band .sl { width: 42px; height: 42px; border-radius: 14px; background: rgba(255,255,255,.22); display: grid; place-items: center; overflow: hidden; }
+    .band .sl img { width: 100%; height: 100%; object-fit: contain; }
+    .band .sl:has(img) { width: 120px; flex: none; padding: 4px 8px; background: #fff; }
     .band b { font-size: 16px; display: block; } .band small { opacity: .85; font-size: 12px; }
     .pic { width: 84px; height: 84px; border-radius: 50%; background: #fff; margin: -44px auto 0; display: grid; place-items: center; box-shadow: 0 0 0 4px #fff, var(--shadow-sm); position: relative; }
     .pic span { width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; font-weight: 650; }
     .who { text-align: center; padding: 10px 16px 6px; } .who b { display: block; font-size: 16px; } .who small { color: var(--muted); }
     .rows { padding: 8px 18px 18px; font-size: 12px; } .rows div { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border); }
     .rows span:first-child { color: var(--muted); }
-    .t0 .band { background: #0b7a68; } .t0 .pic span { background: #e6f3f0; color: #0b7a68; }
-    .t1 .band { background: #101418; } .t1 .pic span { background: #eceeed; color: #101418; }
-    .t2 .band { background: #e5a00d; color: #241800; } .t2 .pic span { background: #fdf4df; color: #8a5a00; }
+    .t0 .band { background: #0277bd; } .t0 .pic span { background: #e1f5fe; color: #075985; }
+    .t1 .band { background: #ff8a65; color: #4e2a1b; } .t1 .pic span { background: #fff3ee; color: #9c3d20; }
+    .t2 .band { background: #ffd54f; color: #463100; } .t2 .pic span { background: #fff8df; color: #624900; }
     .print-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
     .tpls { grid-template-columns: 1fr; gap: 12px; padding: 4px; }
     .tpls .idc:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

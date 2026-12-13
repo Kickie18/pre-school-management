@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { Icon } from '../shared/icon';
 import { Empty, Modal, ProgramTabs } from '../shared/ui';
-import { DataService, todayIso, uid } from '../core/data.service';
+import { DataService, todayIso } from '../core/data.service';
 import { ToastService } from '../core/toast.service';
 import { Child, Driver, SchoolProfile as School, Staff } from '../core/models';
 import { downloadCsv } from '../core/csv';
@@ -71,20 +71,17 @@ export class Programs {
   protected share(id: string | null) { const t = this.data.activeChildren().length; return t ? (this.data.childrenIn(id).length / t) * 100 : 0; }
   openNew() { this.editingId = null; this.name = ''; this.formOpen.set(true); }
   edit(id: string, name: string) { this.editingId = id; this.name = name; this.formOpen.set(true); }
-  save() {
+  async save() {
     const n = this.name.trim();
     if (!n) { this.toast.error('Program name is required'); return; }
     if (this.data.programs().some((p) => p.name.toLowerCase() === n.toLowerCase() && p.id !== this.editingId)) { this.toast.error('A program with this name already exists'); return; }
-    if (this.editingId) this.data.programs.update((l) => l.map((p) => (p.id === this.editingId ? { ...p, name: n } : p)));
-    else this.data.programs.update((l) => [...l, { id: uid('p'), name: n }]);
+    if (!(await this.data.saveProgram(this.editingId, n))) return;
     this.formOpen.set(false); this.toast.show('Program saved');
   }
-  remove(id: string) {
+  async remove(id: string) {
     if (this.data.childrenIn(id).length) { this.toast.error('Move or untag the children in this program before deleting it'); return; }
     if (!confirm('Delete this program?')) return;
-    this.data.programs.update((l) => l.filter((p) => p.id !== id));
-    this.data.staff.update((l) => l.map((s) => ({ ...s, programIds: s.programIds.filter((x) => x !== id) })));
-    this.toast.show('Program deleted');
+    if (await this.data.deleteProgram(id)) this.toast.show('Program deleted');
   }
 }
 
@@ -224,22 +221,16 @@ export class ChildrenProfiles {
 
   blank() { return { name: '', gender: 'Female' as Child['gender'], dob: '', programId: '', bloodGroup: '--', parentName: '', parentRelation: 'MOTHER' as Child['parentRelation'], parentPhone: '' }; }
   openNew() { this.form = { ...this.blank(), programId: ['all', 'untagged'].includes(this.program()) ? '' : this.program() }; this.formOpen.set(true); }
-  save() {
+  async save() {
     const f = this.form;
     if (!f.name.trim() || !f.parentName.trim() || !/^\d{10}$/.test(f.parentPhone)) { this.toast.error('Child name, parent name and a valid 10-digit mobile are required'); return; }
-    const n = this.data.children().length + 1001;
-    this.data.children.update((l) => [...l, { id: uid('c'), regId: `KS${n}`, ...f, name: f.name.trim(), programId: f.programId || null, parentLoggedIn: false, status: 'active' as const }]
-      .sort((a, b) => a.name.localeCompare(b.name)));
+    if (!(await this.data.addChild({ ...f, name: f.name.trim(), parentName: f.parentName.trim() }))) return;
     this.formOpen.set(false); this.toast.show('Child added');
   }
-  move(id: string, programId: string) { this.data.children.update((l) => l.map((c) => (c.id === id ? { ...c, programId: programId || null } : c))); this.toast.show('Program updated'); }
-  setStatus(c: Child, status: Child['status']) {
+  async move(id: string, programId: string) { if (await this.data.moveChild(id, programId)) this.toast.show('Program updated'); }
+  async setStatus(c: Child, status: Child['status']) {
     if (!confirm(`${status === 'deactivated' ? 'Deactivate' : status === 'graduated' ? 'Graduate' : 'Archive'} ${c.name}?`)) return;
-    const today = todayIso();
-    this.data.children.update((l) => l.map((x) => (x.id !== c.id ? x : {
-      ...x, status, deactivatedOn: status === 'deactivated' ? today : x.deactivatedOn,
-      graduatedOn: status === 'graduated' ? today : x.graduatedOn, graduatedFrom: status === 'graduated' ? this.data.programName(x.programId) : x.graduatedFrom,
-    })));
+    if (!(await this.data.setChildStatus(c.id, status))) return;
     this.view.set(null); this.toast.show(`${c.name} ${status}`);
   }
   report() {
@@ -366,15 +357,14 @@ export class StaffProfiles {
   toggleProg(id: string) { const s = this.form.programIds; this.form.programIds = s.includes(id) ? s.filter((x) => x !== id) : [...s, id]; }
   openNew() { this.editingId = null; this.form = { name: '', designation: 'Teacher', phone: '', email: '', programIds: [] }; this.formOpen.set(true); }
   edit(s: Staff) { this.editingId = s.id; this.form = { name: s.name, designation: s.designation, phone: s.phone, email: s.email, programIds: [...s.programIds] }; this.formOpen.set(true); }
-  save() {
+  async save() {
     const f = this.form;
     if (!f.name.trim() || !/^\d{10}$/.test(f.phone)) { this.toast.error('Name and a valid 10-digit mobile are required'); return; }
     if (f.email && !/^\S+@\S+\.\S+$/.test(f.email)) { this.toast.error('Please enter a valid email'); return; }
-    if (this.editingId) this.data.staff.update((l) => l.map((s) => (s.id === this.editingId ? { ...s, ...f } : s)));
-    else this.data.staff.update((l) => [...l, { id: uid('s'), ...f, name: f.name.trim(), loggedIn: false }]);
+    if (!(await this.data.saveStaff(this.editingId, f))) return;
     this.formOpen.set(false); this.toast.show('Staff saved');
   }
-  remove(id: string) { if (confirm('Delete this staff profile?')) { this.data.staff.update((l) => l.filter((s) => s.id !== id)); this.toast.show('Staff deleted'); } }
+  async remove(id: string) { if (confirm('Delete this staff profile?') && (await this.data.deleteStaff(id))) this.toast.show('Staff deleted'); }
   export() {
     downloadCsv('staff.csv', [['Name', 'Designation', 'Programs', 'Phone', 'Email'],
       ...this.list().map((s) => [s.name, s.designation, s.programIds.map((p) => this.data.programName(p)).join('; '), s.phone, s.email])]);
@@ -391,11 +381,13 @@ export class StaffProfiles {
     .sec { scroll-margin-top: calc(var(--sticky-top, 72px) + 12px); }
     .hero { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
     .logo { width: 84px; height: 84px; border-radius: 22px; border: 1.5px dashed var(--border-strong); display: grid; place-items: center; overflow: hidden; background: var(--surface-2); font-size: 30px; font-weight: 650; color: var(--primary); flex: none; }
-    .logo img { width: 100%; height: 100%; object-fit: cover; }
+    .logo img { width: 100%; height: 100%; object-fit: contain; }
+    .logo:has(img) { width: 260px; padding: 10px 14px; background: #fff; }
     .cnt { color: var(--muted); font-weight: 600; font-size: 11px; }
     .rail-logo { display: flex; align-items: center; gap: 10px; padding: 4px 6px 2px; min-width: 0; }
     .rail-logo .avatar { flex: none; overflow: hidden; }
-    .rail-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .rail-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .rail-logo .avatar:has(img) { width: 110px; padding: 3px 6px; background: #fff; }
     .rail-logo b { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
     .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
@@ -472,12 +464,13 @@ export class SchoolProfile {
     const r = new FileReader(); r.onload = () => { this.f = { ...this.f, logo: r.result as string }; this.editing.set(true); }; r.readAsDataURL(file);
   }
   cancel() { this.f = { ...this.data.school() }; this.editing.set(false); }
-  save() {
+  async save() {
     const f = this.f;
     if (!f.name.trim() || !/^\d{10}$/.test(f.phone) || !f.locality.trim() || !f.city.trim() || !f.state.trim() || !f.pincode.trim()) {
       this.toast.error('Please fill all required fields (mobile must be 10 digits)'); return;
     }
-    this.data.school.set({ ...f }); this.editing.set(false); this.toast.show('School profile updated');
+    if (!(await this.data.saveSchool({ ...f }))) return;
+    this.f = { ...this.data.school() }; this.editing.set(false); this.toast.show('School profile updated');
   }
 }
 
@@ -580,14 +573,15 @@ export class DriverProfiles {
   });
   protected readonly current = computed(() => this.data.drivers().find((d) => d.id === this.sel()));
   protected form = { name: '', phone: '', license: '', routes: '' };
-  toggleCall(d: Driver) { this.data.drivers.update((l) => l.map((x) => (x.id === d.id ? { ...x, callParents: !x.callParents } : x))); }
-  save() {
+  toggleCall(d: Driver) { this.data.setDriverCallParents(d.id, !d.callParents); }
+  async save() {
     if (!this.form.name.trim() || !/^\d{10}$/.test(this.form.phone)) { this.toast.error('Name and a valid 10-digit mobile are required'); return; }
-    this.data.drivers.update((l) => [...l, { id: uid('d'), name: this.form.name.trim(), phone: this.form.phone, license: this.form.license, callParents: false,
-      routes: this.form.routes.split(',').map((r) => r.trim()).filter(Boolean), loggedIn: false }]);
+    const ok = await this.data.addDriver({ name: this.form.name.trim(), phone: this.form.phone, license: this.form.license,
+      routes: this.form.routes.split(',').map((r) => r.trim()).filter(Boolean) });
+    if (!ok) return;
     this.form = { name: '', phone: '', license: '', routes: '' }; this.formOpen.set(false); this.toast.show('Driver added');
   }
-  remove(id: string) { if (confirm('Delete this driver?')) this.data.drivers.update((l) => l.filter((d) => d.id !== id)); }
+  remove(id: string) { if (confirm('Delete this driver?')) this.data.deleteDriver(id); }
 }
 
 /* ===================== Deactivated / Graduated / Archived ===================== */
@@ -666,10 +660,15 @@ export class StatusProfiles {
   protected readonly emptyText = computed(() => this.status() === 'archived'
     ? "To archive children, go to Children Profiles and use the 'Archive' option on each child" : 'Profiles will appear here when their status changes.');
   protected togglePick(id: string) { this.picked.update((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; }); }
-  protected restorePicked() { for (const c of this.pickedList()) this.restore(c); this.picked.set(new Set()); }
-  restore(c: Child) {
-    this.data.children.update((l) => l.map((x) => (x.id === c.id ? { ...x, status: 'active' } : x)));
-    this.toast.show(`${c.name} restored`);
+  protected async restorePicked() {
+    const list = this.pickedList();
+    if (!list.length) return;
+    if (!(await this.data.restoreChildren(list.map((c) => c.id)))) return;
+    this.picked.set(new Set());
+    this.toast.show(`${list.length} profile(s) restored`);
+  }
+  async restore(c: Child) {
+    if (await this.data.restoreChildren([c.id])) this.toast.show(`${c.name} restored`);
   }
   export() {
     downloadCsv(`${this.status()}-profiles.csv`, [['Name', 'Gender', 'Program', 'Date'], ...this.list().map((c) => [c.name, c.gender, c.graduatedFrom ?? this.data.programName(c.programId), c.graduatedOn ?? c.deactivatedOn ?? ''])]);

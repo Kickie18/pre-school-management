@@ -1,82 +1,44 @@
 ---
 name: Kridaverse
-description: Graphite & Evergreen, a calm instrument panel for the preschool day.
+description: Picture-Book Pages, a bright and friendly workspace for preschool teams.
 colors:
-  evergreen: "#0b7a68"
-  evergreen-deep: "#08604f"
-  evergreen-wash: "#e6f3f0"
-  evergreen-night: "#34c3a7"
-  marigold: "#e5a00d"
-  marigold-ink: "#8a5a00"
-  marigold-wash: "#fdf4df"
-  graphite-rail: "#101418"
-  graphite-rail-raised: "#1f262c"
-  rail-text: "#c5cdd1"
-  rail-muted: "#7f8a90"
-  stone-canvas: "#f1f3f2"
-  surface: "#ffffff"
-  surface-sub: "#f6f7f6"
-  surface-press: "#eceeed"
-  ink: "#121619"
-  ink-soft: "#353d42"
-  ink-muted: "#5b656b"
-  hairline: "#dbe0de"
-  hairline-soft: "#e7eae8"
-  status-green: "#17804c"
-  status-red: "#c4363b"
-  status-amber: "#a86400"
-  status-blue: "#2c64cc"
-  status-cyan: "#0a6f82"
-  night-canvas: "#0b0e10"
-  night-surface: "#13171a"
-  night-ink: "#e7ecea"
+  sky: "#4FC3F7"
+  sunshine: "#FFD54F"
+  coral: "#FF8A65"
+  mint: "#81C784"
+  lavender: "#B39DDB"
+  action-blue: "#0277BD"
+  paper: "#FFFAF3"
+  ink: "#26364A"
 typography:
   display:
-    fontFamily: "Geist, Segoe UI Variable Text, system-ui, sans-serif"
-    fontSize: "clamp(30px, 3.4vw, 44px)"
-    fontWeight: 660
-    lineHeight: 1.1
+    fontFamily: "Nunito, Trebuchet MS, system-ui, sans-serif"
+    fontSize: "clamp(28px, 3vw, 36px)"
+    fontWeight: 900
+    lineHeight: 1.15
     letterSpacing: "-0.035em"
   page-title:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "23px"
-    fontWeight: 680
+    fontFamily: "Nunito, system-ui, sans-serif"
+    fontSize: "25px"
+    fontWeight: 900
     lineHeight: 1.25
     letterSpacing: "-0.025em"
-  section-title:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "16px"
-    fontWeight: 620
-    lineHeight: 1.25
-    letterSpacing: "-0.01em"
   body:
-    fontFamily: "Geist, system-ui, sans-serif"
+    fontFamily: "Nunito, system-ui, sans-serif"
     fontSize: "14px"
-    fontWeight: 400
-    lineHeight: 1.5
-  label:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "13px"
-    fontWeight: 560
-    lineHeight: 1.3
-  inset-label:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "11px"
     fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "0.01em"
+    lineHeight: 1.55
   metric:
     fontFamily: "Geist Mono, ui-monospace, monospace"
     fontSize: "30px"
-    fontWeight: 560
+    fontWeight: 600
     lineHeight: 1.1
-    letterSpacing: "-0.03em"
 rounded:
-  xs: "6px"
-  sm: "8px"
-  md: "12px"
-  lg: "18px"
-  xl: "22px"
+  xs: "8px"
+  sm: "12px"
+  md: "16px"
+  lg: "22px"
+  xl: "26px"
   pill: "999px"
 spacing:
   "1": "4px"
@@ -88,189 +50,73 @@ spacing:
   "8": "32px"
 components:
   button-primary:
-    backgroundColor: "{colors.evergreen}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.sm}"
-    height: "36px"
-    padding: "0 14px"
-  button-primary-hover:
-    backgroundColor: "{colors.evergreen-deep}"
-  button-outline:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    height: "36px"
-  chip:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink-soft}"
-    rounded: "{rounded.pill}"
-    height: "32px"
-  chip-active:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.surface}"
-  input:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
+    backgroundColor: "#0277BD"
+    textColor: "#FFFFFF"
+    rounded: "999px"
     height: "40px"
-  input-inset-label:
-    height: "50px"
-    padding: "18px 12px 0"
   card:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.lg}"
-    padding: "20px"
-  nav-item-active:
-    backgroundColor: "{colors.graphite-rail-raised}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.sm}"
-    height: "36px"
+    backgroundColor: "#FFFFFF"
+    rounded: "22px"
+  navigation:
+    backgroundColor: "#FFFFFF"
+    activeColor: "#0277BD"
+    rounded: "999px"
 ---
 
-# Design System: Kridaverse
+# Design System: Picture-Book Pages
 
 ## Overview
 
-**Graphite & Evergreen.** The console is a calm instrument panel for a busy preschool day. A dark graphite rail holds navigation in both themes. Work happens on a cool stone canvas with white surfaces, hairline borders and soft offset shadows. A single evergreen accent marks action and focus. Marigold appears only in warm moments: the greeting, stars, the school mark and "new" dots.
+Kridaverse should feel like a welcoming early-learning space translated into a modern school app. The visual world takes its cues from illustrated picture books: bright paper, clear chapter-like navigation, warm rounded type, and friendly scenes that make school work feel approachable. Expressive color belongs to the navigation, progress, and illustrations; teacher records, forms, and financial data stay calm and easy to scan.
 
-The system deliberately refuses the source app's look: violet gradients, pastel blobs, pink canvas, Lato at weight 900, and colored left-border cards. It runs in light and dark themes through `[data-theme]` on `<html>`. Every component reads CSS custom properties from `src/styles.scss`, so themes only swap values.
+The desktop shell uses a bright sticky top bar with the school switcher, breadcrumbs, search, module launcher, and support tools. On narrower screens, tools wrap into an accessible second row. The launcher unfolds below the header as colorful, labeled chapter cards. Page-level contextual tabs remain available for sibling routes.
 
 ## Colors
 
-### Primary
-- **Evergreen** `#0b7a68` (night `#34c3a7`): primary buttons, focus rings, active states, links, selection, the rail's active indicator.
-- **Evergreen wash** `#e6f3f0`: selected rows/cards, soft buttons, table row hover.
+The five user-pinned colors are the illustration and accent palette:
 
-### Secondary
-- **Marigold** `#e5a00d`, ink `#8a5a00`, wash `#fdf4df`: greeting pill, star ratings, school logo tile, "what's new" dot, informational notes. Never used for primary actions.
+- **Sky blue** `#4FC3F7`: primary illustration color, selected navigation washes, and soft data visualizations.
+- **Sunshine yellow** `#FFD54F`: warm highlights, reminders, and friendly brand accents.
+- **Coral** `#FF8A65`: attention and celebration details.
+- **Mint** `#81C784`: positive progress and nature-inspired accents.
+- **Lavender** `#B39DDB`: supporting navigation and learning details.
 
-### Neutral
-- **Graphite rail** `#101418`: navigation rail, toasts, the home hero, media covers, the support button. It is the same in both themes.
-- **Stone canvas** `#f1f3f2`, **surface** `#fff`, **surface-sub** `#f6f7f6`, **surface-press** `#eceeed`.
-- **Ink** `#121619` / soft `#353d42` / muted `#5b656b` (≥4.5:1 on white; placeholders use muted).
-- **Hairlines** `#dbe0de` / `#e7eae8`.
+Use the deep blue action color `#0277BD` with white text for high-contrast primary actions. Dark ink `#26364A` and muted ink `#586B80` keep body copy readable on paper and pastel surfaces. Pastel washes sit behind content rather than replacing its text color.
 
-### Status
-Green, red, amber, blue and cyan each have a solid tone plus `-50` (wash) and `-100` (border) steps. Badges, metric accents, attendance states and invoice states all use these tones. In dark mode the washes become 12% alpha tints.
+The light canvas is warm paper (`#FFFAF3`), with white reading surfaces and soft blue, yellow, coral, mint, or lavender tints. Status colors retain distinct accessible foregrounds and washes. User-selected calendar colors remain data and are not rewritten when the design changes.
 
-### Named Rules
-- **One Accent Rule.** Evergreen is the only action color. Status hues describe state; they never style primary buttons.
-- **Rail Is Constant.** The graphite rail does not invert with the theme. It is the product's anchor.
-- **Data Keeps Its Color.** Colors that users pick (calendar event swatches) are data and are never re-themed.
+The existing theme toggle remains functional. Dark mode uses a soft blue-night canvas, lifted blue surfaces, light text, and the same five accents; it does not revert to a black enterprise rail.
 
 ## Typography
 
-**Geist** handles all UI text, with variable weights from 400 to 700. **Geist Mono** is reserved for measured numbers: metric values, invoice totals and tutorial durations. Tables and dates use `tabular-nums`.
-
-### Hierarchy
-- Display (home hero): clamp 30–44px / 660 / -0.035em.
-- Page title: 23px / 680 / -0.025em, set in ink, never in an accent color.
-- Section title: 16px / 620, with a 17px evergreen icon.
-- Body: 14px / 1.5. Labels: 13px / 560. Inset labels: 11px / 600.
-- Table headers: 12px / 560, muted, sentence case.
-
-### Named Rules
-- **No 900s.** The heaviest weight in use is 680. Emphasis comes from size and tracking, not from bolding everything.
+Nunito is the rounded UI and display face, loaded as a real web font with system fallbacks. Headings and headline dashboard metrics use a confident weight and friendly tracking; summary figures sit on small pastel paper tabs with tabular numerals. Geist Mono remains reserved for dense measured values and tabular detail. Body and muted text maintain at least 4.5:1 contrast on their intended surfaces.
 
 ## Layout
 
-- **Shell:** there is no sidebar.
-  - A 56px sticky, frosted workspace header shows breadcrumbs (school switcher / module / page) and a command field (Ctrl K).
-  - A 44px sticky contextual tab strip lists the current module's sibling pages.
-  - A floating graphite **dock** at bottom-center holds Home, Modules (app launcher), Ask Kridaverse, Tutorials, notifications, theme, settings and support.
-  - Content is capped at 1600px, with 24–28px gutters and 120px of bottom padding to clear the dock.
-  - `--sticky-top` on `.app` exposes the header height (68px, or 112px when the tab strip shows) so page rails can stick beneath it.
-- **Page compositions** come from shared primitives in `src/styles.scss`:
-  - `.ws`: a 232px sticky left rail plus a canvas, with an optional `.ws-inspector`.
-  - `.split`: a master list plus a detail pane.
-  - `.bento`: a 12-column tile grid.
-  - `.card-grid`, `.timeline`, `.kanban`.
-  - `.composer`: numbered `.step` cards plus a sticky `.summary`.
-  - `.action-bar`: a floating graphite bar that appears only when something is selected.
-- **Page mapping:**
-  - Attendance, Notice Board, Children/Staff/Driver Profiles and Albums use a rail and canvas.
-  - Fee Invoices, Parent Notes and Assessments use master-detail.
-  - Enquiries and LMS use kanban.
-  - Activity logs use a timeline.
-  - Activity, Diary and Media forms use the step composer.
-- **Home is the admin analytics bento:** children attendance by program; fee collection with outstanding amounts by program; a "Needs attention" queue; staff attendance; school at a glance; the admissions funnel; upcoming events; and a recent-activity strip. Every figure is derived from the store.
-- Spacing runs on a 4pt scale (`--sp-1`…`--sp-10`). Sections sit 16–20px apart, and grids use 12–16px gaps.
+- The top navigation stays sticky and bright. Its home mark, school picker, route breadcrumb, command search, workspace tools, and account menu retain their existing actions.
+- The module launcher is a colorful, responsive grid of every existing module and route. Pastel chapter colors distinguish groups without hiding labels or active states.
+- The home greeting is an illustrated storybook scene. Existing attendance, fees, staffing, admissions, events, and activity data remain live and unchanged.
+- Dashboard headline metrics use restrained, sticker-like pastel tabs and rounded numerals to make school analytics feel handmade without reducing scanability.
+- Page structures retain their current task-oriented arrangements, with more breathing room, softer section groupings, and rounded surfaces.
+- Tables keep sticky headers, comfortable row spacing, subtle pastel alternation, readable badges, and clear hover/selection states.
+- Forms retain their current fields, validation, and flows with rounded controls and pastel focus rings.
+- At tablet and phone widths, the header tools remain reachable, content columns stack, and tables keep their horizontal-scroll behavior.
 
-### Named Rules
-- **No Stat Strip.** Pages never open with a row of metric cards. Counts live in the rail, an inline summary, or a bento tile.
-- **Dialogs Slide In.** Every `<app-modal>` renders as a full-height right-side inspector (520px, or 820px when `wide`), never as a centered box.
-- **Selection Summons Actions.** Bulk actions live in the floating `.action-bar` and appear only when something is selected.
+## Components and Motion
 
-## Elevation & Depth
+- Cards use 22–26px corners, fine borders, and soft offset shadows. Color washes are restrained to the card's illustration or accent role.
+- Buttons are rounded, have clear hover and pressed states, and preserve a visible keyboard focus ring.
+- Badges use high-contrast status text on light washes; status meaning is never conveyed by color alone.
+- The module launcher, support tools, and existing dialogs retain their actions and semantics with softer corners and colorful icon tiles.
+- The open-book dashboard illustration now lives inside an animated storybook scene (`app-scene`): a smiling sun with slowly turning rays, drifting clouds, twinkling stars, rolling hills, and a swaying kite on the home banner or a school bus driving along the road on the sign-in pages. Scene loops are transform/opacity only and sit behind content.
+- Home focal sequence: the banner settles in, a coral crayon underline draws beneath the user's name, dashboard tiles arrive as one staggered set (capped at ~0.6s), headline figures count up, and meters and bars "colour in" via clip-path. Tiles on the home dashboard opt into `.bento-playful` (doodle corner, accent lift, icon wiggle on hover); other bento pages are unchanged.
+- Sign-in pages: the Schools/Families selector uses a sliding indicator to show the portal change, the card pops in with soft sunshine and mint blobs behind it, and the login button carries a light sweep on hover.
+- Hover lifts and page transitions stay subtle. `prefers-reduced-motion` stops every loop and entrance, and count-ups render their final value immediately.
+- The same storybook language runs through every page (global "Playful theme" layer in `styles.scss`): page title bars (`.canvas-head`) are sky strips with a peeking, slowly turning sun, rolling hills and a crayon underline beneath the title; rail panels cycle sky/sun/lavender washes and slide in; canvas content, card grids, master lists, kanban lanes, timelines and the first table rows arrive as a short capped cascade; kanban lanes and step badges cycle the palette; pane and dialog headers share the sky gradient; empty-state icons float; primary buttons carry the sign-in sweep; chips and segmented toggles pop when selected; the active module tab gets a coral crayon underline.
+- Entrance animations use `animation-fill-mode: backwards` and skip `app-modal`, so no transform lingers on page containers and fixed-position slide-overs always cover the viewport.
 
-### Shadow Vocabulary
-- `--shadow-xs`: inputs, outline buttons.
-- `--shadow-sm`: cards, metric cards.
-- `--shadow`: hover lift.
-- `--shadow-lg`: dropdowns, modals, drawers, toasts.
+## Accessibility and Product Constraints
 
-All shadows use an offset with a soft blur and are tinted with graphite (`rgba(16,24,22,…)`). Dark mode uses deeper black shadows.
-
-### Named Rules
-- **Glass Has a Job.** Backdrop blur appears only where content scrolls beneath chrome: the topbar, the sticky attendance toolbar and modal scrims.
-
-## Shapes
-
-The radius scale is 6 / 8 / 12 / 18 / 22 px, plus pill. Controls use 8px, cards 18px, and modals, the hero and the drawer 22px. Chips are pills, while badges and status tags use 6px.
-
-## Components
-
-### Buttons
-- Primary: solid evergreen with an inset top highlight, 36px tall.
-- Outline: surface background with a hairline border.
-- Soft variants: wash background with a `-100` border.
-- Small buttons are 30px and large buttons 44px.
-- Every button presses down 1px on `:active`.
-
-### Chips
-- Pill-shaped, 32px tall, with a hairline border.
-- The active chip inverts to an ink background with surface-colored text.
-- Counts appear in mono inside a small tile.
-
-### Cards / Containers
-- 18px radius, hairline-soft border, `--shadow-sm`. Cards are never nested.
-- Metric cards carry a 28×3px tone tab at the top-left, an icon tile in the tone's wash, and a mono value.
-
-### Inputs / Fields
-- Controls are 40px with an 8px radius.
-- Focus shows an evergreen border plus a 3px ring.
-- Touched invalid fields turn red.
-- **Inset floating labels:** wherever a `.field` holds exactly a `label` followed by one `.input`, `.select` or `.textarea`, the label moves inside the control at 11px and the control grows to 50px. This is done purely with CSS `:has()`, so templates stay unchanged.
-
-### Tables
-- Sticky headers on `surface-sub`.
-- Zebra rows mixed at 55%.
-- Rows tint with evergreen wash on hover.
-- Numbers are tabular.
-- `.table-wrap` caps its height at 72vh so the sticky header engages.
-
-### Navigation
-- **Command palette (Ctrl/⌘ K):** searches every page plus shell actions. Arrow keys move, Enter runs, Esc closes.
-- **App launcher:** a masonry panel of all modules that rises above the dock. Each module has a graphite icon tile; the current module is tinted.
-- **Contextual tabs:** an evergreen underline scales in under the active tab.
-- **Dock buttons:** 40px with a 12px radius, lifting 2px on hover. The active dock button is raised graphite with an evergreen icon.
-
-### Feedback
-- Toasts are graphite pills at the top center, under the header, with a red inset edge for errors.
-- Empty states use a 56px icon tile inside a dashed halo.
-- `.skeleton` provides a shimmer for loading.
-
-## Do's and Don'ts
-
-### Do:
-- Read every color from tokens, so dark mode comes for free.
-- Use Geist Mono only for figures that are measured or counted.
-- Keep one primary action per surface.
-- Respect `prefers-reduced-motion`: animations collapse to ~0ms.
-
-### Don't:
-- Don't reintroduce gradients on buttons, text or avatars.
-- Don't use colored `border-left` strips on cards, alerts or list items.
-- Don't style page titles in the accent color.
-- Don't re-theme user-picked data colors.
-- Don't add eyebrow or kicker labels above headings.
+- Preserve all content, routes, APIs, forms, validation, permissions, state, and data flow.
+- Keep keyboard focus visible, touch targets comfortable, status labels explicit, and text contrast at WCAG AA levels.
+- Decoration never covers controls, competes with dense records, or introduces new product claims.

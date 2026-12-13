@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../shared/icon';
+import { Scene } from '../shared/scene';
+import { CountUp } from '../shared/count-up';
 import { AuthService } from '../core/auth.service';
 import { DataService, todayIso } from '../core/data.service';
 import { AttStatus } from '../core/models';
@@ -21,13 +23,34 @@ const tally = (ids: string[], marks: Record<string, { status: AttStatus }>): Tal
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, DatePipe, RouterLink],
+  imports: [Icon, DatePipe, RouterLink, Scene, CountUp],
   styles: `
-    .dash { display: flex; flex-direction: column; gap: 16px; }
-    .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 2px 2px 4px; }
-    .top h1 { font-size: var(--fs-2xl); font-weight: 680; letter-spacing: -.025em; }
-    .top p { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
-    .top .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+    .dash { display: flex; flex-direction: column; gap: 20px; }
+    .top { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; min-height: 236px;
+      padding: 30px 360px 72px 32px; border: 1px solid color-mix(in srgb, var(--sky) 30%, var(--border-2)); border-radius: 30px;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(255, 255, 255, .75) 0 14%, transparent 34%),
+        radial-gradient(circle at 92% 18%, rgba(255, 213, 79, .45) 0 9%, transparent 30%),
+        linear-gradient(162deg, #b9e7ff 0%, #d9e4ff 38%, #efe1ff 64%, #fff0c4 100%);
+      box-shadow: 0 18px 36px -22px rgba(2, 119, 189, .45), 0 3px 8px -3px rgba(42, 75, 100, .12); animation: hero-in .7s var(--ease-out) backwards; }
+    :host-context([data-theme='dark']) .top { border-color: var(--border); background:
+        radial-gradient(circle at 92% 18%, rgba(255, 213, 79, .2) 0 9%, transparent 30%), linear-gradient(162deg, #1d3d5f 0%, #2c2f63 55%, #3b3152 100%); }
+    .top > div { position: relative; z-index: 2; }
+    .top h1 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 900; letter-spacing: -.04em; line-height: 1.1; color: var(--text); text-wrap: balance; }
+    .top p { color: var(--text-2); font-size: 14.5px; font-weight: 700; margin-top: 10px; }
+    .top .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .top .acts .btn { box-shadow: 0 8px 16px -10px rgba(2, 119, 189, .6); }
+    .top .acts .btn-outline { background: rgba(255, 255, 255, .82); }
+    :host-context([data-theme='dark']) .top .acts .btn-outline { background: var(--surface); }
+    .hl { position: relative; display: inline-block; white-space: nowrap; }
+    .squiggle { position: absolute; left: -2%; bottom: -10px; width: 104%; height: 14px; overflow: visible; }
+    .squiggle path { fill: none; stroke: #FF8A65; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 220; stroke-dashoffset: 220; animation: draw .8s .45s var(--ease-out) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes hero-in { from { opacity: 0; transform: translateY(10px) scale(.99); } }
+
+    /* Tile cascade, doodle corners and hover play live in styles.scss (.bento). */
+    @keyframes color-in { from { clip-path: inset(0 100% 0 0 round 999px); } to { clip-path: inset(0 0 0 0 round 999px); } }
+    @keyframes bar-grow { from { transform: scaleX(0); } }
 
     .tile { gap: 14px; }
     .th { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -35,17 +58,18 @@ const tally = (ids: string[], marks: Record<string, { status: AttStatus }>): Tal
     .open:hover { color: var(--primary); background: var(--primary-50); text-decoration: none; }
     .open app-icon { width: 13px; height: 13px; }
 
-    .hero-num { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-    .hero-num b { font-family: var(--font-mono); font-size: 40px; font-weight: 560; letter-spacing: -.04em; line-height: 1; color: var(--text); }
+    .hero-num { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .hero-num b { display: inline-block; min-width: 1.6ch; padding: 3px 11px 5px; border-radius: 14px 10px 16px 11px; background: color-mix(in srgb, var(--tile-accent) 13%, var(--surface)); transform: rotate(-1.5deg); font-family: var(--font-sans); font-size: 42px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -.04em; line-height: 1; color: var(--tile-accent);
+      box-shadow: 0 6px 12px -8px color-mix(in srgb, var(--tile-accent) 60%, transparent); }
     .hero-num span { color: var(--muted); font-size: 13.5px; }
-    .delta { font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 6px; }
+    .delta { font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 999px; }
     .delta.good { background: var(--green-50); color: var(--green); } .delta.warn { background: var(--amber-50); color: var(--amber); } .delta.bad { background: var(--red-50); color: var(--red); }
 
-    .meter { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--surface-3); gap: 2px; }
+    .meter { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--surface-3); gap: 3px; animation: color-in 1s .55s var(--ease-out) both; }
     .meter i { display: block; height: 100%; min-width: 0; transition: flex-grow .6s var(--ease-out); }
     .legend { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
     @media (max-width: 700px) { .legend { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .lg { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border-2); }
+    .lg { display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; border-radius: 14px; background: color-mix(in srgb, var(--surface) 72%, var(--tile-wash)); border: 1px solid var(--border-2); }
     .lg span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
     .lg b { font-family: var(--font-mono); font-size: 17px; font-weight: 560; color: var(--text); }
     .sw { width: 8px; height: 8px; border-radius: 3px; flex: none; }
@@ -54,41 +78,45 @@ const tally = (ids: string[], marks: Record<string, { status: AttStatus }>): Tal
     .bar { display: grid; grid-template-columns: minmax(90px, 130px) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 13px; }
     .bar .nm { color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .bar .tr { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
-    .bar .tr i { display: block; height: 100%; border-radius: 999px; transition: width .6s var(--ease-out); }
+    .bar .tr i { display: block; width: 100%; height: 100%; border-radius: 999px; transform-origin: left center; transition: transform .6s var(--ease-out); animation: bar-grow .9s var(--ease-out) both; animation-delay: calc(.6s + var(--n, 0) * 70ms); }
     .bar .v { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-align: right; min-width: 64px; }
-    .sub { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+    .sub { font-size: 12px; font-weight: 800; letter-spacing: 0; color: var(--tile-accent); margin-top: 2px; }
 
-    .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .kpi { display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border-2); color: var(--text); }
-    .kpi:hover { border-color: var(--border); text-decoration: none; }
-    .kpi span { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
-    .kpi span app-icon { width: 14px; height: 14px; }
-    .kpi b { font-family: var(--font-mono); font-size: 22px; font-weight: 560; letter-spacing: -.03em; }
+    .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kpi { --k: var(--primary); --kw: var(--tile-sky); position: relative; display: flex; flex-direction: column; gap: 3px; padding: 14px; border-radius: 18px 18px 18px 6px; background: color-mix(in srgb, var(--kw) 70%, var(--surface)); border: 1px solid color-mix(in srgb, var(--k) 16%, var(--border-2)); color: var(--text); transition: transform var(--dur) var(--ease-out), box-shadow var(--dur); }
+    .kpi:nth-child(2) { --k: var(--amber); --kw: var(--tile-sun); } .kpi:nth-child(3) { --k: var(--coral-ink); --kw: var(--tile-coral); } .kpi:nth-child(4) { --k: var(--green); --kw: var(--tile-mint); }
+    .kpi:hover { text-decoration: none; transform: translateY(-3px) rotate(-.6deg); box-shadow: 0 12px 20px -14px var(--k); }
+    .kpi span { font-size: 12px; font-weight: 700; color: var(--muted); display: inline-flex; align-items: center; gap: 7px; }
+    .kpi span app-icon { width: 24px; height: 24px; padding: 5px; border-radius: 9px; background: var(--surface); color: var(--k); box-shadow: var(--shadow-xs); }
+    .kpi b { font-family: var(--font-sans); font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -.04em; color: var(--k); }
     .kpi small { font-size: 11.5px; color: var(--muted); }
 
     .att-list { display: flex; flex-direction: column; }
-    .att { display: flex; align-items: center; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--border-2); color: var(--text); }
+    .att { display: flex; align-items: center; gap: 12px; padding: 10px 8px; margin: 0 -8px; border-radius: 14px; border-bottom: 1px solid var(--border-2); color: var(--text); transition: background-color var(--dur) var(--ease-out); }
     .att:last-child { border-bottom: 0; }
-    .att:hover { text-decoration: none; background: var(--surface-2); }
-    .att .ic { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex: none; }
+    .att:hover { text-decoration: none; background: color-mix(in srgb, var(--tile-accent) 7%, var(--surface)); }
+    .att .ic { width: 34px; height: 34px; border-radius: 11px 11px 11px 4px; display: grid; place-items: center; flex: none; transition: transform var(--dur) var(--ease-out); }
+    .att:hover .ic { transform: rotate(-8deg) scale(1.08); }
     .att .ic app-icon { width: 16px; height: 16px; }
-    .att .tx { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 540; }
-    .att .tx small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
-    .att .n { font-family: var(--font-mono); font-size: 18px; font-weight: 560; }
-    .att .go { width: 14px; height: 14px; color: var(--muted-2); }
+    .att .tx { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 700; }
+    .att .tx small { display: block; color: var(--muted); font-weight: 600; font-size: 12px; }
+    .att .n { font-family: var(--font-sans); font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .att .go { width: 14px; height: 14px; color: var(--muted-2); transition: transform var(--dur) var(--ease-out); }
+    .att:hover .go { transform: translateX(3px); color: var(--primary); }
     .att.zero { opacity: .55; }
 
     .funnel { display: flex; flex-direction: column; gap: 6px; }
     .fn { display: grid; grid-template-columns: 84px minmax(0, 1fr) 36px; align-items: center; gap: 10px; font-size: 13px; color: var(--text-2); }
-    .fn .tr { height: 22px; border-radius: 7px; background: var(--surface-3); overflow: hidden; }
-    .fn .tr i { display: block; height: 100%; border-radius: 7px; }
+    .fn .tr { height: 22px; border-radius: 8px; background: var(--surface-3); overflow: hidden; }
+    .fn .tr i { display: block; height: 100%; border-radius: 8px; animation: color-in .9s var(--ease-out) both; animation-delay: calc(.65s + var(--n, 0) * 80ms); }
     .fn b { font-family: var(--font-mono); font-weight: 560; text-align: right; color: var(--text); }
 
     .evs { display: flex; flex-direction: column; gap: 2px; }
     .feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
     @media (max-width: 1100px) { .feed { grid-template-columns: 1fr; } }
     .ev { display: flex; align-items: center; gap: 12px; padding: 7px 0; }
-    .cal { width: 42px; flex: none; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); text-align: center; background: var(--surface); }
+    .cal { width: 44px; flex: none; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); text-align: center; background: var(--surface); box-shadow: var(--shadow-xs); transition: transform var(--dur) var(--ease-out); }
+    .ev:hover .cal { transform: rotate(-5deg) translateY(-2px); }
     .cal b { display: block; color: #fff; font-size: 9.5px; letter-spacing: .08em; padding: 2px 0; }
     .cal span { display: block; font-family: var(--font-mono); font-size: 16px; font-weight: 560; padding: 2px 0 4px; }
     .ev .t { font-size: 13.5px; font-weight: 560; line-height: 1.3; }
@@ -96,13 +124,20 @@ const tally = (ids: string[], marks: Record<string, { status: AttStatus }>): Tal
     .fi { border-bottom: 1px solid var(--border-2); }
     .fi b { font-weight: 600; }
     .none { color: var(--muted); font-size: 13px; padding: 8px 0; }
-    @media (max-width: 560px) { .hero-num b { font-size: 32px; } .bar { grid-template-columns: 84px minmax(0, 1fr) auto; } }
+    @media (max-width: 980px) { .top { padding-right: 230px; } .top app-scene ::ng-deep .sc-kite { display: none; } }
+    @media (max-width: 760px) {
+      .top { min-height: 0; padding: 24px 24px 70px; }
+      .top app-scene ::ng-deep :is(.sc-book, .sc-stars) { display: none; }
+      .top app-scene ::ng-deep .sc-sun { width: 64px; top: 10px; right: 12px; }
+    }
+    @media (max-width: 560px) { .hero-num b { font-size: 34px; } .bar { grid-template-columns: 84px minmax(0, 1fr) auto; } .top { padding: 22px 18px 66px; } .top .acts { margin-top: 14px; } }
   `,
   template: `
     <div class="dash">
       <div class="top">
+        <app-scene variant="hero" />
         <div>
-          <h1>{{ greeting() }}, {{ name() }}</h1>
+          <h1>{{ greeting() }}, <span class="hl">{{ name() }}<svg class="squiggle" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c30-8 62-8 96-2s70 5 98-3" /></svg></span></h1>
           <p>{{ now | date: 'EEEE, d MMMM y' }} · {{ data.school().name }}</p>
         </div>
         <div class="acts">
@@ -116,7 +151,7 @@ const tally = (ids: string[], marks: Record<string, { status: AttStatus }>): Tal
         <section class="tile span-5">
           <div class="th"><span class="tile-title"><app-icon name="baby" />Children attendance · today</span>
             <a class="open" routerLink="/children-attendance">Open <app-icon name="arrowRight" /></a></div>
-          <div class="hero-num"><b>{{ kidPct() }}%</b><span>present · {{ kids().in + kids().out }} of {{ kids().total }} children</span>
+          <div class="hero-num"><b [countUp]="kidPct()" suffix="%"></b><span>present · {{ kids().in + kids().out }} of {{ kids().total }} children</span>
             @if (kids().none) { <em class="delta warn">{{ kids().none }} not marked</em> } @else { <em class="delta good">All marked</em> }</div>
           <div class="meter" aria-hidden="true">
             <i [style.flex-grow]="kids().in" style="background:var(--green)"></i><i [style.flex-grow]="kids().out" style="background:var(--cyan)"></i>
@@ -133,7 +168,7 @@ const tally = (ids: string[], marks: Record<string, { status: AttStatus }>): Tal
           <div class="sub">By program</div>
           <div class="bars">
             @for (p of byProgram(); track p.id) {
-              <div class="bar"><span class="nm">{{ p.name }}</span><span class="tr"><i [style.width.%]="p.pct" style="background:var(--green)"></i></span><span class="v">{{ p.present }}/{{ p.total }}</span></div>
+              <div class="bar"><span class="nm">{{ p.name }}</span><span class="tr"><i [style.--n]="$index" [style.transform]="'scaleX(' + (p.pct / 100) + ')'" style="background:var(--green)"></i></span><span class="v">{{ p.present }}/{{ p.total }}</span></div>
             }
           </div>
         </section>
@@ -159,7 +194,7 @@ const tally = (ids: string[], marks: Record<string, { status: AttStatus }>): Tal
           <div class="sub">Outstanding by program</div>
           <div class="bars">
             @for (p of feesByProgram(); track p.id) {
-              <div class="bar"><span class="nm">{{ p.name }}</span><span class="tr"><i [style.width.%]="p.pct" style="background:var(--amber)"></i></span><span class="v">{{ short(p.owed) }}</span></div>
+              <div class="bar"><span class="nm">{{ p.name }}</span><span class="tr"><i [style.--n]="$index" [style.transform]="'scaleX(' + (p.pct / 100) + ')'" style="background:var(--amber)"></i></span><span class="v">{{ short(p.owed) }}</span></div>
             } @empty { <p class="none">No outstanding fees.</p> }
           </div>
         </section>
@@ -182,7 +217,7 @@ const tally = (ids: string[], marks: Record<string, { status: AttStatus }>): Tal
         <section class="tile span-4">
           <div class="th"><span class="tile-title"><app-icon name="users" />Staff attendance · today</span>
             <a class="open" routerLink="/staff-attendance">Open <app-icon name="arrowRight" /></a></div>
-          <div class="hero-num"><b>{{ staffAtt().in }}</b><span>of {{ staffAtt().total }} staff present</span></div>
+          <div class="hero-num"><b [countUp]="staffAtt().in"></b><span>of {{ staffAtt().total }} staff present</span></div>
           <div class="meter" aria-hidden="true">
             <i [style.flex-grow]="staffAtt().in" style="background:var(--green)"></i><i [style.flex-grow]="staffAtt().out" style="background:var(--cyan)"></i>
             <i [style.flex-grow]="staffAtt().absent" style="background:var(--red)"></i><i [style.flex-grow]="staffAtt().leave" style="background:var(--amber)"></i>
@@ -200,10 +235,10 @@ const tally = (ids: string[], marks: Record<string, { status: AttStatus }>): Tal
         <section class="tile span-4">
           <div class="th"><span class="tile-title"><app-icon name="school" />School at a glance</span></div>
           <div class="kpis">
-            <a class="kpi" routerLink="/children-profiles"><span><app-icon name="baby" />Students</span><b>{{ data.activeChildren().length }}</b><small>{{ data.programs().length }} programs</small></a>
-            <a class="kpi" routerLink="/staff-profiles"><span><app-icon name="users" />Staff</span><b>{{ data.staff().length }}</b><small>{{ ratio() }} children per staff</small></a>
-            <a class="kpi" routerLink="/parent-invite"><span><app-icon name="family" />Parents on app</span><b>{{ parentsPct() }}%</b><small>{{ parentsIn() }} of {{ data.activeChildren().length }} logged in</small></a>
-            <a class="kpi" routerLink="/driver-profiles"><span><app-icon name="truck" />Drivers</span><b>{{ data.drivers().length }}</b><small>{{ routes() }} routes</small></a>
+            <a class="kpi" routerLink="/children-profiles"><span><app-icon name="baby" />Students</span><b [countUp]="data.activeChildren().length"></b><small>{{ data.programs().length }} programs</small></a>
+            <a class="kpi" routerLink="/staff-profiles"><span><app-icon name="users" />Staff</span><b [countUp]="data.staff().length"></b><small>{{ ratio() }} children per staff</small></a>
+            <a class="kpi" routerLink="/parent-invite"><span><app-icon name="family" />Parents on app</span><b [countUp]="parentsPct()" suffix="%"></b><small>{{ parentsIn() }} of {{ data.activeChildren().length }} logged in</small></a>
+            <a class="kpi" routerLink="/driver-profiles"><span><app-icon name="truck" />Drivers</span><b [countUp]="data.drivers().length"></b><small>{{ routes() }} routes</small></a>
           </div>
         </section>
 
@@ -211,10 +246,10 @@ const tally = (ids: string[], marks: Record<string, { status: AttStatus }>): Tal
         <section class="tile span-4">
           <div class="th"><span class="tile-title"><app-icon name="phone" />Admissions pipeline</span>
             <a class="open" routerLink="/enquiries">Open <app-icon name="arrowRight" /></a></div>
-          <div class="hero-num"><b>{{ funnel().conv }}%</b><span>conversion · {{ funnel().total }} enquiries</span></div>
+          <div class="hero-num"><b [countUp]="funnel().conv" suffix="%"></b><span>conversion · {{ funnel().total }} enquiries</span></div>
           <div class="funnel">
             @for (f of funnel().rows; track f.label) {
-              <div class="fn"><span>{{ f.label }}</span><span class="tr"><i [style.width.%]="f.pct" [style.background]="f.color"></i></span><b>{{ f.n }}</b></div>
+              <div class="fn"><span>{{ f.label }}</span><span class="tr"><i [style.--n]="$index" [style.width.%]="f.pct" [style.background]="f.color"></i></span><b>{{ f.n }}</b></div>
             }
           </div>
         </section>

@@ -3,9 +3,9 @@ import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { Icon } from '../shared/icon';
 import { Empty, Modal } from '../shared/ui';
-import { DataService, todayIso, uid } from '../core/data.service';
+import { DataService, todayIso } from '../core/data.service';
 import { ToastService } from '../core/toast.service';
-import { CalEvent, Enquiry, EnquiryStatus, InventoryItem } from '../core/models';
+import { CalEvent, EnquiryStatus, InventoryItem } from '../core/models';
 import { downloadCsv, inr } from '../core/csv';
 
 /* ===================== Enquiries ===================== */
@@ -165,15 +165,14 @@ export class Enquiries {
 
   blank() { return { name: '', relation: 'Mother', childName: '', phone: '', address: '', programInterest: this.data.programs()[0]?.name ?? '', assignedTo: this.data.staff()[0]?.name ?? '', followup: '' }; }
   openNew() { this.form = this.blank(); this.formOpen.set(true); }
-  save() {
+  async save() {
     const f = this.form;
     if (!f.name.trim() || !f.childName.trim() || !/^\d{10}$/.test(f.phone)) { this.toast.error('Parent name, child name and a valid 10-digit phone are required'); return; }
-    const e: Enquiry = { id: uid('q'), ...f, status: 'open', labels: [], createdAt: new Date().toISOString(), notes: '' };
-    this.data.enquiries.update((l) => [e, ...l]);
+    if (!(await this.data.addEnquiry({ ...f, name: f.name.trim(), childName: f.childName.trim() }))) return;
     this.formOpen.set(false); this.toast.show('Enquiry added');
   }
-  patch(id: string, p: Partial<Enquiry>) { this.data.enquiries.update((l) => l.map((e) => (e.id === id ? { ...e, ...p } : e))); this.toast.show('Status updated'); }
-  remove(id: string) { if (confirm('Delete this enquiry?')) this.data.enquiries.update((l) => l.filter((e) => e.id !== id)); }
+  async patch(id: string, p: { status: EnquiryStatus }) { if (await this.data.setEnquiryStatus(id, p.status)) this.toast.show('Status updated'); }
+  remove(id: string) { if (confirm('Delete this enquiry?')) this.data.deleteEnquiry(id); }
   copyForm() {
     const link = `${location.origin}/enquiry-form`;
     navigator.clipboard?.writeText(link).then(() => this.toast.show('Enquiry form link copied'), () => this.toast.info(link));
@@ -292,7 +291,7 @@ export class Calendar {
   protected readonly data = inject(DataService);
   private readonly toast = inject(ToastService);
   protected readonly dows = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
-  protected readonly colors = ['#8b5cf6', '#0891b2', '#059669', '#d97706', '#e11d48', '#2563eb'];
+  protected readonly colors = ['#4FC3F7', '#FFD54F', '#FF8A65', '#81C784', '#B39DDB', '#0277BD'];
   protected readonly todayStr = todayIso();
   protected readonly cursor = signal(this.firstOfMonth(new Date()));
   protected readonly prog = signal('all');
@@ -300,7 +299,7 @@ export class Calendar {
   protected readonly picked = signal<string[]>([]);
   protected readonly formOpen = signal(false);
   protected editingId: string | null = null;
-  protected form = { title: '', date: '', programIds: [] as string[], description: '', color: '#8b5cf6' };
+  protected form = { title: '', date: '', programIds: [] as string[], description: '', color: '#B39DDB' };
 
   protected readonly monthLabel = computed(() => this.cursor().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }));
   protected readonly cells = computed(() => {
@@ -319,20 +318,22 @@ export class Calendar {
   eventsOn(iso: string) { return this.visible().filter((e) => e.date === iso); }
   toggleProg(id: string) { const s = this.form.programIds; this.form.programIds = s.includes(id) ? s.filter((x) => x !== id) : [...s, id]; }
   togglePick(id: string) { this.picked.update((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id])); }
-  openNew(date: string) { this.editingId = null; this.form = { title: '', date, programIds: this.prog() !== 'all' ? [this.prog()] : this.data.programs().map((p) => p.id), description: '', color: '#8b5cf6' }; this.formOpen.set(true); }
+  openNew(date: string) { this.editingId = null; this.form = { title: '', date, programIds: this.prog() !== 'all' ? [this.prog()] : this.data.programs().map((p) => p.id), description: '', color: '#B39DDB' }; this.formOpen.set(true); }
   edit(e: CalEvent) { this.editingId = e.id; this.form = { title: e.title, date: e.date, programIds: [...e.programIds], description: e.description, color: e.color }; this.formOpen.set(true); }
-  save() {
+  async save() {
     if (!this.form.title.trim() || !this.form.date) { this.toast.error('Title and date are required'); return; }
-    if (this.editingId) this.data.events.update((l) => l.map((e) => (e.id === this.editingId ? { ...e, ...this.form } : e)));
-    else this.data.events.update((l) => [...l, { id: uid('ev'), ...this.form, title: this.form.title.trim() }]);
+    if (!(await this.data.saveEvent(this.editingId, this.form))) return;
     this.formOpen.set(false); this.toast.show(this.editingId ? 'Event updated' : 'Event added');
   }
-  removeOne() { this.data.events.update((l) => l.filter((e) => e.id !== this.editingId)); this.formOpen.set(false); this.toast.show('Event deleted'); }
-  toggleDelete() {
+  async removeOne() {
+    if (!this.editingId || !(await this.data.deleteEvents([this.editingId]))) return;
+    this.formOpen.set(false); this.toast.show('Event deleted');
+  }
+  async toggleDelete() {
     if (!this.deleting()) { this.deleting.set(true); this.toast.info('Click events to select them for deletion'); return; }
     const ids = this.picked();
     if (!ids.length) { this.toast.error('No events selected'); return; }
-    this.data.events.update((l) => l.filter((e) => !ids.includes(e.id)));
+    if (!(await this.data.deleteEvents(ids))) return;
     this.picked.set([]); this.deleting.set(false); this.toast.show(`${ids.length} event(s) deleted`);
   }
 }
@@ -432,17 +433,16 @@ export class Inventory {
   });
   protected readonly shown = computed(() => this.list().filter((i) => this.cat() === 'all' || i.category === this.cat()));
 
-  adjust(i: InventoryItem, d: number) { this.data.inventory.update((l) => l.map((x) => (x.id === i.id ? { ...x, qty: Math.max(0, x.qty + d) } : x))); }
+  adjust(i: InventoryItem, d: number) { this.data.adjustStock(i.id, d); }
   openNew() { this.editingId = null; this.form = { name: '', category: 'Stationery', qty: 0, cost: 0, sell: 0 }; this.formOpen.set(true); }
   edit(i: InventoryItem) { this.editingId = i.id; this.form = { name: i.name, category: i.category, qty: i.qty, cost: i.cost, sell: i.sell }; this.formOpen.set(true); }
-  save() {
+  async save() {
     if (!this.form.name.trim()) { this.toast.error('Item name is required'); return; }
-    const v = { ...this.form, qty: +this.form.qty, cost: +this.form.cost, sell: +this.form.sell };
-    if (this.editingId) this.data.inventory.update((l) => l.map((x) => (x.id === this.editingId ? { ...x, ...v } : x)));
-    else this.data.inventory.update((l) => [...l, { id: uid('inv'), ...v }]);
+    const v = { ...this.form, name: this.form.name.trim(), qty: +this.form.qty, cost: +this.form.cost, sell: +this.form.sell };
+    if (!(await this.data.saveInventoryItem(this.editingId, v))) return;
     this.formOpen.set(false); this.toast.show('Item saved');
   }
-  remove(id: string) { if (confirm('Delete this item?')) this.data.inventory.update((l) => l.filter((x) => x.id !== id)); }
+  remove(id: string) { if (confirm('Delete this item?')) this.data.deleteInventoryItem(id); }
   export() {
     downloadCsv('inventory.csv', [['Item', 'Category', 'Quantity', 'Cost', 'Selling'], ...this.list().map((i) => [i.name, i.category, i.qty, i.cost, i.sell])]);
     this.toast.show('Inventory exported');

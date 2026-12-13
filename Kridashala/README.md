@@ -1,17 +1,25 @@
 # Kridaverse School Management
 
-An Angular 22 school management app with a login screen, sidebar/header shell, and every module in the navigation. All data is **fictional demo data** stored in the browser (`localStorage`). There is no backend.
+An Angular 22 school management app with a login screen, sidebar/header shell, and every module in the navigation. All data comes from the .NET 8 + EF Core REST API in [`../Kridashala.Backend`](../Kridashala.Backend/README.md) (SQL Server, code-first migrations).
 
 ## Run
 
+Start the API first, then the UI. The dev server proxies `/api` and `/uploads` to `http://localhost:5248` (see `proxy.conf.json`).
+
 ```bash
+# terminal 1 – API (Development: migrates LocalDB and seeds demo data)
+cd ../Kridashala.Backend
+dotnet run --project src/Kridashala.Api --launch-profile http
+
+# terminal 2 – UI
 npm install
 npm start          # http://localhost:4200
 npm run build      # production build → dist/kridaverse
 ```
 
-**Demo login:** any 10-digit mobile number with a password of 4+ characters. You can also use **Login with OTP** with OTP `1234`.
-To restore the seed data, open the avatar menu and choose **Reset demo data**.
+**Demo login (Schools tab):** mobile `9876543210`, password `demo1234`. You can also use **Login with OTP** (OTP `1234` in Development).
+Use **Reload data** in the avatar menu to refetch everything from the server. To reset the demo data, drop the `KridashalaDb` database and restart the API.
+The **Families** tab only accepts parent accounts and points them to the parent app. Parents are served by the API's `/api/family/*` endpoints.
 
 ## What's included
 
@@ -37,7 +45,7 @@ To restore the seed data, open the avatar menu and choose **Reset demo data**.
 
 ```
 src/app/
-  core/     data.service.ts (signal store + localStorage), seed.ts, models.ts, auth, toast, nav, csv helpers
+  core/     api.ts (HttpClient wrapper, JWT interceptor), data.service.ts (signal store loaded from / saved to the API), models.ts, auth, toast, nav, csv helpers
   shared/   icon.ts (inline SVG icons), ui.ts (modal, program tabs, child picker, empty/denied states)
   layout/   shell (sidebar + header + assistant)
   pages/    one file per module group; routes are lazy-loaded in app.routes.ts
