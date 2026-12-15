@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MediaUrlPipe } from '../core/api';
 import { DatePipe } from '@angular/common';
 import { Icon } from '../shared/icon';
 import { ChildPicker, Empty, Modal, ProgramTabs } from '../shared/ui';
@@ -387,7 +388,7 @@ export class NoticeBoard {
 @Component({
   selector: 'app-albums',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, ProgramTabs, FormsModule, DatePipe, Empty, Modal],
+  imports: [Icon, ProgramTabs, FormsModule, DatePipe, Empty, Modal, MediaUrlPipe],
   styles: `
     .albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
     .album { position: relative; display: block; width: 100%; padding: 0; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border-2); background: var(--surface); text-align: left; color: var(--text);
@@ -419,7 +420,7 @@ export class NoticeBoard {
           <div class="albums">
             @for (a of shown(); track a.id) {
               <button class="album" (click)="view.set(a.id)">
-                <div class="cover">@if (a.photos[0]) { <img [src]="a.photos[0]" [alt]="a.name" /> } @else { <app-icon name="image" /> }</div>
+                <div class="cover">@if (a.photos[0]) { <img [src]="a.photos[0] | mediaUrl" [alt]="a.name" /> } @else { <app-icon name="image" /> }</div>
                 <div class="info"><b>{{ a.name }}</b><span class="muted small">{{ a.date | date: 'd MMM y' }} · {{ a.photos.length }} photos</span></div>
               </button>
             }
@@ -441,7 +442,7 @@ export class NoticeBoard {
     }
     @if (current(); as a) {
       <app-modal [title]="a.name" wide (closed)="view.set(null)">
-        <div class="gallery">@for (p of a.photos; track $index) { <img [src]="p" alt="" /> }</div>
+        <div class="gallery">@for (p of a.photos; track $index) { <img [src]="p | mediaUrl" alt="" /> }</div>
         @if (!a.photos.length) { <p class="muted">This album has no photos.</p> }
         <ng-container footer><button class="btn btn-danger-soft" (click)="remove(a.id)"><app-icon name="trash" />Delete album</button></ng-container>
       </app-modal>

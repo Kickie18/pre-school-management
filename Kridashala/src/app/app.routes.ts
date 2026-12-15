@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, guestGuard } from './core/auth.service';
+import { authGuard, familyGuard, guestGuard } from './core/auth.service';
 
 const page = (title: string) => `${title} | Kridaverse`;
 
@@ -7,6 +7,7 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   { path: 'school-login', title: page('Login'), canActivate: [guestGuard], loadComponent: () => import('./pages/auth').then((m) => m.Login) },
   { path: 'register', title: page('Register'), canActivate: [guestGuard], loadComponent: () => import('./pages/auth').then((m) => m.Register) },
+  { path: 'family', title: page('Family'), canActivate: [familyGuard], loadComponent: () => import('./pages/family').then((m) => m.Family) },
   {
     path: '',
     canActivate: [authGuard],

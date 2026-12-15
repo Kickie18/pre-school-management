@@ -10,6 +10,7 @@ import { NAV, NavItem } from '../core/nav';
 import { AuthService } from '../core/auth.service';
 import { DataService, todayIso } from '../core/data.service';
 import { ToastService } from '../core/toast.service';
+import { AssistantData, Reply, STARTER_QUESTIONS, ask as askAssistant } from '../core/assistant';
 
 @Component({
   selector: 'app-shell',
@@ -33,6 +34,9 @@ export class Shell {
   protected readonly paletteIndex = signal(0);
   private readonly paletteInput = viewChild<ElementRef<HTMLInputElement>>('paletteInput');
   protected readonly askOpen = signal(false);
+  protected readonly botTyping = signal(false);
+  private readonly chatBody = viewChild<ElementRef<HTMLElement>>('chatBody');
+  private readonly chatField = viewChild<ElementRef<HTMLInputElement>>('chatField');
   protected readonly tutorialsOpen = signal(false);
   protected readonly supportOpen = signal(false);
   protected readonly theme = signal<'light' | 'dark'>(
@@ -88,6 +92,12 @@ export class Shell {
 
   constructor() {
     effect(() => { if (this.paletteOpen()) setTimeout(() => this.paletteInput()?.nativeElement.focus()); });
+    effect(() => { if (this.askOpen()) setTimeout(() => this.chatField()?.nativeElement.focus()); });
+    effect(() => {
+      this.chat(); this.botTyping();
+      const el = this.chatBody()?.nativeElement;
+      if (el) setTimeout(() => el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }));
+    });
   }
 
   go(path: string) { this.closeOverlays(); this.router.navigateByUrl(path); }
@@ -114,16 +124,20 @@ export class Shell {
 
   onGlobalKey(e: KeyboardEvent) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (this.paletteOpen()) this.paletteOpen.set(false); else this.openPalette(); }
-    else if (e.key === 'Escape') this.closeOverlays();
+    else if (e.key === 'Escape') {
+      if (!this.paletteOpen() && !this.launcherOpen() && !this.menu()) this.askOpen.set(false);
+      this.closeOverlays();
+    }
   }
 
   protected readonly notifications = computed(() => this.data.logs().slice(0, 6));
   protected readonly unread = signal(true);
 
-  protected chat = signal<{ from: 'me' | 'bot'; text: string }[]>([
-    { from: 'bot', text: "Hi! I'm Kridaverse, your school assistant. Ask me things like \"How many children are present today?\" or \"Show overdue fees\"." },
+  protected chat = signal<ChatMessage[]>([
+    { from: 'bot', text: "Hi! I'm Kridaverse, your school assistant. I answer from your school's live data, right here in the browser. Ask about fees, attendance, enquiries, birthdays and more." },
   ]);
   protected chatInput = '';
+  protected readonly suggestions = STARTER_QUESTIONS;
 
   protected readonly tutorials = [
     { title: 'Getting started with Kridaverse', len: '3:12', icon: 'play' },
@@ -152,38 +166,36 @@ export class Shell {
     this.toast.show(`Switched to ${this.auth.user()?.schoolName}`);
   }
 
-  sendChat() {
-    const q = this.chatInput.trim();
+  sendChat() { this.ask(this.chatInput); }
+
+  ask(text: string) {
+    const q = text.trim();
     if (!q) return;
     this.chat.update((c) => [...c, { from: 'me', text: q }]);
     this.chatInput = '';
-    const answer = this.answer(q.toLowerCase());
-    setTimeout(() => this.chat.update((c) => [...c, { from: 'bot', text: answer }]), 450);
+    let reply: Reply;
+    try { reply = askAssistant(q, this.assistantData()); }
+    catch (e) { console.error(e); reply = { text: 'Sorry, something went wrong while looking that up.' }; }
+    this.pendingReplies++;
+    this.botTyping.set(true);
+    setTimeout(() => {
+      this.botTyping.set(--this.pendingReplies > 0);
+      this.chat.update((c) => [...c, { from: 'bot', ...reply }]);
+    }, 450);
   }
+  private pendingReplies = 0;
 
-  /** Tiny rule-based assistant over the local data. */
-  private answer(q: string): string {
+  openFromChat(path: string) { this.askOpen.set(false); this.go(path); }
+
+  /** Snapshot of the loaded school data for the in-browser assistant. */
+  private assistantData(): AssistantData {
     const d = this.data;
-    const today = todayIso();
-    const att = Object.values(d.childAttendance()[today] ?? {});
-    if (q.includes('present') || q.includes('attendance')) {
-      const p = att.filter((a) => a.status === 'in').length;
-      return `Today ${p} of ${d.activeChildren().length} children are marked present, ${att.filter((a) => a.status === 'absent').length} absent and ${d.activeChildren().length - att.length} not marked yet.`;
-    }
-    if (q.includes('overdue') || q.includes('fee') || q.includes('invoice')) {
-      const o = d.invoices().filter((i) => i.status === 'overdue');
-      return `There are ${o.length} overdue invoices totalling ₹${o.reduce((s, i) => s + i.amount - i.paid, 0).toLocaleString('en-IN')}. Open Accounts → Fee Invoices for details.`;
-    }
-    if (q.includes('enquir')) {
-      const e = d.enquiries();
-      return `You have ${e.length} enquiries — ${e.filter((x) => x.status === 'open').length} open and ${e.filter((x) => x.status === 'enrolled').length} enrolled.`;
-    }
-    if (q.includes('staff')) return `There are ${d.staff().length} staff members across ${d.programs().length} programs.`;
-    if (q.includes('child') || q.includes('student')) return `${d.activeChildren().length} active children are enrolled across ${d.programs().length} programs.`;
-    if (q.includes('event') || q.includes('calendar')) {
-      const up = d.events().filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
-      return up ? `Next event: "${up.title}" on ${up.date}.` : 'No upcoming events on the calendar.';
-    }
-    return "I can help with attendance, fees, enquiries, staff, children and events. Try asking \"How many children are present today?\"";
+    return {
+      today: todayIso(), programs: d.programs(), children: d.children(), staff: d.staff(), invoices: d.invoices(), expenses: d.expenses(),
+      enquiries: d.enquiries(), events: d.events(), inventory: d.inventory(), tasks: d.tasks(), notices: d.notices(), parentNotes: d.parentNotes(),
+      childAttendance: d.childAttendance(), staffAttendance: d.staffAttendance(),
+    };
   }
 }
+
+type ChatMessage = { from: 'me' } & Pick<Reply, 'text'> | { from: 'bot' } & Reply;

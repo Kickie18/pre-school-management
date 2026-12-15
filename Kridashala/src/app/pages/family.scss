@@ -1,0 +1,30 @@
+:host { display: block; min-height: 100dvh; color: var(--text); }
+.family { max-width: 760px; margin: auto; padding: max(24px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom)); }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; img { flex: none; width: 56px; height: 56px; object-fit: contain; } }
+.header p, .school-name, .meta { color: var(--text-2); }
+.header p { margin: 0 0 4px; font-weight: 800; }
+h1 { margin: 0; font-size: 25px; line-height: 1.2; }
+h2 { font-size: var(--fs-xl); margin: 24px 0 12px; }
+h3 { font-size: var(--fs-lg); margin: 0 0 6px; }
+p { line-height: 1.5; overflow-wrap: anywhere; }
+.school { margin-top: 16px; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0 12px; }
+button, select, textarea { font: inherit; }
+button, select { min-height: 44px; }
+button { cursor: pointer; }
+.tabs button, .secondary { border: 1px solid var(--border-strong); color: var(--text); background: var(--surface); border-radius: 999px; padding: 8px 16px; white-space: nowrap; font-weight: 700; }
+.tabs button.active, .primary { background: var(--primary); color: var(--on-primary); border: 1px solid var(--primary); }
+button:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+button:disabled { opacity: .6; cursor: wait; }
+article, form, .state { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin: 10px 0; box-shadow: var(--shadow-sm); }
+article p { margin: 6px 0; white-space: pre-wrap; }
+article.row { display: flex; justify-content: space-between; gap: 12px; }
+.meta { font-size: var(--fs-sm); }
+.badge { font-size: var(--fs-xs); color: var(--coral-ink); background: var(--tile-coral); border-radius: 999px; padding: 4px 8px; }
+label { display: block; font-weight: 700; margin: 12px 0 6px; }
+select, textarea { display: block; width: 100%; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 10px; }
+textarea { resize: vertical; }
+.primary { border-radius: 999px; min-height: 44px; padding: 10px 20px; margin-top: 12px; font-weight: 800; }
+.error { color: var(--red); }
+a { color: var(--primary); }

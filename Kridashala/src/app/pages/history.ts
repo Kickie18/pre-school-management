@@ -5,6 +5,7 @@ import { Icon } from '../shared/icon';
 import { Empty, ProgramTabs } from '../shared/ui';
 import { DataService, todayIso } from '../core/data.service';
 import { ActivityLog } from '../core/models';
+import { MediaUrlPipe } from '../core/api';
 
 const TYPE_STYLE: Record<string, { icon: string; color: string; bg: string }> = {
   Attendance: { icon: 'attendance', color: 'var(--blue)', bg: 'var(--blue-50)' },
@@ -27,7 +28,7 @@ const shiftDays = (n: number) => { const d = new Date(); d.setDate(d.getDate() +
 @Component({
   selector: 'app-school-activity-log',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, FormsModule, DatePipe, Empty],
+  imports: [Icon, FormsModule, DatePipe, Empty, MediaUrlPipe],
   styleUrl: './history.scss',
   template: `
     <div class="ws" [class.with-inspector]="!!selected()">
@@ -98,7 +99,7 @@ const shiftDays = (n: number) => { const d = new Date(); d.setDate(d.getDate() +
                 <dt><app-icon name="user" /></dt><dd>{{ l.by }}</dd>
                 <dt></dt><dd><span class="badge badge-green">Sent</span></dd>
               </dl>
-              @if (l.media?.length) { <div class="media">@for (m of l.media; track $index) { <img [src]="m" alt="" /> }</div> }
+              @if (l.media?.length) { <div class="media">@for (m of l.media; track $index) { <img [src]="m | mediaUrl" alt="" /> }</div> }
               <div class="kids-list">
                 @for (c of l.childIds; track c) { <span class="kid-chip"><span class="avatar avatar-sm">{{ data.childName(c)[0] }}</span>{{ data.childName(c) }}</span> }
               </div>
@@ -207,7 +208,7 @@ export class ChildActivityLog {
 @Component({
   selector: 'app-media-library',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, FormsModule, DatePipe, Empty],
+  imports: [Icon, FormsModule, DatePipe, Empty, MediaUrlPipe],
   styleUrl: './history.scss',
   template: `
     <div class="ws" [class.with-inspector]="!!picked()">
@@ -239,7 +240,7 @@ export class ChildActivityLog {
               <div class="masonry">
                 @for (m of results(); track $index) {
                   <button type="button" class="tile-m" [class.on]="picked() === $index" [attr.aria-pressed]="picked() === $index" (click)="picked.set($index)">
-                    <img [src]="m.src" alt="" /><span class="muted small cap">{{ m.at | date: 'd MMM' }} · {{ m.type }}</span>
+                    <img [src]="m.src | mediaUrl" alt="" /><span class="muted small cap">{{ m.at | date: 'd MMM' }} · {{ m.type }}</span>
                   </button>
                 }
               </div>
@@ -252,7 +253,7 @@ export class ChildActivityLog {
           <div class="inspector">
             <div class="pane-head"><h3>{{ m.type }}</h3><button class="icon-btn" aria-label="Close" (click)="picked.set(null)"><app-icon name="close" /></button></div>
             <div class="pane-body">
-              <img class="preview" [src]="m.src" alt="" />
+              <img class="preview" [src]="m.src | mediaUrl" alt="" />
               <dl class="kv">
                 <dt><app-icon name="calendar" /></dt><dd>{{ m.at | date: 'd MMM y, hh:mm a' }}</dd>
                 <dt><app-icon name="image" /></dt><dd>{{ m.type }}</dd>

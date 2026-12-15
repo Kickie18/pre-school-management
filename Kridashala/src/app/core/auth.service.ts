@@ -3,6 +3,7 @@ import { CanActivateFn, Router } from '@angular/router';
 import { ApiService, SESSION_KEY, TOKEN_KEY, apiErrorMessage } from './api';
 import { DataService } from './data.service';
 import { ToastService } from './toast.service';
+import { Capacitor } from '@capacitor/core';
 
 export interface SchoolOption { id: string; name: string; role: string; }
 export interface SessionUser {
@@ -30,7 +31,7 @@ export class AuthService {
     if (viaOtp && !secret.trim()) return 'Please enter the OTP';
     try {
       const res = await this.api.post<AuthResponse>('/auth/login', { mobile, portal: role, password: viaOtp ? null : secret, otp: viaOtp ? secret : null });
-      if (res.user.portal === 'family') return 'Family accounts use the Kridaverse parent app. Please log in on the Schools tab to manage your school.';
+      if (res.user.portal === 'family' && !Capacitor.isNativePlatform()) return 'Family accounts use the Kridaverse parent app. Please log in on the Schools tab to manage your school.';
       this.store(res);
       return null;
     } catch (e) { return apiErrorMessage(e); }
@@ -93,6 +94,7 @@ export const authGuard: CanActivateFn = async () => {
   const data = inject(DataService);
   const toast = inject(ToastService);
   if (!auth.isLoggedIn()) return router.createUrlTree(['/school-login']);
+  if (auth.user()?.role === 'family') return router.createUrlTree(['/family']);
   if (await data.ensureLoaded()) return true;
   toast.error('Could not load your school data. Please log in again.');
   auth.logout();
@@ -101,5 +103,12 @@ export const authGuard: CanActivateFn = async () => {
 
 export const guestGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
-  return auth.isLoggedIn() ? inject(Router).createUrlTree(['/home']) : true;
+  return auth.isLoggedIn() ? inject(Router).createUrlTree([auth.user()?.role === 'family' ? '/family' : '/home']) : true;
+};
+
+export const familyGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  if (!auth.isLoggedIn()) return router.createUrlTree(['/school-login']);
+  return Capacitor.isNativePlatform() && auth.user()?.role === 'family' ? true : router.createUrlTree(['/home']);
 };

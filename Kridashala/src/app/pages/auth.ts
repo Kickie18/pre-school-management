@@ -23,6 +23,7 @@ export const COUNTRY_CODES = [
       <div class="auth-art"><app-scene variant="auth" /></div>
       <div class="auth-card">
         <div class="auth-head">
+          <img class="brand" src="app-logo.png" alt="Kridashala logo" width="96" height="96" />
           <h1>Welcome to Kridaverse!</h1>
           <p>Log in with your Kridaverse mobile app credentials</p>
         </div>
@@ -103,7 +104,7 @@ export class Login {
     this.error.set(err ?? '');
     if (err) return;
     this.toast.show('Login successful!');
-    this.router.navigateByUrl('/home');
+    this.router.navigateByUrl(this.role() === 'family' ? '/family' : '/home');
   }
 }
 
@@ -116,7 +117,7 @@ export class Login {
     <div class="auth-page">
       <div class="auth-art"><app-scene variant="auth" /></div>
       <div class="auth-card">
-        <div class="auth-head"><h1>Create your account</h1><p>Register your school on Kridaverse in under a minute</p></div>
+        <div class="auth-head"><img class="brand" src="app-logo.png" alt="Kridashala logo" width="96" height="96" /><h1>Create your account</h1><p>Register your school on Kridaverse in under a minute</p></div>
         <form (submit)="$event.preventDefault(); submit()">
           <label class="lbl" for="name">Your Name</label>
           <input class="plain" id="name" name="name" placeholder="Full name" [(ngModel)]="name" />

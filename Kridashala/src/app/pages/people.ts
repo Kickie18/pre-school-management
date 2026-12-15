@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MediaUrlPipe } from '../core/api';
 import { DatePipe } from '@angular/common';
 import { Icon } from '../shared/icon';
 import { Empty, ProgramTabs } from '../shared/ui';
@@ -111,7 +112,7 @@ export class Invites {
 @Component({
   selector: 'app-id-cards',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, FormsModule, DatePipe],
+  imports: [Icon, FormsModule, DatePipe, MediaUrlPipe],
   styles: `
     .tpls { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
     .idc { position: relative; width: 100%; max-width: 300px; margin: 0 auto; background: #fff; color: #26364a; --muted: #586b80; --border: #d7e7f2; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); border: 2px solid transparent; cursor: pointer; transition: transform var(--dur) var(--ease-out), box-shadow var(--dur); }
@@ -194,7 +195,7 @@ export class Invites {
         <div class="print-grid print-area">
           @for (p of people(); track p.id) {
             <div class="idc" [class]="'t' + tpl()">
-              <div class="band"><span class="sl">@if (school().logo) { <img [src]="school().logo" alt="" /> } @else { <app-icon name="building" /> }</span>
+              <div class="band"><span class="sl">@if (school().logo; as logo) { <img [src]="logo | mediaUrl" alt="" /> } @else { <app-icon name="building" /> }</span>
                 <div><b>{{ header || school().name }}</b><small>{{ school().locality }}, {{ school().city }}</small></div></div>
               <div class="pic"><span>{{ p.name[0] }}</span></div>
               <div class="who"><b>{{ p.name }}</b><small>{{ p.sub }}</small></div>

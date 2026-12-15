@@ -57,6 +57,21 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "mobile-emulator": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/app/core/mobile-api.ts",
+                  "with": "src/app/core/mobile-api.emulator.ts"
+                }
+              ],
+              "assets": [
+                { "glob": "**/*", "input": "public" },
+                { "glob": "kridashala-emulator-build.txt", "input": "src/mobile-emulator" }
+              ]
             }
           },
           "defaultConfiguration": "production"

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MediaUrlPipe } from '../core/api';
 import { DatePipe } from '@angular/common';
 import { Icon } from '../shared/icon';
 import { Empty, Modal, ProgramTabs } from '../shared/ui';
@@ -376,7 +377,7 @@ export class StaffProfiles {
 @Component({
   selector: 'app-school-profile',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, FormsModule],
+  imports: [Icon, FormsModule, MediaUrlPipe],
   styles: `
     .sec { scroll-margin-top: calc(var(--sticky-top, 72px) + 12px); }
     .hero { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
@@ -401,7 +402,7 @@ export class StaffProfiles {
     <div class="ws">
       <aside class="ws-rail">
         <div class="rail-panel">
-          <div class="rail-logo"><span class="avatar">@if (f.logo) { <img [src]="f.logo" alt="School logo" /> } @else { {{ f.name[0] }} }</span><b>{{ data.school().name }}</b></div>
+          <div class="rail-logo"><span class="avatar">@if (f.logo) { <img [src]="f.logo | mediaUrl" alt="School logo" /> } @else { {{ f.name[0] }} }</span><b>{{ data.school().name }}</b></div>
         </div>
         <nav class="rail-panel" aria-label="Sections"><div class="rail-list">
           <button class="rail-item" [class.active]="section() === 'sp-identity'" (click)="jump('sp-identity')"><app-icon name="school" />{{ data.school().name }}</button>
@@ -411,7 +412,7 @@ export class StaffProfiles {
       </aside>
       <section class="ws-canvas">
         <div class="card hero sec" id="sp-identity">
-          <div class="logo">@if (f.logo) { <img [src]="f.logo" alt="School logo" /> } @else { {{ f.name[0] }} }</div>
+          <div class="logo">@if (f.logo) { <img [src]="f.logo | mediaUrl" alt="School logo" /> } @else { {{ f.name[0] }} }</div>
           <div class="grow"><h2>{{ data.school().name }}</h2><p class="muted">{{ data.school().city }}, {{ data.school().pincode }}</p></div>
           @if (!editing()) { <button class="btn btn-primary" (click)="editing.set(true)"><app-icon name="edit" />Edit Profile</button> }
           @else { <label class="btn btn-outline" style="cursor:pointer"><app-icon name="upload" />Change Logo<input type="file" accept="image/*" hidden (change)="logo($any($event.target).files)" /></label> }

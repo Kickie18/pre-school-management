@@ -138,19 +138,56 @@
 }
 
 @if (askOpen()) {
-  <div class="drawer-backdrop" (click)="askOpen.set(false)"></div>
-  <aside class="drawer">
-    <div class="drawer-head"><span class="row"><app-icon name="sparkles" /><b>Ask Kridaverse</b><span class="beta">BETA</span></span>
-      <button class="icon-btn" (click)="askOpen.set(false)" aria-label="Close"><app-icon name="close" /></button></div>
-    <div class="drawer-body">
-      @for (m of chat(); track $index) { <div class="bubble" [class.me]="m.from === 'me'">{{ m.text }}</div> }
+  <aside class="chatbot" id="kd-chatbot" role="dialog" aria-label="Ask Kridaverse">
+    <div class="chatbot-head">
+      <span class="bird-avatar" aria-hidden="true"></span>
+      <div class="chatbot-title"><b>Ask Kridaverse</b><span class="online">Online · answers from your school data</span></div>
+      <span class="beta">BETA</span>
+      <button class="icon-btn" (click)="askOpen.set(false)" aria-label="Close assistant"><app-icon name="close" /></button>
     </div>
-    <form class="drawer-foot" (submit)="$event.preventDefault(); sendChat()">
-      <input class="input" name="q" placeholder="Ask anything about your school…" [(ngModel)]="chatInput" />
-      <button class="btn btn-primary" type="submit" aria-label="Send"><app-icon name="send" /></button>
+    <div class="chatbot-body" #chatBody aria-live="polite">
+      @for (m of chat(); track $index; let last = $last) {
+        <div class="msg" [class.me]="m.from === 'me'">
+          @if (m.from === 'bot') { <span class="bird-avatar sm" aria-hidden="true"></span> }
+          <div class="bubble" [class.me]="m.from === 'me'">
+            {{ m.text }}
+            @if (m.from === 'bot') {
+              @if (m.items?.length) {
+                <ul class="bot-list">
+                  @for (it of m.items; track $index) { <li><b>{{ it.title }}</b>@if (it.meta) { <span>{{ it.meta }}</span> }</li> }
+                </ul>
+                @if (m.more) { <p class="bot-more">…and {{ m.more }} more</p> }
+              }
+              @if (m.link; as l) { <button type="button" class="bot-link" (click)="openFromChat(l.path)">{{ l.label }}<app-icon name="chevronRight" /></button> }
+            }
+          </div>
+        </div>
+        @if (m.from === 'bot' && last && m.suggestions?.length && !botTyping()) {
+          <div class="bot-suggest">@for (s of m.suggestions; track s) { <button type="button" class="chip-btn" (click)="ask(s)">{{ s }}</button> }</div>
+        }
+      }
+      @if (botTyping()) {
+        <div class="msg"><span class="bird-avatar sm" aria-hidden="true"></span><div class="bubble typing" aria-label="Kridaverse is typing"><i></i><i></i><i></i></div></div>
+      }
+    </div>
+    @if (chat().length <= 1) {
+      <div class="chatbot-chips">
+        @for (s of suggestions; track s) { <button type="button" class="chip-btn" (click)="ask(s)">{{ s }}</button> }
+      </div>
+    }
+    <form class="chatbot-foot" (submit)="$event.preventDefault(); sendChat()">
+      <input #chatField class="input" name="q" placeholder="Ask anything about your school…" aria-label="Message" autocomplete="off" [(ngModel)]="chatInput" />
+      <button class="btn btn-primary" type="submit" aria-label="Send" [disabled]="!chatInput.trim()"><app-icon name="send" /></button>
     </form>
   </aside>
 }
+
+<button class="chatbot-fab" [class.open]="askOpen()" (click)="askOpen.set(!askOpen())"
+  [attr.aria-expanded]="askOpen()" aria-controls="kd-chatbot" [attr.aria-label]="askOpen() ? 'Close Ask Kridaverse' : 'Ask Kridaverse'"
+  [title]="askOpen() ? 'Close assistant' : 'Ask Kridaverse'">
+  <span class="bird-avatar lg" aria-hidden="true"></span>
+  <span class="fab-close" aria-hidden="true"><app-icon name="close" /></span>
+</button>
 
 @if (tutorialsOpen()) {
   <app-modal title="Tutorials" wide (closed)="tutorialsOpen.set(false)">
