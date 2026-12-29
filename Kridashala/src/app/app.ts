@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Icon } from './shared/icon';
 import { ToastService } from './core/toast.service';
+import { UiModeService } from './core/ui-mode.service';
 
 @Component({
   selector: 'app-root',
@@ -17,4 +18,8 @@ import { ToastService } from './core/toast.service';
       }
     </div>`,
 })
-export class App { protected readonly toast = inject(ToastService); }
+export class App {
+  protected readonly toast = inject(ToastService);
+  // Instantiated at startup so the html.m-ui class is set before any page renders.
+  private readonly ui = inject(UiModeService);
+}

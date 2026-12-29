@@ -10,36 +10,39 @@ import { NAV, NavItem } from '../core/nav';
 import { AuthService } from '../core/auth.service';
 import { DataService, todayIso } from '../core/data.service';
 import { ToastService } from '../core/toast.service';
+import { UiModeService } from '../core/ui-mode.service';
+import { MobileShell } from './mobile-shell';
 import { AssistantData, Reply, STARTER_QUESTIONS, ask as askAssistant } from '../core/assistant';
 
 @Component({
   selector: 'app-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, Modal, FormsModule, DatePipe],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, Modal, FormsModule, DatePipe, MobileShell],
   host: { '(document:keydown)': 'onGlobalKey($event)' },
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
 })
 export class Shell {
-  protected readonly auth = inject(AuthService);
-  protected readonly data = inject(DataService);
-  protected readonly toast = inject(ToastService);
+  readonly auth = inject(AuthService);
+  readonly data = inject(DataService);
+  readonly toast = inject(ToastService);
+  protected readonly ui = inject(UiModeService);
   private readonly router = inject(Router);
 
-  protected readonly nav = NAV;
+  readonly nav = NAV;
   protected readonly menu = signal<'school' | 'notif' | 'user' | null>(null);
   protected readonly launcherOpen = signal(false);
   protected readonly paletteOpen = signal(false);
   protected readonly paletteQuery = signal('');
   protected readonly paletteIndex = signal(0);
   private readonly paletteInput = viewChild<ElementRef<HTMLInputElement>>('paletteInput');
-  protected readonly askOpen = signal(false);
+  readonly askOpen = signal(false);
   protected readonly botTyping = signal(false);
   private readonly chatBody = viewChild<ElementRef<HTMLElement>>('chatBody');
   private readonly chatField = viewChild<ElementRef<HTMLInputElement>>('chatField');
-  protected readonly tutorialsOpen = signal(false);
-  protected readonly supportOpen = signal(false);
-  protected readonly theme = signal<'light' | 'dark'>(
+  readonly tutorialsOpen = signal(false);
+  readonly supportOpen = signal(false);
+  readonly theme = signal<'light' | 'dark'>(
     document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
   );
 
@@ -57,12 +60,12 @@ export class Shell {
   );
 
   /** Module containing the current route; drives breadcrumbs and contextual tabs. */
-  protected readonly activeItem = computed<NavItem | null>(() => {
+  readonly activeItem = computed<NavItem | null>(() => {
     const u = this.url();
     return NAV.find((g) => g.children?.some((c) => u.startsWith(c.path)) || (g.path && u.startsWith(g.path))) ?? null;
   });
-  protected readonly activeGroup = computed(() => this.activeItem()?.label ?? null);
-  protected readonly currentPage = computed(() => {
+  readonly activeGroup = computed(() => this.activeItem()?.label ?? null);
+  readonly currentPage = computed(() => {
     const u = this.url();
     return this.activeItem()?.children?.find((c) => u.startsWith(c.path))?.label ?? null;
   });
@@ -130,8 +133,8 @@ export class Shell {
     }
   }
 
-  protected readonly notifications = computed(() => this.data.logs().slice(0, 6));
-  protected readonly unread = signal(true);
+  readonly notifications = computed(() => this.data.logs().slice(0, 6));
+  readonly unread = signal(true);
 
   protected chat = signal<ChatMessage[]>([
     { from: 'bot', text: "Hi! I'm Kridaverse, your school assistant. I answer from your school's live data, right here in the browser. Ask about fees, attendance, enquiries, birthdays and more." },

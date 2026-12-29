@@ -1,3 +1,6 @@
+@if (ui.mobile()) {
+<app-mobile-shell [host]="this" />
+} @else {
 <div class="app">
   <header class="wsbar">
     <nav class="crumbs" aria-label="Breadcrumb">
@@ -63,6 +66,7 @@
           <div class="dd-user"><b>{{ auth.user()?.name }}</b><span class="muted small">+91 {{ auth.user()?.mobile }}</span></div>
           <a class="dd-item" routerLink="/staff-profiles" (click)="menu.set(null)"><app-icon name="user" />My profile</a>
           <button class="dd-item" (click)="menu.set(null); data.reload()"><app-icon name="refresh" />Reload data</button>
+          @if (ui.eligible()) { <button class="dd-item" (click)="menu.set(null); ui.use('auto')"><app-icon name="phone" />Use mobile layout</button> }
           <button class="dd-item danger" (click)="logout()"><app-icon name="logout" />Logout</button>
         </div>
       }
@@ -106,6 +110,7 @@
       }
     </div>
   </section>
+}
 }
 
 <!-- Command palette -->
@@ -182,12 +187,14 @@
   </aside>
 }
 
+@if (!ui.mobile()) {
 <button class="chatbot-fab" [class.open]="askOpen()" (click)="askOpen.set(!askOpen())"
   [attr.aria-expanded]="askOpen()" aria-controls="kd-chatbot" [attr.aria-label]="askOpen() ? 'Close Ask Kridaverse' : 'Ask Kridaverse'"
   [title]="askOpen() ? 'Close assistant' : 'Ask Kridaverse'">
   <span class="bird-avatar lg" aria-hidden="true"></span>
   <span class="fab-close" aria-hidden="true"><app-icon name="close" /></span>
 </button>
+}
 
 @if (tutorialsOpen()) {
   <app-modal title="Tutorials" wide (closed)="tutorialsOpen.set(false)">

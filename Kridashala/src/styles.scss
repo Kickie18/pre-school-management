@@ -7,7 +7,7 @@
   color-scheme: light;
 
   /* Type */
-  --font-sans: 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Nunito Variable', 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', monospace;
   --fs-2xs: 11px; --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 16px;
   --fs-xl: 19px; --fs-2xl: 23px; --fs-3xl: 30px; --fs-4xl: 40px;
@@ -797,3 +797,78 @@ table.table th { background: linear-gradient(180deg, var(--surface-2), color-mix
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* =====================================================================
+   Mobile app UI (html.m-ui): set by UiModeService on phones and in the
+   Capacitor app. The chrome lives in layout/mobile-shell; these rules adapt
+   the shared pages, dialogs and overlays to touch and small screens.
+   ===================================================================== */
+[data-tone] { --wash: var(--tile-sky); --ink: var(--primary); }
+[data-tone='sun'] { --wash: var(--tile-sun); --ink: var(--marigold-ink); }
+[data-tone='coral'] { --wash: var(--tile-coral); --ink: var(--coral-ink); }
+[data-tone='mint'] { --wash: var(--tile-mint); --ink: var(--mint-ink); }
+[data-tone='lavender'] { --wash: var(--tile-lavender); --ink: var(--lavender-ink); }
+
+html.m-ui {
+  --m-safe-t: env(safe-area-inset-top, 0px);
+  --m-safe-b: env(safe-area-inset-bottom, 0px);
+  -webkit-text-size-adjust: 100%;
+  body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; background: var(--page-bg); }
+  body::before { display: none; }
+
+  /* Touch-sized controls; 16px text stops mobile browsers zooming into fields. */
+  .input, .select, .textarea, .palette-input input { font-size: 16px; }
+  .btn { min-height: 44px; }
+  .btn-sm { min-height: 36px; }
+  .icon-btn { width: 42px; height: 42px; }
+  .chip { min-height: 38px; }
+  .seg button { height: 36px; }
+  .btn:hover:not(:disabled), .data-card:hover, .master-item:hover, .tl-item:hover, .rail-item:hover { transform: none; }
+
+  /* Page headers: a compact storybook strip; the app bar already names the page. */
+  .canvas-head { padding: 14px 14px 26px; border-radius: 22px;
+    &::before { width: 80px; height: 80px; top: -28px; right: -24px; }
+    .ch-title :is(h1, h2) { font-size: 21px; } }
+  .page-head .page-title { font-size: 21px; }
+  .ws, .ws.with-inspector, .page { gap: 14px; }
+  .card { padding: 16px; border-radius: 20px; }
+
+  /* Rails become swipeable filter chips above the canvas. */
+  .ws-rail { gap: 10px; }
+  .rail-panel { padding: 8px; border-radius: 20px; }
+  .rail-title { padding: 4px 6px 6px; }
+  .rail-list { flex-direction: row; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -8px; padding: 0 8px 2px; &::-webkit-scrollbar { display: none; } }
+  .rail-item { flex: none; width: auto; min-height: 40px; white-space: nowrap; border-radius: var(--radius-pill); background: var(--surface); padding: 6px 14px;
+    .count { margin-left: 6px; }
+    &.active { background: var(--text); color: var(--page-bg); app-icon, .count { color: var(--page-bg); } } }
+  .master .master-item { min-width: 240px; }
+
+  .table-wrap { max-height: none; border-radius: 18px; -webkit-overflow-scrolling: touch; }
+  table.table { th, td { padding: 12px 14px; } }
+  .action-bar { bottom: calc(var(--m-safe-b) + 92px); max-width: calc(100% - 8px); }
+  .summary { position: static; }
+
+  /* Dialogs: bottom sheets instead of side slide-overs. */
+  .backdrop { padding: 0; align-items: flex-end; justify-content: center; }
+  .modal, .modal.wide { width: 100%; max-width: 640px; height: auto; max-height: calc(100dvh - var(--m-safe-t) - 28px); border-radius: 28px 28px 0 0; border-width: 1px 0 0;
+    animation: m-sheet-up .42s var(--ease-out);
+    &::before { content: ''; position: absolute; z-index: 3; top: 7px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 5px; background: var(--border-strong); }
+    .modal-head { padding: 22px 12px 12px 20px; h3 { font-size: 19px; font-weight: 900; } &::before { display: none; } }
+    .modal-body { padding: 16px 16px 20px; }
+    .modal-foot { padding: 12px 16px calc(12px + var(--m-safe-b)); flex-wrap: wrap; .btn { flex: 1 1 auto; } } }
+
+  /* Shell overlays */
+  .palette { top: calc(var(--m-safe-t) + 8px); left: 8px; right: 8px; width: auto; transform: none; border-radius: 24px; animation: m-drop .32s var(--ease-out);
+    .palette-input { height: 58px; kbd { display: none; } }
+    .palette-list { max-height: calc(100dvh - var(--m-safe-t) - 140px); }
+    .palette-item { min-height: 48px; } }
+  .chatbot { inset: 0; width: auto; height: auto; border-radius: 0; border: 0; z-index: 120; padding-top: var(--m-safe-t); animation: m-sheet-up .42s var(--ease-out);
+    .chatbot-foot { padding-bottom: calc(12px + var(--m-safe-b)); }
+    .chatbot-head .icon-btn { width: 44px; height: 44px; } }
+  .support-card { top: auto; left: 12px; right: 12px; width: auto; bottom: calc(var(--m-safe-b) + 92px); z-index: 90; }
+  .tuts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .toasts { top: calc(var(--m-safe-t) + 66px); width: calc(100% - 24px); .toast { min-width: 0; width: 100%; } }
+}
+@keyframes m-sheet-up { from { transform: translateY(100%); } }
+@keyframes m-drop { from { opacity: 0; transform: translateY(-12px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { html.m-ui :is(.modal, .chatbot, .palette) { animation: none; } }

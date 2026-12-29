@@ -1,0 +1,148 @@
+@let h = host();
+<div class="m-app" [class.scrolled]="scrolled()" [class.typing]="typing()" [class.has-tabs]="!!group()?.children">
+  <header class="m-bar">
+    @if (isRoot()) {
+      <button class="m-school" (click)="open('school')" [attr.aria-expanded]="sheet() === 'school'" aria-label="Switch school">
+        @if (h.data.school().logo; as logo) {
+          <img class="m-school-img" [src]="logo" [alt]="h.data.school().name" />
+        } @else {
+          <span class="m-school-mark" aria-hidden="true">{{ h.data.school().name[0] }}</span>
+        }
+        <span class="m-bar-text">
+          @if (!h.data.school().logo) { <small>{{ h.data.school().name }}</small> }
+          <b>{{ isHome() ? 'Home' : group()?.label }}</b>
+        </span>
+        <app-icon name="chevronDown" />
+      </button>
+    } @else {
+      <button class="m-icon" (click)="back()" aria-label="Back"><app-icon name="chevronLeft" /></button>
+      <span class="m-bar-text">
+        @if (h.currentPage()) { <small>{{ group()?.label }}</small> }
+        <b>{{ title() }}</b>
+      </span>
+    }
+    <span class="m-bar-actions">
+      <button class="m-icon" (click)="h.openPalette()" aria-label="Search pages and actions"><app-icon name="search" /></button>
+      <button class="m-icon" (click)="open('notif')" aria-label="Notifications">
+        <app-icon name="bell" />@if (h.unread()) { <span class="m-dot" aria-hidden="true"></span> }
+      </button>
+      <button class="m-avatar" (click)="open('more')" aria-label="Account and settings">{{ h.auth.user()?.name?.[0] ?? 'U' }}</button>
+    </span>
+  </header>
+
+  @if (group()?.children; as kids) {
+    <nav class="m-subtabs" #subtabs [attr.aria-label]="group()?.label + ' pages'">
+      @for (c of kids; track c.path) {
+        <a class="m-chip" [routerLink]="c.path" routerLinkActive="active" ariaCurrentWhenActive="page">{{ c.label }}</a>
+      }
+    </nav>
+  }
+
+  <div class="m-ptr" [class.busy]="refreshing()" [class.armed]="pull() >= 64" [style.--pull.px]="pull()" [style.--spin.deg]="pull() * 4" aria-hidden="true">
+    <span><app-icon name="refresh" /></span>
+  </div>
+  @if (refreshing()) { <span class="m-sr" role="status">Refreshing data</span> }
+
+  <main class="m-content" [style.transform]="pull() ? 'translateY(' + pull() * 0.6 + 'px)' : null">
+    <router-outlet />
+  </main>
+
+  <nav class="m-tabbar" aria-label="Main">
+    <a class="m-tab" routerLink="/home" [class.on]="tab() === 'home'" [attr.aria-current]="tab() === 'home' ? 'page' : null" (click)="close()">
+      <span class="m-tab-ico"><app-icon name="school" /></span><span>Home</span>
+    </a>
+    <a class="m-tab" routerLink="/children-attendance" [class.on]="tab() === 'attendance'" [attr.aria-current]="tab() === 'attendance' ? 'page' : null" (click)="close()">
+      <span class="m-tab-ico"><app-icon name="attendance" /></span><span>Attendance</span>
+    </a>
+    <button class="m-create" [class.on]="sheet() === 'create'" (click)="open('create')" [attr.aria-expanded]="sheet() === 'create'" aria-label="Create">
+      <app-icon name="plus" />
+    </button>
+    <a class="m-tab" routerLink="/diary" [class.on]="tab() === 'messages'" [attr.aria-current]="tab() === 'messages' ? 'page' : null" (click)="close()">
+      <span class="m-tab-ico"><app-icon name="message" /></span><span>Messages</span>
+    </a>
+    <button class="m-tab" [class.on]="tab() === 'more'" (click)="open('more')" [attr.aria-expanded]="sheet() === 'more'">
+      <span class="m-tab-ico"><app-icon name="grid" /></span><span>More</span>
+    </button>
+  </nav>
+</div>
+
+@if (sheet(); as s) {
+  <div class="m-scrim" (click)="close()" [style.opacity]="1 - dragY() / 400"></div>
+  <section class="m-sheet" [class.dragging]="dragY() > 0" [style.transform]="dragY() ? 'translateY(' + dragY() + 'px)' : null"
+    role="dialog" aria-modal="true" [attr.aria-label]="s === 'create' ? 'Create' : s === 'more' ? 'More' : s === 'notif' ? 'Notifications' : 'Your schools'">
+    <div class="m-grab" (pointerdown)="dragStart($event)" (pointermove)="dragMove($event)" (pointerup)="dragEnd()" (pointercancel)="dragEnd()">
+      <i aria-hidden="true"></i>
+      <div class="m-sheet-head">
+        <h2>{{ s === 'create' ? 'Create' : s === 'more' ? 'More' : s === 'notif' ? 'Notifications' : 'Your schools' }}</h2>
+        <button class="m-icon" (click)="close()" (pointerdown)="$event.stopPropagation()" aria-label="Close"><app-icon name="close" /></button>
+      </div>
+    </div>
+
+    <div class="m-sheet-body">
+      @switch (s) {
+        @case ('create') {
+          <div class="m-create-grid">
+            @for (a of createActions; track a.path) {
+              <button class="m-action" [attr.data-tone]="a.tone" (click)="go(a.path)">
+                <span class="m-action-ico"><app-icon [name]="a.icon" /></span>{{ a.label }}
+              </button>
+            }
+          </div>
+        }
+
+        @case ('more') {
+          <div class="m-me">
+            <span class="m-me-avatar" aria-hidden="true">{{ h.auth.user()?.name?.[0] ?? 'U' }}</span>
+            <span class="m-me-text"><b>{{ h.auth.user()?.name }}</b><small>+91 {{ h.auth.user()?.mobile }}</small></span>
+            <button class="m-pill" (click)="go('/staff-profiles')">My profile</button>
+          </div>
+
+          <h3 class="m-sec">All modules</h3>
+          <div class="m-modules">
+            @for (g of h.nav; track g.label; let i = $index) {
+              <button class="m-module" [attr.data-tone]="tones[i % 5]" [class.current]="group()?.label === g.label" (click)="openModule(g)">
+                <span class="m-action-ico"><app-icon [name]="g.icon" /></span>
+                <span class="m-module-text"><b>{{ g.label }}</b>@if (g.children) { <small>{{ g.children.length }} pages</small> }</span>
+              </button>
+            }
+          </div>
+
+          <h3 class="m-sec">Help and settings</h3>
+          <div class="m-list">
+            <button class="m-row" (click)="then(() => h.askOpen.set(true))"><span class="bird-avatar sm" aria-hidden="true"></span>Ask Kridaverse<span class="beta">BETA</span><app-icon class="go" name="chevronRight" /></button>
+            <button class="m-row" (click)="then(() => h.tutorialsOpen.set(true))"><app-icon name="play" />Tutorials<app-icon class="go" name="chevronRight" /></button>
+            <button class="m-row" (click)="then(() => h.supportOpen.set(true))"><app-icon name="message" />Contact support<app-icon class="go" name="chevronRight" /></button>
+            <button class="m-row" role="switch" [attr.aria-checked]="h.theme() === 'dark'" (click)="h.toggleTheme()">
+              <app-icon [name]="h.theme() === 'dark' ? 'moon' : 'sun'" />Dark theme<span class="m-switch" aria-hidden="true"><i></i></span>
+            </button>
+            <button class="m-row" (click)="close(); h.data.reload()"><app-icon name="refresh" />Reload data</button>
+            <button class="m-row" (click)="close(); ui.use('desktop')"><app-icon name="layers" />Use desktop layout</button>
+            <button class="m-row danger" (click)="close(); h.logout()"><app-icon name="logout" />Logout</button>
+          </div>
+        }
+
+        @case ('notif') {
+          <div class="m-list">
+            @for (n of h.notifications(); track n.id) {
+              <div class="m-notif"><span class="avatar avatar-sm">{{ n.by[0] }}</span>
+                <div><b>{{ n.type }}</b> · {{ n.title }}<small>{{ n.by }} · {{ n.at | date: 'd MMM, h:mm a' }}</small></div></div>
+            } @empty { <p class="m-none">You're all caught up.</p> }
+          </div>
+          <button class="btn btn-outline-primary m-wide" (click)="go('/school-activity-log')">View all activity</button>
+        }
+
+        @case ('school') {
+          <div class="m-list">
+            @for (sc of h.auth.user()?.schools ?? []; track sc.id) {
+              <button class="m-row" [class.on]="sc.id === h.auth.user()?.schoolId" (click)="close(); h.switchSchool(sc.id)">
+                <span class="m-school-mark sm" aria-hidden="true">{{ sc.name[0] }}</span>{{ sc.name }}
+                @if (sc.id === h.auth.user()?.schoolId) { <app-icon class="go" name="check" /> }
+              </button>
+            }
+            <button class="m-row" (click)="go('/school-profile')"><app-icon name="building" />School profile<app-icon class="go" name="chevronRight" /></button>
+          </div>
+        }
+      }
+    </div>
+  </section>
+}

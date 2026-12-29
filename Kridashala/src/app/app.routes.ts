@@ -13,7 +13,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./layout/shell').then((m) => m.Shell),
     children: [
-      { path: 'home', title: page('Home'), loadComponent: () => import('./pages/home').then((m) => m.Home) },
+      { path: 'home', title: page('Home'), loadComponent: () => import('./pages/mobile-home').then((m) => m.HomeEntry) },
 
       { path: 'children-attendance', title: page('Children Attendance'), data: { kind: 'child' }, loadComponent: () => import('./pages/attendance').then((m) => m.Attendance) },
       { path: 'staff-attendance', title: page('Staff Attendance'), data: { kind: 'staff' }, loadComponent: () => import('./pages/attendance').then((m) => m.Attendance) },

@@ -30,7 +30,7 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": ["@fontsource-variable/nunito/index.css", "src/styles.scss"]
           },
           "configurations": {
             "production": {
@@ -69,7 +69,8 @@
                 }
               ],
               "assets": [
-                { "glob": "**/*", "input": "public" },
+                { "glob": "**/*", "input": "public", "ignore": ["app-logo.png"] },
+                { "glob": "app-logo.png", "input": "src/mobile-emulator" },
                 { "glob": "kridashala-emulator-build.txt", "input": "src/mobile-emulator" }
               ]
             }
