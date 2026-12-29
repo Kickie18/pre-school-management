@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../shared/icon';
@@ -73,6 +73,30 @@ const tally = (ids: string[], marks: Record<string, { status: AttStatus }>): Tal
     .lg span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
     .lg b { font-family: var(--font-mono); font-size: 17px; font-weight: 560; color: var(--text); }
     .sw { width: 8px; height: 8px; border-radius: 3px; flex: none; }
+    .bento > .analytics { --analytics-positive: #526f5b; --analytics-negative: #a3535d; --analytics-secondary: #557a7b;
+      background: linear-gradient(160deg, var(--tile-wash), var(--surface) 85%); border-color: var(--border); gap: 20px; }
+    :host-context([data-theme='dark']) .bento > .analytics { --analytics-positive: #b7d2bd; --analytics-negative: #e7b0b4; --analytics-secondary: #a9cbca;
+      background: linear-gradient(160deg, color-mix(in srgb, var(--tile-accent) 10%, var(--surface)), var(--surface) 85%); }
+    .bento > .tile.attendance-analytics { --tile-accent: var(--analytics-positive); --tile-wash: var(--tile-mint); }
+    .bento > .tile.fee-analytics { --tile-accent: var(--amber); --tile-wash: var(--tile-coral); }
+    .bento > .analytics::before { display: none; }
+    .analytics .th { padding-bottom: 16px; border-bottom: 1px solid var(--border-2); }
+    .analytics .tile-title { color: var(--text); font-size: 15px; }
+    .analytics .open { padding: 7px 10px; margin: -7px -10px; color: var(--primary); font-weight: 800; border-radius: 999px; }
+    .analytics-layout { display: grid; grid-template-columns: minmax(160px, .8fr) minmax(0, 1.2fr); gap: 24px; align-items: start; }
+    .analytics-summary, .analytics-programs { min-width: 0; }
+    .analytics .hero-num { gap: 6px; align-items: center; }
+    .analytics .hero-num b { padding: 0; background: none; box-shadow: none; transform: none; font-size: clamp(32px, 3vw, 42px); }
+    .analytics .hero-num span { flex-basis: 100%; }
+    .analytics .delta { font-style: normal; }
+    .analytics .delta.warn { color: var(--lavender-ink); background: var(--tile-lavender); }
+    .fee-analytics .delta.warn { color: var(--amber); background: color-mix(in srgb, var(--amber) 5%, var(--surface)); }
+    .analytics .meter { margin: 16px 0; height: 8px; }
+    .analytics .legend { display: flex; flex-direction: column; gap: 0; }
+    .analytics .lg { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--border-2); border-radius: 0; background: transparent; }
+    .analytics .lg:last-child { border-bottom: 0; }
+    .analytics .lg span { line-height: 1.3; }
+    .analytics .lg b { font-size: 14px; font-weight: 700; }
 
     .bars { display: flex; flex-direction: column; gap: 9px; }
     .bar { display: grid; grid-template-columns: minmax(90px, 130px) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 13px; }
@@ -81,6 +105,17 @@ const tally = (ids: string[], marks: Record<string, { status: AttStatus }>): Tal
     .bar .tr i { display: block; width: 100%; height: 100%; border-radius: 999px; transform-origin: left center; transition: transform .6s var(--ease-out); animation: bar-grow .9s var(--ease-out) both; animation-delay: calc(.6s + var(--n, 0) * 70ms); }
     .bar .v { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-align: right; min-width: 64px; }
     .sub { font-size: 12px; font-weight: 800; letter-spacing: 0; color: var(--tile-accent); margin-top: 2px; }
+    .analytics-programs .sub { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; margin: 0 0 12px; color: var(--text); font-size: 13px; }
+    .program-row { grid-template-columns: minmax(70px, 110px) minmax(24px, 1fr) auto 14px; width: 100%; min-height: 38px; padding: 6px 8px; border: 1px solid transparent; border-radius: 10px; background: transparent; text-align: left; font: inherit; cursor: pointer; }
+    .program-row:hover, .program-row[aria-expanded='true'] { background: color-mix(in srgb, var(--tile-accent) 10%, var(--surface)); border-color: color-mix(in srgb, var(--tile-accent) 25%, var(--border)); }
+    .program-row:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+    .program-row .tr { height: 10px; }
+    .program-row app-icon { width: 14px; height: 14px; color: var(--text-2); }
+    .program-row[aria-expanded='true'] app-icon { transform: rotate(180deg); }
+    .sub small { color: var(--text-2); font-size: 11px; font-weight: 600; }
+    .program-detail { margin: 0 8px 4px; padding: 7px 10px; border-radius: 8px; background: color-mix(in srgb, var(--tile-accent) 9%, var(--surface)); color: var(--text-2); font-size: 12px; line-height: 1.4; }
+    .program-detail[hidden] { display: none; }
+    @media (max-width: 1200px) { .analytics-layout { grid-template-columns: 1fr; gap: 20px; } .analytics .legend { display: grid; grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0 16px; } }
 
     .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .kpi { --k: var(--primary); --kw: var(--tile-sky); position: relative; display: flex; flex-direction: column; gap: 3px; padding: 14px; border-radius: 18px 18px 18px 6px; background: color-mix(in srgb, var(--kw) 70%, var(--surface)); border: 1px solid color-mix(in srgb, var(--k) 16%, var(--border-2)); color: var(--text); transition: transform var(--dur) var(--ease-out), box-shadow var(--dur); }
@@ -130,7 +165,7 @@ const tally = (ids: string[], marks: Record<string, { status: AttStatus }>): Tal
       .top app-scene ::ng-deep :is(.sc-book, .sc-stars) { display: none; }
       .top app-scene ::ng-deep .sc-sun { width: 64px; top: 10px; right: 12px; }
     }
-    @media (max-width: 560px) { .hero-num b { font-size: 34px; } .bar { grid-template-columns: 84px minmax(0, 1fr) auto; } .top { padding: 22px 18px 66px; } .top .acts { margin-top: 14px; } }
+    @media (max-width: 560px) { .hero-num b { font-size: 34px; } .bar { grid-template-columns: 84px minmax(0, 1fr) auto; } .program-row { grid-template-columns: minmax(70px, 1fr) minmax(24px, 1fr) auto 14px; } .top { padding: 22px 18px 66px; } .top .acts { margin-top: 14px; } }
   `,
   template: `
     <div class="dash">
@@ -148,54 +183,72 @@ const tally = (ids: string[], marks: Record<string, { status: AttStatus }>): Tal
 
       <div class="bento">
         <!-- Children attendance -->
-        <section class="tile span-5">
+        <section class="tile span-6 analytics attendance-analytics">
           <div class="th"><span class="tile-title"><app-icon name="baby" />Children attendance · today</span>
             <a class="open" routerLink="/children-attendance">Open <app-icon name="arrowRight" /></a></div>
-          <div class="hero-num"><b [countUp]="kidPct()" suffix="%"></b><span>present · {{ kids().in + kids().out }} of {{ kids().total }} children</span>
-            @if (kids().none) { <em class="delta warn">{{ kids().none }} not marked</em> } @else { <em class="delta good">All marked</em> }</div>
-          <div class="meter" aria-hidden="true">
-            <i [style.flex-grow]="kids().in" style="background:var(--green)"></i><i [style.flex-grow]="kids().out" style="background:var(--cyan)"></i>
-            <i [style.flex-grow]="kids().absent" style="background:var(--red)"></i><i [style.flex-grow]="kids().leave" style="background:var(--amber)"></i>
-            <i [style.flex-grow]="kids().none" style="background:transparent"></i>
-          </div>
-          <div class="legend">
-            <div class="lg"><span><i class="sw" style="background:var(--green)"></i>Present</span><b>{{ kids().in }}</b></div>
-            <div class="lg"><span><i class="sw" style="background:var(--cyan)"></i>Checked out</span><b>{{ kids().out }}</b></div>
-            <div class="lg"><span><i class="sw" style="background:var(--red)"></i>Absent</span><b>{{ kids().absent }}</b></div>
-            <div class="lg"><span><i class="sw" style="background:var(--amber)"></i>On leave</span><b>{{ kids().leave }}</b></div>
-            <div class="lg"><span><i class="sw" style="background:var(--border-strong)"></i>Not marked</span><b>{{ kids().none }}</b></div>
-          </div>
-          <div class="sub">By program</div>
-          <div class="bars">
-            @for (p of byProgram(); track p.id) {
-              <div class="bar"><span class="nm">{{ p.name }}</span><span class="tr"><i [style.--n]="$index" [style.transform]="'scaleX(' + (p.pct / 100) + ')'" style="background:var(--green)"></i></span><span class="v">{{ p.present }}/{{ p.total }}</span></div>
-            }
+          <div class="analytics-layout">
+            <div class="analytics-summary">
+              <div class="hero-num"><b [countUp]="kidPct()" suffix="%"></b><span>present · {{ kids().in + kids().out }} of {{ kids().total }} children</span>
+                @if (kids().none) { <em class="delta warn">{{ kids().none }} not marked</em> } @else { <em class="delta good">All marked</em> }</div>
+              <div class="meter" aria-hidden="true">
+                <i [style.flex-grow]="kids().in" style="background:var(--analytics-positive)"></i><i [style.flex-grow]="kids().out" style="background:var(--analytics-secondary)"></i>
+                <i [style.flex-grow]="kids().absent" style="background:var(--analytics-negative)"></i><i [style.flex-grow]="kids().leave" style="background:var(--lavender-ink)"></i>
+                <i [style.flex-grow]="kids().none" style="background:transparent"></i>
+              </div>
+              <div class="legend">
+                <div class="lg"><span><i class="sw" style="background:var(--analytics-positive)"></i>Present</span><b>{{ kids().in }}</b></div>
+                <div class="lg"><span><i class="sw" style="background:var(--analytics-secondary)"></i>Checked out</span><b>{{ kids().out }}</b></div>
+                <div class="lg"><span><i class="sw" style="background:var(--analytics-negative)"></i>Absent</span><b>{{ kids().absent }}</b></div>
+                <div class="lg"><span><i class="sw" style="background:var(--lavender-ink)"></i>On leave</span><b>{{ kids().leave }}</b></div>
+                <div class="lg"><span><i class="sw" style="background:var(--border-strong)"></i>Not marked</span><b>{{ kids().none }}</b></div>
+              </div>
+            </div>
+            <div class="analytics-programs">
+              <div class="sub">By program <small>Select a program for details</small></div>
+              <div class="bars">
+                @for (p of byProgram(); track p.id) {
+                  <button type="button" class="bar program-row" [attr.aria-expanded]="selectedAttendanceProgram() === p.id" [attr.aria-controls]="'attendance-detail-' + p.id" (click)="selectedAttendanceProgram.set(selectedAttendanceProgram() === p.id ? null : p.id)">
+                    <span class="nm">{{ p.name }}</span><span class="tr"><i [style.--n]="$index" [style.transform]="'scaleX(' + (p.pct / 100) + ')'" style="background:var(--analytics-positive)"></i></span><span class="v">{{ p.present }}/{{ p.total }}</span><app-icon name="chevronDown" aria-hidden="true" />
+                  </button>
+                  <div class="program-detail" [id]="'attendance-detail-' + p.id" [hidden]="selectedAttendanceProgram() !== p.id">{{ p.name }}: {{ p.present }} of {{ p.total }} children present · {{ p.pct }}%</div>
+                } @empty { <p class="none">No children assigned to programs.</p> }
+              </div>
+            </div>
           </div>
         </section>
 
         <!-- Fees -->
-        <section class="tile span-7">
+        <section class="tile span-6 analytics fee-analytics">
           <div class="th"><span class="tile-title"><app-icon name="wallet" />Fee collection · {{ fees().year }}</span>
             <a class="open" routerLink="/billing/program-invoices">Open <app-icon name="arrowRight" /></a></div>
-          <div class="hero-num"><b>{{ short(fees().pending + fees().overdue) }}</b><span>pending of {{ money(fees().billed) }} billed</span>
-            <em class="delta" [class.good]="fees().rate >= 75" [class.warn]="fees().rate >= 40 && fees().rate < 75" [class.bad]="fees().rate < 40">{{ fees().rate }}% collected</em></div>
-          <div class="meter" aria-hidden="true">
-            <i [style.flex-grow]="fees().paid" style="background:var(--green)"></i>
-            <i [style.flex-grow]="fees().pending" style="background:var(--amber)"></i>
-            <i [style.flex-grow]="fees().overdue" style="background:var(--red)"></i>
-          </div>
-          <div class="legend">
-            <div class="lg"><span><i class="sw" style="background:var(--green)"></i>Collected</span><b>{{ short(fees().paid) }}</b></div>
-            <div class="lg"><span><i class="sw" style="background:var(--amber)"></i>Due</span><b>{{ short(fees().pending) }}</b></div>
-            <div class="lg"><span><i class="sw" style="background:var(--red)"></i>Overdue</span><b>{{ short(fees().overdue) }}</b></div>
-            <div class="lg"><span><app-icon name="file" style="width:12px;height:12px" />Overdue invoices</span><b>{{ fees().nOverdue }}</b></div>
-            <div class="lg"><span><app-icon name="users" style="width:12px;height:12px" />Children owing</span><b>{{ fees().kidsOwing }}</b></div>
-          </div>
-          <div class="sub">Outstanding by program</div>
-          <div class="bars">
-            @for (p of feesByProgram(); track p.id) {
-              <div class="bar"><span class="nm">{{ p.name }}</span><span class="tr"><i [style.--n]="$index" [style.transform]="'scaleX(' + (p.pct / 100) + ')'" style="background:var(--amber)"></i></span><span class="v">{{ short(p.owed) }}</span></div>
-            } @empty { <p class="none">No outstanding fees.</p> }
+          <div class="analytics-layout">
+            <div class="analytics-summary">
+              <div class="hero-num"><b>{{ short(fees().pending + fees().overdue) }}</b><span>pending of {{ money(fees().billed) }} billed</span>
+                <em class="delta" [class.good]="fees().rate >= 75" [class.warn]="fees().rate >= 40 && fees().rate < 75" [class.bad]="fees().rate < 40">{{ fees().rate }}% collected</em></div>
+              <div class="meter" aria-hidden="true">
+                <i [style.flex-grow]="fees().paid" style="background:var(--analytics-positive)"></i>
+                <i [style.flex-grow]="fees().pending" style="background:var(--tile-accent)"></i>
+                <i [style.flex-grow]="fees().overdue" style="background:var(--analytics-negative)"></i>
+              </div>
+              <div class="legend">
+                <div class="lg"><span><i class="sw" style="background:var(--analytics-positive)"></i>Collected</span><b>{{ short(fees().paid) }}</b></div>
+                <div class="lg"><span><i class="sw" style="background:var(--tile-accent)"></i>Due</span><b>{{ short(fees().pending) }}</b></div>
+                <div class="lg"><span><i class="sw" style="background:var(--analytics-negative)"></i>Overdue</span><b>{{ short(fees().overdue) }}</b></div>
+                <div class="lg"><span><app-icon name="file" style="width:12px;height:12px" />Overdue invoices</span><b>{{ fees().nOverdue }}</b></div>
+                <div class="lg"><span><app-icon name="users" style="width:12px;height:12px" />Children owing</span><b>{{ fees().kidsOwing }}</b></div>
+              </div>
+            </div>
+            <div class="analytics-programs">
+              <div class="sub">Outstanding by program <small>Select a program for details</small></div>
+              <div class="bars">
+                @for (p of feesByProgram(); track p.id) {
+                  <button type="button" class="bar program-row" [attr.aria-expanded]="selectedFeeProgram() === p.id" [attr.aria-controls]="'fee-detail-' + p.id" (click)="selectedFeeProgram.set(selectedFeeProgram() === p.id ? null : p.id)">
+                    <span class="nm">{{ p.name }}</span><span class="tr"><i [style.--n]="$index" [style.transform]="'scaleX(' + (p.pct / 100) + ')'" style="background:var(--tile-accent)"></i></span><span class="v">{{ short(p.owed) }}</span><app-icon name="chevronDown" aria-hidden="true" />
+                  </button>
+                  <div class="program-detail" [id]="'fee-detail-' + p.id" [hidden]="selectedFeeProgram() !== p.id">{{ p.name }}: {{ money(p.owed) }} outstanding</div>
+                } @empty { <p class="none">No outstanding fees.</p> }
+              </div>
+            </div>
           </div>
         </section>
 
@@ -284,6 +337,8 @@ const tally = (ids: string[], marks: Record<string, { status: AttStatus }>): Tal
 export class Home {
   private readonly auth = inject(AuthService);
   protected readonly data = inject(DataService);
+  protected readonly selectedAttendanceProgram = signal<string | null>(null);
+  protected readonly selectedFeeProgram = signal<string | null>(null);
   protected readonly now = new Date();
   protected readonly name = computed(() => this.auth.user()?.name ?? 'there');
   protected readonly greeting = computed(() => {
